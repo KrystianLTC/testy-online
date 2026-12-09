@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testy online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* exam sheet: one centered column, task cards ruled like a school test, slate-blue accent */
+  --paper:#f6f7f9; --card:#ffffff; --ink:#1b2230; --muted:#5b6475; --line:#d8dce4;
+  --accent:#2f5d8a; --accent-soft:#e6eef7;
+  --ok:#1f7a4a; --ok-soft:#e3f3ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --display:"Source Serif 4", Georgia, serif; --body:"IBM Plex Sans", system-ui, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12161d; --card:#1a2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542;
+    --accent:#86b3e0; --accent-soft:#1f2c3b;
+    --ok:#6cc999; --ok-soft:#15291f; --bad:#f08a80; --bad-soft:#341a18; --warn:#e2b55a; --warn-soft:#30260f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12161d; --card:#1a2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542;
+  --accent:#86b3e0; --accent-soft:#1f2c3b;
+  --ok:#6cc999; --ok-soft:#15291f; --bad:#f08a80; --bad-soft:#341a18; --warn:#e2b55a; --warn-soft:#30260f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 120px;display:grid;gap:18px}
+header h1{font:700 1.75rem/1.2 var(--display);margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:500}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.name label{font-weight:500}
+input[type=text],textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+input[type=text]:focus,textarea:focus,select:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.name input{flex:1;min-width:200px}
+textarea{width:100%;min-height:92px;resize:vertical;line-height:1.5}
+.task{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px;display:grid;gap:12px;border-left:4px solid var(--line)}
+.task.done-ok{border-left-color:var(--ok)} .task.done-bad{border-left-color:var(--bad)} .task.done-part{border-left-color:var(--warn)}
+.th{display:flex;gap:12px;align-items:flex-start}
+.num{font:700 1.15rem/1 var(--display);color:var(--accent);min-width:1.6em;padding-top:3px}
+.th h2{font:600 1rem/1.45 var(--body);margin:0;flex:1}
+.pts{font-size:.85rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.list{margin:0;padding-left:0;list-style:none;display:grid;gap:4px}
+.source{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 6px 6px 0;font-style:italic}
+.source cite{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:6px}
+.sub{display:grid;gap:6px}
+.sub b{font-weight:600}
+table.choice{border-collapse:collapse;width:100%}
+table.choice td{border:1px solid var(--line);padding:8px 10px}
+table.choice td.opt{width:64px;text-align:center}
+.opt label{display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row select{min-width:70px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figure img{max-width:100%;border-radius:4px;border:1px solid var(--line)}
+figcaption{font-size:.88rem;color:var(--muted);text-align:center}
+.fill{line-height:2.3}
+.fill select{margin:0 4px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;padding-bottom:14px}
+.timeline::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--accent);border-radius:2px}
+.timeline div{display:grid;gap:4px;justify-items:center;font-size:.8rem;color:var(--muted)}
+.match{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols div{display:grid;gap:6px}
+@media (max-width:480px){.cols{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}}
+.feedback{display:none;border-radius:6px;padding:10px 12px;font-size:.93rem}
+.checked .feedback{display:block}
+.fb-ok{background:var(--ok-soft);color:var(--ok)} .fb-bad{background:var(--bad-soft);color:var(--bad)} .fb-part{background:var(--warn-soft);color:var(--warn)}
+.model{display:none;background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-size:.93rem}
+.checked .model{display:block}
+.model strong{color:var(--accent)}
+.self{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.self button{min-width:38px}
+.self button.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button{font:500 .95rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+.bar .in{max-width:780px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.score{font:700 1.2rem var(--display);font-variant-numeric:tabular-nums;margin-right:auto}
+.score small{font:400 .85rem var(--body);color:var(--muted);display:block}
+.wrong{outline:2px solid var(--bad);outline-offset:1px}
+.right{outline:2px solid var(--ok);outline-offset:1px}
+.note{font-size:.85rem;color:var(--muted)}
+.copied{font-size:.85rem;color:var(--ok)}
+.timer{display:grid;line-height:1.05;padding:4px 16px;border:2px solid var(--line);border-radius:8px;min-width:150px;text-align:center}
+.timer span{font-size:.85rem;color:var(--muted);font-weight:500}
+.timer b{font:700 2.4rem var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer.soon{border-color:var(--warn);background:var(--warn-soft)} .timer.soon b{color:var(--warn)}
+.timer.over{border-color:var(--bad);background:var(--bad-soft)} .timer.over b{color:var(--bad)}
+.timer.wait b{color:var(--accent)}
+.banner{display:none;background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:12px 14px;font-weight:600}
+.banner.show{display:block}
+.fb{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:18px;display:grid;gap:12px}
+.fb h2{font:700 1.3rem/1.25 var(--display);margin:0;text-wrap:balance}
+.fb h3{font:600 1rem var(--body);margin:6px 0 0}
+.fb p{margin:0}
+.fb .big{display:flex;gap:10px;flex-wrap:wrap}
+.fb .big div{border:1px solid var(--line);border-radius:6px;padding:8px 12px;display:grid;line-height:1.2}
+.fb .big b{font:700 1.4rem var(--display);font-variant-numeric:tabular-nums}
+.fb .big span{font-size:.8rem;color:var(--muted)}
+.fb ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.fb .ok{color:var(--ok);font-weight:600}.fb .bad{color:var(--bad);font-weight:600}
+.fb .tip{background:var(--accent-soft);border-radius:6px;padding:10px 12px}
+
+.wa{display:inline-flex;align-items:center;gap:8px;background:#1f8f4e;color:#fff;font-weight:600;text-decoration:none;border-radius:6px;padding:10px 16px}
+.wa:hover{background:#18763f}
+.wa:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.back{color:var(--accent);text-decoration:none;font-weight:500;justify-self:start}
+.back:hover{text-decoration:underline}
+.subject{display:grid;gap:10px}
+.subject h2{font:700 1.25rem var(--display);margin:8px 0 0;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.cards{display:grid;gap:10px}
+.card{display:grid;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--ink);text-decoration:none;border-left:4px solid var(--accent)}
+.card:hover{border-color:var(--accent)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card b{font:600 1.05rem/1.35 var(--body)}
+.csub{color:var(--muted);font-size:.9rem}
+.ctop{display:flex;gap:8px;align-items:center}
+.new{background:var(--accent);color:var(--card);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:1px 7px}
+.date{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.85rem;color:var(--muted);margin-top:4px}
+.st{font-weight:500}.st.done{color:var(--ok)}.st.prog{color:var(--warn)}
+.match select{min-width:64px}
+.fill input[type=text]{margin:0 4px}
+#app{display:grid;gap:18px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*EXTRA2*/
+.grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.gname{font:700 1.2rem var(--display)}
+.gmeta{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.chev{transition:transform .15s;font-size:1rem}
+.grp[open] .chev{transform:rotate(180deg)}
+.grp .cards{padding:0 12px 12px}
+.gdesc{margin:0;padding:0 16px 12px;color:var(--muted);font-size:.9rem}
+.grp.cert{border:2px solid var(--accent);background:var(--accent-soft)}
+.grp.cert .card{background:var(--card)}
+.secthead{border-bottom:2px solid var(--accent);padding:8px 2px 6px;display:grid;gap:4px}
+.secthead h2{font:700 1.3rem var(--display);margin:0;color:var(--accent)}
+.secthead p{margin:0;color:var(--muted);font-size:.9rem}
+.player{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.play{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:600}
+.play:disabled{opacity:.5;cursor:not-allowed}
+.plays{font-size:.88rem;color:var(--muted)}
+.source.de{font-style:normal}
+.ads p{margin:0 0 6px}
+.cards4{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0}
+.cards4 span{border:2px solid var(--accent);border-radius:8px;padding:10px 16px;font-weight:600;background:var(--card)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px;font-size:.85rem}
+.transcript{border:1px dashed var(--line);border-radius:6px;padding:10px 12px;font-size:.95rem}
+.transcript p{margin:0 0 6px}
+.wc{font-size:.82rem;color:var(--ok)}.wc.short{color:var(--warn)}
+.must{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:12px 14px}
+.must b{display:block;margin-bottom:4px}
+.card.plan{border-left-color:var(--ok)}
+.card.mat{border-left-color:var(--warn)}
+.new.mat{background:var(--warn)}
+.steps{margin:0;padding-left:22px;display:grid;gap:6px}
+.dl{display:grid;gap:10px}
+.dlrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.swrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sw .timer{min-width:140px}
+#swdone{display:grid;gap:8px}#swdone[hidden]{display:none}
+.lessonbody h2{font:700 1.15rem var(--display);margin:10px 0 0;color:var(--accent)}
+.lessonbody p,.lessonbody ul{margin:0}
+.lessonbody ul{padding-left:20px;display:grid;gap:5px}
+.rule{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 12px}
+.tblwrap{overflow-x:auto}
+.conj td,.conj th{text-align:center;padding:5px 6px;font-size:.92rem}
+.choice th{background:var(--accent-soft);padding:6px 8px;text-align:left;border:1px solid var(--line)}
+.new.lesson{background:var(--ok)}
+.anslist{display:grid;gap:8px}
+.anslist label{display:grid;grid-template-columns:1fr minmax(140px,220px);gap:10px;align-items:center}
+@media (max-width:520px){.anslist label{grid-template-columns:1fr}}
+code{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.9em}
+#pinbox{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:9;padding:16px}
+#pinbox[hidden]{display:none}
+.pinin{background:var(--card);border-radius:10px;padding:18px;max-width:360px;width:100%;display:grid;gap:8px}
+.pinin p{margin:0}
+#pin{width:90px;font-size:1.3rem;letter-spacing:.3em;text-align:center}
+.pinmsg{color:var(--bad);font-size:.9rem}
+.phase{border-top:1px solid var(--line);padding-top:8px}
+.phase h3{font:600 1.02rem var(--body);margin:4px 0}
+.phase ul{margin:0;padding-left:20px;display:grid;gap:4px}
+#need{position:fixed;left:16px;right:16px;bottom:92px;max-width:748px;margin:0 auto;background:var(--bad);color:#fff;border-radius:8px;padding:12px 14px;font-weight:600;z-index:5}
+:root{--dn-bg:#e9f3ec;--dn-line:#c3dccb;--dn-left:#6aa57f;--dn-ink:#22392b;--dn-mut:#4d6656;--dn-ok:#2f6b44;--gr-bg:#fbfaf6;--gr-line:#6aa57f;--gr-ink:#22392b;--lo-bg:#fdf1ef;--lo-ink:#b8382b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dn-bg:#26332c;--dn-line:#3c5246;--dn-left:#7fb894;--dn-ink:#e3eee7;--dn-mut:#b4c8bb;--dn-ok:#9fd8b2;--gr-bg:#1d2722;--gr-line:#7fb894;--gr-ink:#e3eee7;--lo-bg:#3a2826;--lo-ink:#ff9a8f}}
+:root[data-theme="dark"]{--dn-bg:#26332c;--dn-line:#3c5246;--dn-left:#7fb894;--dn-ink:#e3eee7;--dn-mut:#b4c8bb;--dn-ok:#9fd8b2;--gr-bg:#1d2722;--gr-line:#7fb894;--gr-ink:#e3eee7;--lo-bg:#3a2826;--lo-ink:#ff9a8f}
+.card{position:relative}
+.card.isdone{background:var(--dn-bg) !important;border-color:var(--dn-line);border-left-color:var(--dn-left);padding-right:104px;color:var(--dn-ink)}
+.card.isdone b{color:var(--dn-ink)}
+.card.isdone .csub,.card.isdone .date,.card.isdone .cmeta,.card.isdone .st{color:var(--dn-mut)}
+.card.isdone .st.done{color:var(--dn-ok);font-weight:700}
+.grade{position:absolute;top:12px;right:12px;min-width:76px;display:grid;justify-items:center;background:var(--gr-bg);border:2px solid var(--gr-line);border-radius:10px;padding:4px 8px 6px;font:700 2.1rem/1 var(--display);color:var(--gr-ink)}
+.grade small{font:600 .7rem var(--body);text-transform:uppercase;letter-spacing:.04em;color:var(--dn-mut);margin-bottom:3px}
+.grade.low{color:var(--lo-ink);border-color:var(--lo-ink);background:var(--lo-bg)}
+.grade.low small{color:var(--lo-ink)}
+.grade.pct{font-size:1.5rem}
+.grade.wait{font-size:1rem;color:#b07a10;border-color:#d8a23a}
+@media (max-width:520px){.card.isdone{padding-right:92px}.grade{min-width:66px;font-size:1.8rem}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div id="need" role="alert" hidden></div>
+<div id="pinbox" hidden><div class="pinin"><b>Ponowne rozwiązanie testu</b><p>Żeby zacząć od nowa, wpisz kod od taty.</p>
+<div class="row"><input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Kod od taty"><button type="button" class="primary" id="pinok">Zacznij od nowa</button><button type="button" id="pincancel">Anuluj</button></div><p id="pinmsg" class="pinmsg"></p></div></div>
+<div class="bar" id="bar" hidden><div class="in">
+  <div class="timer" id="timer" role="timer" aria-live="off"><span id="tlabel">Start za</span><b id="tval">0:05</b></div>
+  <div class="score" id="score">Rozwiązuj zadania<small>wynik pojawi się po sprawdzeniu</small></div>
+  <button id="reset" type="button">Zacznij od nowa</button>
+  <button class="primary" id="check" type="button">Zakończ i sprawdź</button>
+</div></div>
+<script>
+const RESET_HASH={"hist-r1-wlasny": "000f2dc0e69add62d64c865b5d3ea99d4de8477ac9818445c5219046f4e63d4d", "hist-ne-iiws-a": "d8d1851beb211a6b612587686fb705b4c4175c02e27a39d77fd59541b9421327", "a2-diag-1": "b9554d389c85122ff10cc91c664dd00b9150d47e7fc1eb433bbc5623cedc98d6", "a2-diag-2": "b14026b4e11a5ece677c4b5052931284040c0177887d3cbbb2ca82840591681d", "a2-diag-3": "7a0802a104df71cce42b0c1b2d6c8165bc37aace2fe06415d29d06496a923593", "inf-2025-szk-test": "4af449d35f0ec41e6de723cceaea8abf4a9a6c5e0f470c8c62143e91514fab3a", "inf-2024-szk-test": "6448833f6fb15729dde1616a0f021644e3ab26f0cf8b397ff1575900d0ffaed3", "inf-2025-zad1": "1b8d2f527424dcbf9cc4f6ea10acd8e554408885faf522ad35107c8c9a95a5b7", "a2-l1-cw": "b2b2c6257505d3f90fc5adfa3c8e3be2689ec2b7b0cd3ac6aeb9bc2c8b159cb6", "hist-r1-b": "7a749377bb0637e1c396da3200f67a8890cade42c57fd44b5ecb7822d40e9794", "inf-quiz-alg": "8015a03355e2c77c2a173d42d567ce37ab77d346832868cfcfea8854e86ebcf5", "inf-2022-zad4": "1534773768550977b1ed0dc9d9bfcecbe2f180b6d88fdb984d8ba448930c562a", "e8-ang-diag": "552af6762acbfebf7d07c3a6fd1d7d0a18b52fc1b88c256f12633c73c714cf9e", "e8-mat-diag": "f18d96ad2da1edc38e44fe707db898a7853ccde13d933b25e96fadc23c7340fa", "e8-pol-diag-1": "214cfdc3842dbf09e2a588a4542712ae79e83ccd50b99fac126653361417eb0a", "e8-pol-diag-2": "474839edef92ea452034f57cde996c40693f461321e9179816cadb07664b6655", "e8-mat-diag-cz": "c8fba5e80669aba2117483d6df91f2bd82b6b88fc5c686b1dc81ab5276f8b050", "hist-r1-c": "41c7275df1988cc22a7888a5e3b434eb2c308ebd244e1032bfcfb8b71b5acb31", "hist-r1-mapy": "70cb386ac085d2b9d5476cea374d567aa3dbf0fd823e379b8c9c0f3f4d884d97", "inf-cw-systemy": "bf0b8f846d8ac06cb361e2b601457fae1bbad99cbc6618757b6d8cdcccce665d", "hist-ne-iiws-b": "b23782039410bf0b55aeffc3a8be41aa704ade7f8f13ce90084fcbc6f4bd3cde", "inf-cw-systemy-2": "fa4ba249ba106350c8ff1ec592e4c7e2457447cfbd09adea2c7c3f0e92cfc1a5", "a2-l2-cw": "ca0dabccd35ae80a663ef2b928c08fea4135373a4aa82c79ceded496fc88bcb0", "inf-quiz-calc": "d93f6c34927f23edc1bb32930773fd67aca4362624e860d8dc7efe0fa1409d82", "inf-calc2-zad": "a54b73575a1e3c9a564cf38ccf1ad1daae4d26de6cca6b3b379a193913f6219a", "a2-dryl-weil": "3ee76866347b427c5fbd0ade835a74cdf9e64981bfeeac7194e0ac80a3b31073", "a2-l3-cw": "032ea5d6fa42d3ce16dac8bb136835e6e59cb194877137cf6da514b4523ed3a9", "inf-writer-zad": "7db4a91fd7e5e356a351479bdf00459eb9b08b2481fa3587f50979bd85460a90", "inf-impress-zad": "f536cbbd67f4922d7e4e6934d24d4d73940fde3959a40932c668558083472561"};
+
+/* Baza: tylko E8 matematyka (testy i materiały do 2026-12-01). Nowe rzeczy dopisuj w src/nowe_RRRR-MM-DD.js */
+const GROUPS=[
+ {
+  "key": "E8M",
+  "label": "E8 – Matematyka (egzamin ósmoklasisty)",
+  "cert": true,
+  "desc": "Przygotowanie do egzaminu ósmoklasisty 11 maja 2027. Na start test diagnozujący – prawdziwy arkusz CKE z maja 2026."
+ },
+ {
+  "key": "Matematyka",
+  "label": "Matematyka",
+  "desc": "Sprawdziany i kartkówki ze szkoły – oceny i uwagi."
+ }
+];
+const TESTS=[
+ {
+  "id": "e8-mat-diag",
+  "subject": "E8M_ZAPAS",
+  "added": "2026-11-09",
+  "minutes": 125,
+  "requireOpen": true,
+  "title": "E8 Matematyka – test diagnozujący",
+  "sub": "Arkusz CKE, egzamin ósmoklasisty, maj 2026 · 20 zadań · 30 punktów",
+  "tasks": [
+   {
+    "section": "Zadania zamknięte 1–14",
+    "sectionNote": "Przygotuj kartkę i długopis na obliczenia – jak brudnopis na egzaminie. Kalkulatora na egzaminie nie ma, więc tu też go nie używaj.",
+    "num": 1,
+    "q": "Zadanie 1. Test z matematyki składa się z 40 zadań. Na diagramie kołowym pokazano podział zadań na działy: statystyka 20%, algebra 25%, stereometria 5%, planimetria 15%, a resztę stanowi arytmetyka. Liczba zadań z arytmetyki w tym teście jest równa",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "A"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "14"
+     },
+     {
+      "v": "B",
+      "t": "18"
+     },
+     {
+      "v": "C",
+      "t": "26"
+     },
+     {
+      "v": "D",
+      "t": "35"
+     }
+    ]
+   },
+   {
+    "num": 2,
+    "q": "Zadanie 2. Ola otwiera szafkę czterocyfrowym kodem YXXY, gdzie X jest największym wspólnym dzielnikiem liczb 18 i 27, a Y jest najmniejszą wspólną wielokrotnością liczb 2 i 4. Jaki jest kod?",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "B"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "4334"
+     },
+     {
+      "v": "B",
+      "t": "4994"
+     },
+     {
+      "v": "C",
+      "t": "8338"
+     },
+     {
+      "v": "D",
+      "t": "8998"
+     }
+    ]
+   },
+   {
+    "num": 3,
+    "q": "Zadanie 3. Dane są liczby: w = √(100 − 64) − 2,  x = 12 − √(64 + 36),  y = √(25 − 16) − 3,  z = 7 − √(9 + 16). Która z tych liczb jest równa 0?",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "C"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "w"
+     },
+     {
+      "v": "B",
+      "t": "x"
+     },
+     {
+      "v": "C",
+      "t": "y"
+     },
+     {
+      "v": "D",
+      "t": "z"
+     }
+    ]
+   },
+   {
+    "num": 4,
+    "q": "Zadanie 4. Wartość wyrażenia 2⁵ · 3 · 3⁴ · 2³ jest równa wartości wyrażenia",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "A"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "2⁸ · 3⁵"
+     },
+     {
+      "v": "B",
+      "t": "4⁸ · 9⁵"
+     },
+     {
+      "v": "C",
+      "t": "2¹⁵ · 3⁴"
+     },
+     {
+      "v": "D",
+      "t": "4¹⁵ · 9⁴"
+     }
+    ]
+   },
+   {
+    "num": 5,
+    "q": "Zadanie 5. W hodowli rasowy kocur kosztuje x zł, a rasowa kotka y zł. Janek kupił kocura ze zniżką 40% i kotkę ze zniżką 20%. Które wyrażenie opisuje, ile złotych zapłacił Janek?",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "D"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "0,4x + 0,2y"
+     },
+     {
+      "v": "B",
+      "t": "0,2x + 0,4y"
+     },
+     {
+      "v": "C",
+      "t": "0,8x + 0,6y"
+     },
+     {
+      "v": "D",
+      "t": "0,6x + 0,8y"
+     }
+    ]
+   },
+   {
+    "num": 6,
+    "q": "Zadanie 6. W pudełku było 11 kul z numerami od 1 do 11. Wylosowano pięć kul. Suma liczb na dowolnych dwóch kulach, które zostały w pudełku, jest parzysta. Uzupełnij zdania.",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "options": [],
+    "rows": [
+     {
+      "label": "Po losowaniu w pudełku zostały wyłącznie kule z liczbami",
+      "answer": "A",
+      "options": [
+       {
+        "v": "A",
+        "t": "nieparzystymi"
+       },
+       {
+        "v": "B",
+        "t": "parzystymi"
+       }
+      ]
+     },
+     {
+      "label": "Suma liczb na pięciu wylosowanych kulach jest równa",
+      "answer": "C",
+      "options": [
+       {
+        "v": "C",
+        "t": "30"
+       },
+       {
+        "v": "D",
+        "t": "36"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "num": 7,
+    "q": "Zadanie 7. Do 10 pustych koszy włożono jabłka i pomarańcze, łącznie 400 owoców. W każdym koszu jest tyle samo owoców, a jabłek jest w każdym koszu o 6 więcej niż pomarańczy. Ile jest łącznie jabłek?",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "B"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "210"
+     },
+     {
+      "v": "B",
+      "t": "230"
+     },
+     {
+      "v": "C",
+      "t": "240"
+     },
+     {
+      "v": "D",
+      "t": "260"
+     }
+    ]
+   },
+   {
+    "num": 8,
+    "q": "Zadanie 8. Sumę S = 1 + 2 + 3 + … + n można obliczyć ze wzoru S = ½·n·(n + 1). Uzupełnij zdania.",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "options": [],
+    "rows": [
+     {
+      "label": "Suma liczb od 1 do 100 jest równa",
+      "answer": "B",
+      "options": [
+       {
+        "v": "A",
+        "t": "5001"
+       },
+       {
+        "v": "B",
+        "t": "5050"
+       }
+      ]
+     },
+     {
+      "label": "Wzór po poprawnym przekształceniu ma postać",
+      "answer": "D",
+      "options": [
+       {
+        "v": "C",
+        "t": "S = ½n² + 1"
+       },
+       {
+        "v": "D",
+        "t": "S = ½n² + ½n"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "num": 9,
+    "q": "Zadanie 9. Średnia arytmetyczna liczb x i y jest równa 4, a średnia arytmetyczna liczb x, y, z jest równa 5. Liczba z jest równa",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "D"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "4"
+     },
+     {
+      "v": "B",
+      "t": "5"
+     },
+     {
+      "v": "C",
+      "t": "6"
+     },
+     {
+      "v": "D",
+      "t": "7"
+     }
+    ]
+   },
+   {
+    "num": 10,
+    "q": "Zadanie 10. Dany jest trójkąt równoboczny o boku 2 cm. Oceń prawdziwość zdań.",
+    "type": "pf",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "t": "Wysokość tego trójkąta jest równa √3 cm.",
+      "answer": "P"
+     },
+     {
+      "t": "Pole tego trójkąta jest równe √3 cm².",
+      "answer": "P"
+     }
+    ]
+   },
+   {
+    "num": 11,
+    "q": "Zadanie 11. Kąty czworokąta to α, β, γ, δ. Kąt β jest o 70° większy od α, kąt γ jest dwa razy większy od α, a δ jest kątem prostym. Miara kąta β jest równa",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "C"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "50°"
+     },
+     {
+      "v": "B",
+      "t": "85°"
+     },
+     {
+      "v": "C",
+      "t": "120°"
+     },
+     {
+      "v": "D",
+      "t": "155°"
+     }
+    ]
+   },
+   {
+    "num": 12,
+    "q": "Zadanie 12. Na mapie: S – schronisko, W – wieża widokowa, M – muzeum. Wieża jest 3 km na północ i 4 km na zachód od schroniska. Muzeum jest 5 km na wschód od schroniska. Oceń prawdziwość zdań.",
+    "type": "pf",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "t": "Odległość w linii prostej schroniska od muzeum jest równa odległości schroniska od wieży.",
+      "answer": "P"
+     },
+     {
+      "t": "Odległość w linii prostej muzeum od wieży jest mniejsza niż 10 km.",
+      "answer": "P"
+     }
+    ]
+   },
+   {
+    "num": 13,
+    "q": "Zadanie 13. Przekątna AD dzieli pięciokąt ABCDE na trójkąt ADE i kwadrat ABCD. Pole trójkąta ADE jest równe 28, a wysokość z wierzchołka E na bok AD jest równa 7. Pole kwadratu ABCD jest równe",
+    "pre": "<figure><img src=\"img/e8m_13.png\" alt=\"Pięciokąt ABCDE: kwadrat ABCD, nad bokiem AD trójkąt z wierzchołkiem E\" width=\"160\"></figure>",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "D"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "16"
+     },
+     {
+      "v": "B",
+      "t": "32"
+     },
+     {
+      "v": "C",
+      "t": "49"
+     },
+     {
+      "v": "D",
+      "t": "64"
+     }
+    ]
+   },
+   {
+    "num": 14,
+    "q": "Zadanie 14. Trzy jednakowe sześciany o krawędzi 5 ustawiono jeden na drugim i otrzymano prostopadłościan. Pole powierzchni całkowitej tego prostopadłościanu jest równe",
+    "pre": "<figure><img src=\"img/e8m_14.png\" alt=\"Trzy sześciany ustawione jeden na drugim\" width=\"100\"></figure>",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "A"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "350"
+     },
+     {
+      "v": "B",
+      "t": "375"
+     },
+     {
+      "v": "C",
+      "t": "400"
+     },
+     {
+      "v": "D",
+      "t": "450"
+     }
+    ]
+   },
+   {
+    "section": "Zadania otwarte 15–20",
+    "sectionNote": "Zapisz obliczenia krok po kroku – za samo dobre rozwiązanie bez obliczeń na egzaminie nie ma punktów. Pisz np. 38 · 1,5 = 57, pierwiastek jako √, potęgę jako ^ (np. 3^2). Na końcu napisz odpowiedź zdaniem.",
+    "num": 15,
+    "q": "Zadanie 15. Do origami Ela przygotowała 160 kartek w czterech kolorach: białym, niebieskim, zielonym i czerwonym. Białych było 37. Niebieskich było 1,5 raza więcej niż czerwonych, a zielonych było o 10 mniej niż czerwonych. Oblicz, ile kartek niebieskich przygotowała Ela. Zapisz obliczenia.",
+    "type": "open",
+    "parts": [
+     {
+      "label": "Obliczenia i odpowiedź",
+      "max": 2,
+      "minWords": 5,
+      "model": "160 − 37 = 123; x – czerwone: x + 1,5x + (x − 10) = 123 → 3,5x = 133 → x = 38; niebieskie 1,5 · 38 = 57. Odp. 57."
+     }
+    ]
+   },
+   {
+    "num": 16,
+    "q": "Zadanie 16. Z Polanki do Dębiny prowadzi jedna droga przez Jodłowo, długości 123 km. Droga z Polanki do Jodłowa ma 48 km i samochód przejechał ją w 40 minut. Z Jodłowa do Dębiny jechał z tą samą prędkością. Uzasadnij, że przejazd z Jodłowa do Dębiny trwał dłużej niż godzinę. Zapisz obliczenia.",
+    "type": "open",
+    "parts": [
+     {
+      "label": "Obliczenia i uzasadnienie",
+      "max": 3,
+      "minWords": 5,
+      "model": "123 − 48 = 75 km; v = 48 km / 40 min = 1,2 km/min (72 km/h); t = 75 : 1,2 = 62,5 min > 60 min."
+     }
+    ]
+   },
+   {
+    "num": 17,
+    "q": "Zadanie 17. W Dniu Sportu rozegrano trzy turnieje; każde dziecko wzięło udział w dokładnie jednym. Dziewcząt było łącznie o 8 więcej niż chłopców. Oblicz, ile procent wszystkich uczestników stanowiły dzieci z turnieju tenisa stołowego. Zapisz obliczenia.",
+    "pre": "<div class=\"tblwrap\"><table class=\"choice\"><tr><th></th><th>Turniej piłki nożnej</th><th>Turniej tańca</th><th>Turniej tenisa stołowego</th></tr><tr><td>Liczba dziewcząt</td><td>15</td><td>65</td><td>?</td></tr><tr><td>Liczba chłopców</td><td>46</td><td>16</td><td>34</td></tr></table></div>",
+    "type": "open",
+    "parts": [
+     {
+      "label": "Obliczenia i odpowiedź",
+      "max": 3,
+      "minWords": 5,
+      "model": "Chłopcy 46+16+34 = 96; dziewczęta 96+8 = 104; razem 200; tenis: 200 − (15+65+46+16) = 58; 58/200 = 29%."
+     }
+    ]
+   },
+   {
+    "num": 18,
+    "q": "Zadanie 18. Dany jest sześcian ABCDEFGH o krawędzi a. Punkt S jest środkiem krawędzi DH. Punkty A, C, D, S są wierzchołkami ostrosłupa trójkątnego. Oblicz, ile razy objętość ostrosłupa ACDS jest mniejsza od objętości sześcianu. Zapisz obliczenia.",
+    "pre": "<figure><img src=\"img/e8m_18.png\" alt=\"Sześcian ABCDEFGH, S – środek krawędzi DH, zaznaczony ostrosłup ACDS\" width=\"260\"></figure>",
+    "type": "open",
+    "parts": [
+     {
+      "label": "Obliczenia i odpowiedź",
+      "max": 2,
+      "minWords": 5,
+      "model": "Podstawa ACD: ½a²; wysokość DS = ½a; V = ⅓ · ½a² · ½a = a³/12; sześcian a³ → 12 razy mniejsza."
+     }
+    ]
+   },
+   {
+    "num": 19,
+    "q": "Zadanie 19. Ogródek pani Anny ma kształt trapezu o podstawach 18 m i 12 m oraz wysokości 9 m. Jedno opakowanie nasion wystarcza na 25 m² i kosztuje 23,80 zł. Oblicz, ile złotych zapłaci pani Anna za najmniejszą liczbę opakowań potrzebnych do obsiania całego ogródka. Zapisz obliczenia.",
+    "type": "open",
+    "parts": [
+     {
+      "label": "Obliczenia i odpowiedź",
+      "max": 3,
+      "minWords": 5,
+      "model": "P = (18+12)/2 · 9 = 135 m²; 135 : 25 = 5,4 → 6 opakowań; 6 · 23,80 = 142,80 zł."
+     }
+    ]
+   },
+   {
+    "num": 20,
+    "q": "Zadanie 20. Z kartonu wycięto prostokąt ABCD o wymiarach 3 i 9 (rysunek 1). Rozcięto go na trapez prostokątny i trójkąt prostokątny równoramienny. Z tych figur złożono równoległobok KLMN, który nie jest prostokątem (rysunek 2). Oblicz obwód równoległoboku KLMN. Zapisz obliczenia.",
+    "pre": "<figure><img src=\"img/e8m_20.png\" alt=\"Rysunek 1: prostokąt ABCD. Rysunek 2: równoległobok KLMN\" width=\"600\"></figure>",
+    "type": "open",
+    "parts": [
+     {
+      "label": "Obliczenia i odpowiedź",
+      "max": 3,
+      "minWords": 5,
+      "model": "Trójkąt o przyprostokątnych 3 i 3: przeciwprostokątna √18 = 3√2; KL = 9, KN = 3√2; obwód 2·9 + 2·3√2 = 18 + 6√2."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e8-mat-diag-cz",
+  "subject": "E8M",
+  "added": "2026-11-09",
+  "minutes": 125,
+  "requireOpen": true,
+  "title": "E8 Matematyka – test diagnozujący (to jest też Twoja praca domowa)",
+  "sub": "Arkusz CKE, egzamin ósmoklasisty, termin dodatkowy 9 czerwca 2026 · 20 zadań · 30 punktów",
+  "tasks": [
+   {
+    "section": "Jak pracować",
+    "sectionNote": "<b>Ten sam arkusz masz zadany do szkoły.</b> Rozwiązuj na wydrukowanym arkuszu, długopisem, bez kalkulatora – tak jak do szkoły. Odpowiedzi do zadań 1–14 zaznaczaj tutaj na bieżąco. W zadaniach 15–20 wpisz tutaj najważniejsze obliczenia i odpowiedź (pełne rozwiązanie zostaje na kartce do szkoły). Zegar liczy czas – na egzaminie masz 125 minut.",
+    "num": 1,
+    "q": "Zadanie 1. Diagram pokazuje liczbę finalistów konkursów w latach 2018–2023. Średnia roczna liczba finalistów w tych sześciu latach była równa",
+    "pre": "<figure><img src=\"img/e8m6_01.png\" alt=\"Diagram słupkowy: 2018 – 10, 2019 – 8, 2020 – 0, 2021 – 4, 2022 – 12, 2023 – 5\" width=\"520\"></figure>",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "A"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "6,5"
+     },
+     {
+      "v": "B",
+      "t": "7"
+     },
+     {
+      "v": "C",
+      "t": "7,8"
+     },
+     {
+      "v": "D",
+      "t": "8"
+     }
+    ]
+   },
+   {
+    "num": 2,
+    "q": "Zadanie 2. Kwotę 1800 zł na nagrody podzielono w stosunku 6 : 3 : 1 – odpowiednio za I, II i III miejsce. Uzupełnij zdania.",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "options": [],
+    "rows": [
+     {
+      "label": "Wartość nagrody za III miejsce jest równa",
+      "answer": "A",
+      "options": [
+       {
+        "v": "A",
+        "t": "180 złotych"
+       },
+       {
+        "v": "B",
+        "t": "200 złotych"
+       }
+      ]
+     },
+     {
+      "label": "Nagroda za I miejsce jest … razy większa od nagrody za II miejsce",
+      "answer": "D",
+      "options": [
+       {
+        "v": "C",
+        "t": "3"
+       },
+       {
+        "v": "D",
+        "t": "2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "num": 3,
+    "q": "Zadanie 3. Rozwiązaniem równania 3(x + 2) = 6 − (x − 1) jest liczba",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "C"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "−3/2"
+     },
+     {
+      "v": "B",
+      "t": "−1"
+     },
+     {
+      "v": "C",
+      "t": "1/4"
+     },
+     {
+      "v": "D",
+      "t": "1/2"
+     }
+    ]
+   },
+   {
+    "num": 4,
+    "q": "Zadanie 4. Które wyrażenie ma największą wartość?  I: 2²⁴ : 2   II: 4¹² · 4   III: 2²⁵ : 8   IV: (4 · 8)⁴",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "B"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "I"
+     },
+     {
+      "v": "B",
+      "t": "II"
+     },
+     {
+      "v": "C",
+      "t": "III"
+     },
+     {
+      "v": "D",
+      "t": "IV"
+     }
+    ]
+   },
+   {
+    "num": 5,
+    "q": "Zadanie 5. W pewnej liczbie czterocyfrowej suma cyfr jest równa 3. Ile jest liczb czterocyfrowych spełniających ten warunek?",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "D"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "3"
+     },
+     {
+      "v": "B",
+      "t": "6"
+     },
+     {
+      "v": "C",
+      "t": "9"
+     },
+     {
+      "v": "D",
+      "t": "10"
+     }
+    ]
+   },
+   {
+    "num": 6,
+    "q": "Zadanie 6. Wartość wyrażenia (√100 − √36) : ∛(−8) jest równa   [w arkuszu zapisane jako ułamek: licznik √100 − √36, mianownik ∛−8]",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "C"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "4"
+     },
+     {
+      "v": "B",
+      "t": "2"
+     },
+     {
+      "v": "C",
+      "t": "−2"
+     },
+     {
+      "v": "D",
+      "t": "−4"
+     }
+    ]
+   },
+   {
+    "num": 7,
+    "q": "Zadanie 7. Trzy kolejne liczby naturalne to n, (n + 1), (n + 2). Suma każdych trzech kolejnych liczb naturalnych jest podzielna przez",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "B"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "2"
+     },
+     {
+      "v": "B",
+      "t": "3"
+     },
+     {
+      "v": "C",
+      "t": "5"
+     },
+     {
+      "v": "D",
+      "t": "6"
+     }
+    ]
+   },
+   {
+    "num": 8,
+    "q": "Zadanie 8. Kwiecień w pewnym roku: 1 kwietnia to poniedziałek, miesiąc ma 30 dni (ostatni dzień – wtorek 30). Wybieramy losowo jeden dzień tego miesiąca. Uzupełnij zdania.",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "options": [],
+    "rows": [
+     {
+      "label": "Prawdopodobieństwo, że wybrany dzień to wtorek, jest równe",
+      "answer": "B",
+      "options": [
+       {
+        "v": "A",
+        "t": "1/5"
+       },
+       {
+        "v": "B",
+        "t": "1/6"
+       }
+      ]
+     },
+     {
+      "label": "Prawdopodobieństwo, że numer dnia jest podzielny przez … , jest równe 2/15",
+      "answer": "D",
+      "options": [
+       {
+        "v": "C",
+        "t": "4"
+       },
+       {
+        "v": "D",
+        "t": "7"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "num": 9,
+    "q": "Zadanie 9. Dane są wyrażenia:  I. 1 − 2⅔ · 3   II. 3,4 − 2¼   III. 3¾ − 4,25   IV. 6 : 1,2.  Liczbami całkowitymi są wartości wyrażeń",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "C"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "I oraz II"
+     },
+     {
+      "v": "B",
+      "t": "II oraz III"
+     },
+     {
+      "v": "C",
+      "t": "I oraz IV"
+     },
+     {
+      "v": "D",
+      "t": "III oraz IV"
+     }
+    ]
+   },
+   {
+    "num": 10,
+    "q": "Zadanie 10. Ala wyruszyła na wycieczkę rowerową o 11:40, przejechała 28 km i dotarła do celu o 13:00. Jej prędkość była równa",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "D"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "10,5 km/h"
+     },
+     {
+      "v": "B",
+      "t": "12 km/h"
+     },
+     {
+      "v": "C",
+      "t": "16,8 km/h"
+     },
+     {
+      "v": "D",
+      "t": "21 km/h"
+     }
+    ]
+   },
+   {
+    "num": 11,
+    "q": "Zadanie 11. W układzie współrzędnych dane są odcinki AB i CD: A = (0, 0), B = (0, 4), C = (−2, 0), D = (6, 0). Oceń prawdziwość zdań.",
+    "type": "pf",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "t": "Odcinek AB ma taką samą długość jak odcinek CD.",
+      "answer": "F"
+     },
+     {
+      "t": "Odcinek AB jest prostopadły do odcinka CD.",
+      "answer": "P"
+     }
+    ]
+   },
+   {
+    "num": 12,
+    "q": "Zadanie 12. Bok AD równoległoboku ABCD ma długość 6, a przekątna BD, prostopadła do tego boku, ma długość 8. Obwód równoległoboku jest równy",
+    "pre": "<figure><img src=\"img/e8m6_12.png\" alt=\"Równoległobok ABCD, AD = 6, przekątna BD = 8 prostopadła do AD\" width=\"380\"></figure>",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "A"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "32"
+     },
+     {
+      "v": "B",
+      "t": "48"
+     },
+     {
+      "v": "C",
+      "t": "24"
+     },
+     {
+      "v": "D",
+      "t": "22"
+     }
+    ]
+   },
+   {
+    "num": 13,
+    "q": "Zadanie 13. Z ośmiu jednakowych patyczków zbudowano figurę S, która ma dwie osie symetrii. Oceń prawdziwość zdań (patyczków nie przesuwamy).",
+    "pre": "<figure><img src=\"img/e8m6_13.png\" alt=\"Figura S: kwadrat FECB z trójkątem AFB po lewej i trójkątem EDC po prawej\" width=\"380\"></figure>",
+    "type": "pf",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "t": "Po usunięciu patyczków AF i AB otrzymamy figurę, która ma jedną oś symetrii.",
+      "answer": "P"
+     },
+     {
+      "t": "Po usunięciu patyczka FE otrzymamy figurę, która nie ma osi symetrii.",
+      "answer": "F"
+     }
+    ]
+   },
+   {
+    "num": 14,
+    "q": "Zadanie 14. Na rysunku jest siatka sześcianu. Obwód tej siatki jest równy 70 cm. Pole powierzchni całkowitej sześcianu jest równe",
+    "pre": "<figure><img src=\"img/e8m6_14.png\" alt=\"Siatka sześcianu z sześciu kwadratów ułożonych zygzakiem\" width=\"330\"></figure>",
+    "type": "choice",
+    "mode": "all",
+    "max": 1,
+    "rows": [
+     {
+      "label": "",
+      "answer": "D"
+     }
+    ],
+    "options": [
+     {
+      "v": "A",
+      "t": "100 cm²"
+     },
+     {
+      "v": "B",
+      "t": "120 cm²"
+     },
+     {
+      "v": "C",
+      "t": "125 cm²"
+     },
+     {
+      "v": "D",
+      "t": "150 cm²"
+     }
+    ]
+   },
+   {
+    "section": "Zadania otwarte 15–20",
+    "sectionNote": "Wpisz najważniejsze obliczenia (np. 1/5 + 1/3 = …) i odpowiedź zdaniem. Pierwiastek pisz jako √, potęgę jako ^. Pełne rozwiązanie zostaw na kartce – tata może mi wysłać jej zdjęcie, wtedy ocenię dokładnie jak egzaminator.",
+    "num": 15,
+    "q": "Zadanie 15. Na klombie rośnie 150 tulipanów: czerwone, żółte i białe. 1/5 kwiatów jest czerwonych, a 1/3 żółtych. Oblicz, jaką część wszystkich tulipanów stanowią białe. Zapisz obliczenia.",
+    "type": "open",
+    "parts": [
+     {
+      "label": "Obliczenia i odpowiedź",
+      "max": 2,
+      "minWords": 3,
+      "model": "1/5 + 1/3 = 8/15; 1 − 8/15 = 7/15 (albo 30 + 50 = 80, 150 − 80 = 70, 70/150 = 7/15)."
+     }
+    ]
+   },
+   {
+    "num": 16,
+    "q": "Zadanie 16. Za celny rzut do kosza dostaje się +5 punktów, za nietrafiony −4 punkty. Janek zaczął od 0. Celnych rzutów miał 3 razy więcej niż nietrafionych i zdobył w sumie 132 punkty. Oblicz, ile razy Janek trafił do kosza. Zapisz obliczenia.",
+    "type": "open",
+    "parts": [
+     {
+      "label": "Obliczenia i odpowiedź",
+      "max": 3,
+      "minWords": 3,
+      "model": "x – nietrafione, 3x – celne: 5·3x − 4x = 132 → 11x = 132 → x = 12; celnych 36."
+     }
+    ]
+   },
+   {
+    "num": 17,
+    "q": "Zadanie 17. Promocje na szampon „Pięć ziół”: butelka 500 ml – „drugi taki sam produkt o 40% taniej”; butelka 250 ml – „czwarty taki sam produkt za 1 zł”. Ola kupiła 2 butelki po 500 ml i zapłaciła 24 zł. Ania kupiła 4 butelki po 250 ml i zapłaciła 23,50 zł. Czy koszt 1 litra szamponu BEZ promocji jest taki sam w butelkach 500 ml i 250 ml? Zapisz obliczenia.",
+    "type": "open",
+    "parts": [
+     {
+      "label": "Obliczenia i odpowiedź",
+      "max": 3,
+      "minWords": 3,
+      "model": "500 ml: x + 0,6x = 24 → x = 15 zł → 1 l = 30 zł. 250 ml: 3y + 1 = 23,50 → y = 7,50 zł → 1 l = 4 · 7,50 = 30 zł. Tak, taki sam."
+     }
+    ]
+   },
+   {
+    "num": 18,
+    "q": "Zadanie 18. Proste k i l są równoległe. Na prostej l są punkty D, A, B, na prostej k punkty C i E. Odcinek CD jest prostopadły do obu prostych. Kąt ACD = 40°, kąt ECB = 26°. Czy trójkąt ABC jest równoramienny? Odpowiedź uzasadnij.",
+    "pre": "<figure><img src=\"img/e8m6_18.png\" alt=\"Dwie proste równoległe k i l, odcinek CD prostopadły, kąt ACD 40 stopni, kąt ECB 26 stopni\" width=\"430\"></figure>",
+    "type": "open",
+    "parts": [
+     {
+      "label": "Uzasadnienie i odpowiedź",
+      "max": 2,
+      "minWords": 6,
+      "model": "∢DCE = 90°, więc ∢ACB = 90° − 40° − 26° = 24°; ∢ABC = ∢ECB = 26° (kąty naprzemianległe); ∢CAB = 180° − 24° − 26° = 130°. Wszystkie kąty różne → trójkąt nie jest równoramienny."
+     }
+    ]
+   },
+   {
+    "num": 19,
+    "q": "Zadanie 19. Trapez prostokątny ABCD: bok BC = 8 cm, kąt DAB = 45°, bok AB jest 3 razy dłuższy od boku CD. Oblicz pole trapezu. Zapisz obliczenia.",
+    "pre": "<figure><img src=\"img/e8m6_19.png\" alt=\"Trapez prostokątny ABCD, BC = 8 cm pionowo, kąt przy A 45 stopni\" width=\"330\"></figure>",
+    "type": "open",
+    "parts": [
+     {
+      "label": "Obliczenia i odpowiedź",
+      "max": 3,
+      "minWords": 3,
+      "model": "Wysokość 8, kąt 45° → AB − CD = 8; 3x − x = 8 → x = 4; CD = 4, AB = 12; P = (12 + 4)/2 · 8 = 64 cm²."
+     }
+    ]
+   },
+   {
+    "num": 20,
+    "q": "Zadanie 20. W graniastosłupie prostym o podstawie trójkąta prostokątnego najkrótsza krawędź podstawy ma 5 cm. Ściana boczna o największym polu jest kwadratem o polu 169 cm². Oblicz objętość graniastosłupa. Zapisz obliczenia.",
+    "type": "open",
+    "parts": [
+     {
+      "label": "Obliczenia i odpowiedź",
+      "max": 3,
+      "minWords": 3,
+      "model": "Kwadrat 13 × 13 → przeciwprostokątna 13, wysokość 13; druga przyprostokątna √(169 − 25) = 12; V = ½ · 5 · 12 · 13 = 390 cm³."
+     }
+    ]
+   }
+  ],
+  "grade": {
+   "o": "3",
+   "pct": 50,
+   "pts": "15/30"
+  },
+  "feedback": "<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n<h2 id=\"uwagi-h\">Uwagi do diagnozy (24 listopada)</h2>\n<div class=\"big\"><div><b>50%</b><span>wynik (15 / 30 p.)</span></div><div><b>8 / 14 p.</b><span>zadania zamknięte</span></div><div><b>7 / 16 p.</b><span>zadania otwarte</span></div><div><b>44 min</b><span>ze 125 minut</span></div></div>\n<p>Dobry start. <b>Liczby, potęgi, pierwiastki, równania i proporcje umiesz</b> – zadania 1–7 masz bezbłędnie. Najwięcej punktów tracisz w <b>geometrii</b> i w tym, że <b>nie zapisujesz, skąd bierzesz wynik</b>. Wykorzystałeś tylko 44 minuty ze 125 – na egzaminie ten czas jest Twój, wykorzystaj go na sprawdzanie.</p>\n<h3>Zadania zamknięte</h3>\n<ul>\n<li><b>Zad. 8:</b> druga część (7 → 2/15) dobrze, ale pierwsza nie. Wtorki w tym kwietniu to 2, 9, 16, 23 i 30 – jest ich <b>5</b>, więc 5/30 = <b>1/6</b> (B), a nie 1/5. Punkt jest tylko za obie części dobrze, dlatego 0 p.</li>\n<li><b>Zad. 9:</b> na stronie nie było zaznaczonej odpowiedzi, więc 0 p. Piszesz, że masz C – <b>C to dobra odpowiedź</b> (I = −7, IV = 5). Na egzaminie liczy się tylko to, co jest zaznaczone na karcie odpowiedzi.</li>\n<li><b>Zad. 10:</b> od 11:40 do 13:00 mija 1 h 20 min = 4/3 h, a 28 : 4/3 = <b>21 km/h</b> (D).</li>\n<li><b>Zad. 11:</b> odwrotnie: AB = 4, CD = 8, więc nie są równe (F), a AB leży na osi y, CD na osi x – są prostopadłe (P).</li>\n<li><b>Zad. 12:</b> z Pitagorasa AB = 10 (6² + 8² = 100), Obw = 2 · 6 + 2 · 10 = <b>32</b> (A).</li>\n<li><b>Zad. 13:</b> brak odpowiedzi. Nigdy nie zostawiaj pustego zadania zamkniętego – za złą odpowiedź nie odejmują punktów.</li>\n</ul>\n<h3>Zadania otwarte</h3>\n<ul>\n<li><b>Zad. 15 – 2/2 p.</b> Pełne rozwiązanie, brawo.</li>\n<li><b>Zad. 16 – 2/3 p.</b> Wynik 36 dobry, ale brakuje równania: x – nietrafione, 3x – celne, 5 · 3x − 4x = 132, 11x = 132.</li>\n<li><b>Zad. 17 – 2/3 p.</b> Ceny i wniosek dobre, ale skąd 15 zł i 7,50 zł? Zapisz: x + 0,6x = 24 oraz 3y + 1 = 23,50.</li>\n<li><b>Zad. 18 – 0/2 p.</b> Odpowiedź „nie” jest dobra, ale uzasadnienie nie: trójkąt równoramienny nie musi mieć kątów 60° (to równoboczny). Policz kąty: ∢ACB = 90° − 40° − 26° = 24°, ∢ABC = 26° (naprzemianległe), ∢CAB = 130° – wszystkie różne, więc nie jest równoramienny.</li>\n<li><b>Zad. 19 – 1/3 p.</b> Podstawy 4 i 12 znalazłeś, ale zapis „4 · 3 = 16” jest błędny (4 · 3 = 12, a 16 to 12 + 4) i zabrakło dzielenia przez 2: P = (12 + 4) : 2 · 8 = <b>64 cm²</b>.</li>\n<li><b>Zad. 20 – 0/3 p.</b> Brak rozwiązania. Kwadrat 169 cm² → bok 13, druga przyprostokątna 12 (Pitagoras), V = ½ · 5 · 12 · 13 = 390 cm³. Takie zadanie będziemy ćwiczyć na lekcjach.</li>\n</ul>\n<h3>Zapamiętaj na egzamin</h3>\n<ul>\n<li>W zadaniu otwartym zawsze zapisz <b>skąd</b> wynik: oznaczenie (x = …), równanie, obliczenia, odpowiedź zdaniem.</li>\n<li>Uzasadnienie w geometrii = <b>policzone kąty lub długości</b>, nie ogólne zdanie.</li>\n<li>Każde zadanie zamknięte musi mieć zaznaczoną odpowiedź.</li>\n</ul>\n</section>"
+ }
+];
+const MATERIALS=[
+ {
+  "id": "e8-mat-cke-2023",
+  "subject": "E8M",
+  "added": "2026-12-01",
+  "kind": "arkusz CKE – sprawdzone",
+  "grade": {
+   "o": "84%"
+  },
+  "title": "Arkusz CKE – egzamin ósmoklasisty 2023",
+  "sub": "Wydruk · 21 / 25 p. (arkusz 2023 był za 25 p.) · zamknięte 15 / 15 · zad. 19 brak (0 p.)",
+  "html": "<h2>Zadania zamknięte: 15 / 15 – bez jednego błędu!</h2>\n<p>Gofry, hasło, wyrażenie J, książki na półce, pierwiastki, jabłonie, potęgi, wyrażenia, wierzchołki, skala, prawdopodobieństwo, obwód prostokąta (56 cm), odcinki Agaty, kwadrat K i kąty w czworokącie – wszystko dobrze. Takiego wyniku w części zamkniętej jeszcze nie było – brawo!</p>\n<h2>Zadania otwarte: 6 / 10</h2>\n<ul>\n<li><b>Zad. 16 – 2 / 2.</b> Oznaczenie, równanie, wynik i odpowiedź – wzorowo. Możesz jeszcze dopisać krok 4x + 256 + 5x = 400.</li>\n<li><b>Zad. 17 – 2 / 2.</b> v = 700 : 50 = 14 m/s, długość = 14 · 15 = 210 m. Bardzo dobrze.</li>\n<li><b>Zad. 18 – 2 / 3.</b> Pole ACD = 8 cm² i pole ABC = 40 cm² – dobrze, ale <b>zatrzymałeś się przed końcem</b>. Pytanie było o wysokość: ½ · 8 · h = 40, więc 4h = 40, <b>h = 10 cm</b>. Zawsze przeczytaj jeszcze raz pytanie i sprawdź, czy na nie odpowiedziałeś.</li>\n<li><b>Zad. 19 – 0 / 3.</b> Brak rozwiązania (albo tata nie przysłał zdjęcia).</li>\n</ul>\n<div class=\"rule\"><b>Najważniejsze:</b> zadania zamknięte idą już bardzo dobrze. Punkty uciekają w otwartych – przez niedokończenie (zad. 18) i brak ostatniego zadania. Na egzaminie zostaw sobie czas na zadania 18–20.</div>"
+ },
+ {
+  "id": "e8-mat-kal-t4",
+  "subject": "E8M",
+  "added": "2026-11-29",
+  "kind": "kalendarz – sprawdzone",
+  "grade": {
+   "o": "93%"
+  },
+  "title": "Kalendarz ósmoklasisty – Tydzień IV: Zadania egzaminacyjne (Liczby)",
+  "sub": "Wydruk · 27 z 29 zrobionych zadań dobrze · do dokończenia: wtorek 6",
+  "html": "<h2>Świetny tydzień – 93%!</h2>\n<p>Woda w naczyniach, wiek Krzyśka, pierwiastki, 15 liczb dwucyfrowych, temperatura (−1°C), płytki 30 cm (154 sztuki), zaokrąglenia, kantor (480 $), harcerze (5 grup po 17), kroki, liczba 4968, dzbanek (0,4 kg), książka (11/15) i 2⁶ = 8 · 2³ – wszystko dobrze.</p>\n<h2>Czwartek – 6 / 6, bez błędu</h2>\n<p>x · y i x − y, deska 2,8 m, reszta 2, −√150 między −10 i −15, głosy (Ola 14, Paweł i Romek po 9 albo Ola 12, Paweł i Romek po 10) i herbata (torebki 68 zł, sypka 75 zł) – brawo! W zad. 5 dopisz jeszcze uzasadnienie: głosy pozostałych dzielą się po równo, więc Ola ma parzystą liczbę głosów, mniej niż 16, a więcej niż każdy z pozostałych, czyli więcej niż 10 – zostają tylko 12 i 14.</p>\n<h2>Do poprawy</h2>\n<ul>\n<li><b>Środa, zad. 2 – B (oś II).</b> Najpierw policz, ile kresek przypada na 1. Na osi II od −1 do 0 jest 5 kresek, więc kreska = 0,2, a 0,8 to <b>4</b> kreski od zera – na rysunku są tylko 3. Na osi III wszystko się zgadza (kreska = 1/6, −5/6 to 5 kresek).</li>\n<li><b>Piątek, zad. 1 – D.</b> Różnica x − y jest największa, gdy x jest jak największe (5), a y jak najmniejsze (−1): 5 − (−1) = <b>6</b>.</li>\n</ul>\n<h2>Na egzaminie licz się z zapisem</h2>\n<ul>\n<li>W zadaniach „Zapisz obliczenia” i „Odpowiedź uzasadnij” sam wynik nie wystarczy. Przykłady: zad. 4 z poniedziałku – wypisz <b>wszystkie</b> 15 liczb, nie „…”; płytki – napisz, że 30 = NWD(420, 330); kroki – 20 · 0,8 = 16 m, 16 · 1,1 = 17,6 m, <b>tata</b> przeszedł o 1,6 m więcej; liczba 4968 – suma cyfr 4 + 9 + 6 + 8 = 27 dzieli się przez 9.</li>\n<li>Kantor: 400 · 5,10 = <b>2040</b> zł (nie 2400), 2040 : 4,25 = 480 $ – wynik dobry, ale pilnuj przepisywania liczb.</li>\n</ul>\n<h2>Do dokończenia</h2>\n<ul><li>Wtorek, zad. 6. Podpowiedź: zapisz a = 6k + 1, b = 6m + 2, c = 6n + 2, d = 6p + 1 i dodaj.</li></ul>"
+ },
+ {
+  "id": "e8-mat-kal-t3",
+  "subject": "E8M",
+  "added": "2026-11-29",
+  "kind": "kalendarz – sprawdzone",
+  "grade": {
+   "o": "78%"
+  },
+  "title": "Kalendarz ósmoklasisty – Tydzień III: Potęgi i pierwiastki",
+  "sub": "Wydruk · 14 z 18 zrobionych zadań dobrze · do dokończenia: czwartek 3 i 4",
+  "html": "<h2>Dobrze: notacja wykładnicza i zamiana jednostek</h2>\n<p>Środa i piątek (wahadło, jednostki w tabeli) prawie bez błędu, sześciany 50³, rozkład 450 000, 3√2, 8√2, 30√5, platyna (24 razy) i tunel (50 km) – brawo.</p>\n<h2>Do poprawy</h2>\n<ul>\n<li><b>Poniedziałek, zad. 4 – B.</b> Policz każde do końca: A = 6¹⁹ : 6¹⁷ = 6² = 36, C = 6⁶ : 6⁴ = 36, D = 6¹⁰ : 6⁸ = 36, a B = (15 · 4 : 10)³ = 6³ = <b>216</b> – to jest inne.</li>\n<li><b>Wtorek, zad. 4 – A.</b> ∛54 = ∛(27 · 2) = <b>3∛2</b> (pod pierwiastkiem trzeciego stopnia szukasz sześcianu: 27), √150 = √(25 · 6) = 5√6.</li>\n<li><b>Piątek, zad. 1b.</b> 5,2 · 10⁴ − 4,9 · 10³ = 52 000 − 4 900 = <b>47 100 km</b>. Najpierw zamień oba na zwykłe liczby, potem odejmuj.</li>\n<li><b>Czwartek, zad. 3 – nie dokończone.</b> Dobry początek (5,4 · 10⁶ = 0,54 · 10⁷). Teraz dodaj: 1,03 · 10⁷ + 0,54 · 10⁷ = 1,57 · 10⁷.</li>\n</ul>\n<h2>Do dokończenia</h2>\n<ul><li>Czwartek, zad. 4 (a + b + c).</li></ul>"
+ },
+ {
+  "id": "e8-mat-kal-t2",
+  "subject": "E8M",
+  "added": "2026-11-29",
+  "kind": "kalendarz – sprawdzone",
+  "grade": {
+   "o": "82%"
+  },
+  "title": "Kalendarz ósmoklasisty – Tydzień II: Działania na liczbach",
+  "sub": "Wydruk · 14 z 17 zrobionych zadań dobrze · do dokończenia: czwartek 4, piątek 3a, 4, 5",
+  "html": "<h2>Bardzo dobrze: poniedziałek, wtorek i środa bez błędu</h2>\n<p>Szacowanie, prędkość, ceny za m², cale i jardy, jabłka, ułamki, Kasia i iloczyn, fałszywe równości, butelki (34) – wszystko dobrze.</p>\n<h2>Do poprawy</h2>\n<ul>\n<li><b>Piątek, zad. 1 (oś).</b> Jedna kreska to <b>nie</b> 1. Między −3 a 2 jest 5 jednostek i 4 odstępy, więc jedna kreska = 5 : 4 = <b>1,25</b>. Zaznaczone liczby: −10,5; −8; −6,75; −3; −0,5; 2; 4,5. Zawsze najpierw policz, ile jest warta jedna kreska.</li>\n<li><b>Piątek, zad. 3b (ostatnia luka).</b> Drapieżne ssaki: 2/15 · 3/7 = 2/35 = 6/105, płazy: 4/105. 6/105 &gt; 4/105, więc drapieżników jest <b>więcej niż</b> płazów. Pierwsze dwie luki (mniej niż, tyle samo co) dobrze.</li>\n<li><b>Czwartek, zad. 3.</b> Wynik 1/3 dobry, ale zapisz poprawnie: 1/6 − (<b>−</b>1/6) = 1/6 + 1/6 = 1/3.</li>\n</ul>\n<h2>Do dokończenia</h2>\n<ul>\n<li>Czwartek zad. 4 (a i b), piątek zad. 3a (jaka część to płazy) i zad. 4.</li>\n<li>Piątek zad. 5: dobrze rozdzieliłeś trasy krajowe (160 i 234 km po 2,80 zł) i zagraniczne (392, 437 i 212 km po 3,20 zł) – teraz policz i dodaj.</li>\n</ul>"
+ },
+ {
+  "id": "e8-mat-kal-t1",
+  "subject": "E8M",
+  "added": "2026-11-29",
+  "kind": "kalendarz – sprawdzone",
+  "grade": {
+   "o": "83%"
+  },
+  "title": "Kalendarz ósmoklasisty – Tydzień I: Liczby całkowite i ułamki",
+  "sub": "Wydruk · 24 z 29 zrobionych zadań dobrze · do dokończenia: piątek zad. 4",
+  "html": "<h2>Bardzo dobrze: poniedziałek, wtorek i środa bez błędu</h2>\n<p>Zaokrąglanie, dzielenie z resztą, podzielność, liczby pierwsze, NWW i NWD (132 – brawo!), temperatury, ułamki na rysunkach, porządkowanie ułamków i liczba −10 w zadaniu 3 z piątku – wszystko dobrze.</p>\n<h2>Do poprawy</h2>\n<ul>\n<li><b>Czwartek, zad. 3 (pierwsze zdanie) – P.</b> 33/5 = 6,6, a 6,6 &gt; 6,5, więc zdanie jest <b>prawdziwe</b>. Zamieniaj ułamek na dziesiętny, zanim porównasz.</li>\n<li><b>Piątek, zad. 2c.</b> ½ − |1| = ½ − 1 = <b>−½</b>. Zapisz wynik wyraźnie, bez skreśleń.</li>\n<li><b>Piątek, zad. 5 (osie).</b> Kółko pełne = ≤ lub ≥, kółko puste = &lt; lub &gt;. Patrz, w którą stronę idzie zaznaczona linia nad osią: ① x &lt; −1 ✓, ② <b>x &gt; −3</b>, ③ <b>x ≥ −1</b>, ④ x ≤ −3 ✓.</li>\n</ul>\n<h2>Piątek – dokończone zadania</h2>\n<ul>\n<li><b>Zad. 6:</b> a) 0,1(6) ✓, c) 5,(1) ✓. b) 2 3/7 = <b>2,(428571)</b> – okres ma 6 cyfr; dziel dalej, aż reszty zaczną się powtarzać.</li>\n<li><b>Zad. 7:</b> a = 0,21 ✓ i a = 0,37 ✓.</li>\n<li><b>Zad. 8:</b> NWD = 14 ✓, NWW = 72 072 ✓ – bardzo dobry rozkład na czynniki (na egzaminie będą tylko liczby do trzech cyfr).</li>\n</ul>\n<h2>Do dokończenia</h2>\n<ul><li>Piątek: zad. 4 (a i b).</li></ul>\n<div class=\"rule\"><b>Pamiętaj:</b> |liczba| to odległość od zera, więc zawsze ≥ 0. Minus <i>przed</i> kreskami zostaje: −|−0,4| = −0,4.</div>"
+ },
+ {
+  "id": "e8-mat-alg-cke-1",
+  "subject": "E8M",
+  "added": "2026-11-25",
+  "kind": "wydruk – sprawdzone",
+  "grade": {
+   "o": "60%"
+  },
+  "title": "Zadania z algebry z arkuszy CKE – część 1 (zamknięte)",
+  "sub": "Wydruk · sprawdzone 15 pierwszych zadań zamkniętych · 9 / 15 (60%)",
+  "html": "<h2>Wynik: 9 / 15 zadań (60%)</h2>\n<p>Dobrze: laptop (2021), przekątne (2021), n⁴ − 3 (2022), wyrażenie J, jabłonie i 4(x + 7) (2023), x(x + 4) − 3(2x − 5) (2024), wzór na a (2025), kocur i kotka (2026). <b>Zadanie z 2024 roku z minusem przed nawiasem masz dobrze – brawo!</b></p>\n<h2>Do poprawy</h2>\n<ul>\n<li><b>Egzamin 2021, zad. 8 – B, C.</b> a = 2n + 1: 2n jest zawsze parzyste, a +1 robi z niego liczbę <b>nieparzystą</b>. c − b = (2n² + 2n + 1) − (2n² + 2n) = <b>1</b>.</li>\n<li><b>Egzamin 2024, zad. 6 – C.</b> Równanie II jest złe: z 5x = y/w po pomnożeniu obu stron przez w wychodzi y = 5x · w, a nie 5x/w.</li>\n<li><b>Egzamin 2025, zad. 6 – A.</b> Policz wszystkie trzy kolory: fioletowe x, białe 4x, czarne 4x + 3 (białych jest o 3 <i>mniej</i>, więc czarnych o 3 <i>więcej</i>). Razem x + 4x + 4x + 3 = <b>9x + 3</b>.</li>\n<li><b>Egzamin 2026, zad. 8 – B, D.</b> ½ · 100 · 101 = <b>5050</b>. Druga część została pusta: ½n(n + 1) = ½n² + ½n. Zawsze zaznaczaj obie części.</li>\n<li><b>Egzamin 2026, zad. 11 – C.</b> Suma kątów czworokąta to <b>360°</b>: α + (α + 70°) + 2α + 90° = 360°, 4α = 200°, α = 50°, β = <b>120°</b>.</li>\n<li><b>Próbny luty 2026, zad. 5 – A, D.</b> a = 3 dobrze. Ale (3a − 4) − (a + 2) = 3a − 4 − a <b>− 2</b> = <b>2a − 6</b>. To ten sam błąd co na sprawdzianie: minus przed nawiasem zmienia znak <b>każdego</b> wyrazu, także liczby 2.</li>\n</ul>\n<div class=\"rule\"><b>Zapamiętaj:</b> −(a + 2) = −a − 2. Zanim zaznaczysz odpowiedź, sprawdź ją, wstawiając liczbę, np. a = 3: (9 − 4) − (3 + 2) = 0, a 2 · 3 − 6 = 0 ✓.</div>\n<p>Pozostałe zadania z wydruku (3 zamknięte i 9 otwartych) sprawdzę, gdy tata przyśle zdjęcia.</p>"
+ },
+ {
+  "id": "e8-mat-plan",
+  "subject": "E8M",
+  "added": "2026-11-24",
+  "kind": "plan nauki",
+  "title": "📋 Plan nauki do egzaminu z matematyki",
+  "sub": "Diagnoza 50% · cel: gotowość do 31 marca 2027 · egzamin 11 maja 2027",
+  "html": "<h2>Gdzie jesteś teraz</h2>\n<p>Diagnoza: <b>50%</b> (15/30 p.). Mocne strony: liczby, potęgi, pierwiastki, równania, proporcje, średnia. Do nadrobienia: <b>geometria</b> (kąty, Pitagoras, pola, bryły), <b>zapis rozwiązań</b> w zadaniach otwartych i kilka zadań „z życia” (prędkość, prawdopodobieństwo).</p>\n<div class=\"rule\"><b>Cel:</b> do końca marca pewne 70% i więcej w pełnym arkuszu CKE w 125 minut.</div>\n<h2>Jak się uczysz</h2>\n<ul>\n<li><b>2 razy w tygodniu po 45 minut:</b> wydrukowana lekcja z zadaniami (rozwiązujesz na kartce, tata przysyła zdjęcie).</li>\n<li><b>Raz w tygodniu krótki test</b> na stronie (15–20 minut).</li>\n<li>W każdym zadaniu otwartym: oznaczenie, równanie lub obliczenia, odpowiedź zdaniem.</li>\n</ul>\n<h2>Etap 1 · grudzień – planimetria (najwięcej punktów do zdobycia)</h2>\n<ul>\n<li>Kąty: proste równoległe, kąty naprzemianległe, suma kątów trójkąta, rodzaje trójkątów i jak <b>uzasadniać</b>.</li>\n<li>Twierdzenie Pitagorasa w trójkątach, prostokątach, równoległobokach.</li>\n<li>Pola i obwody: trapez (P = (a + b) : 2 · h), równoległobok, romb, koło. Obw zawsze z jednostką.</li>\n</ul>\n<h2>Etap 2 · styczeń – stereometria i układ współrzędnych</h2>\n<ul>\n<li>Graniastosłupy i ostrosłupy: siatki, pole powierzchni, objętość (V = Pp · H).</li>\n<li>Pitagoras w bryłach.</li>\n<li>Układ współrzędnych: długości odcinków, prostopadłość, symetria osiowa i środkowa.</li>\n</ul>\n<h2>Etap 3 · luty – zadania tekstowe i powtórka liczb</h2>\n<ul>\n<li>Prędkość, droga, czas (zamiana minut na godziny).</li>\n<li>Procenty, promocje, podwyżki i obniżki.</li>\n<li>Prawdopodobieństwo i liczenie możliwości (kalendarz, kostka, liczby).</li>\n<li>Ułamki zwykłe i dziesiętne w jednym działaniu; krótka powtórka algebry (znaki, minus przed nawiasem).</li>\n</ul>\n<h2>Etap 4 · marzec – pełne arkusze CKE</h2>\n<ul>\n<li>Co tydzień jeden prawdziwy arkusz z lat 2021–2026, w 125 minut, z kartą odpowiedzi.</li>\n<li>Po każdym arkuszu: poprawa błędów i 1 krótka lekcja z tego, co nie wyszło.</li>\n</ul>\n<h2>Kwiecień – maj</h2>\n<p>Utrzymanie formy: 1 arkusz co dwa tygodnie i powtórka wzorów.</p>"
+ },
+ {
+  "id": "mat-spr-algebra-1211",
+  "subject": "Matematyka",
+  "added": "2026-11-12",
+  "kind": "sprawdzian w szkole",
+  "grade": {
+   "o": "3"
+  },
+  "title": "Sprawdzian z algebry (12 listopada)",
+  "sub": "Sprawdzian w szkole · ocena 3",
+  "html": "<h2>Ocena: 3</h2>\n<p>Zaliczone, ale stać Cię na więcej. W ćwiczeniach przed sprawdzianem wynik obniżały głównie <b>drobne pomyłki w ostatnim kroku</b>, a nie to, że czegoś nie umiesz.</p>\n<h2>Na co uważać następnym razem</h2>\n<ul>\n<li><b>Ostatni krok rachunku:</b> sprawdzaj znaki, np. <code>2x − 3x = −x</code>, <code>−3 · 4 = −12</code>.</li>\n<li><b>Minus przed iloczynem nawiasów:</b> najpierw zapisz cały iloczyn w nawiasie, dopiero potem opuść nawias i zmień wszystkie znaki.</li>\n<li>Na koniec zostaw 2 minuty na przeliczenie każdego wyniku jeszcze raz.</li>\n</ul>\n<p>Te same typy zadań będą na egzaminie ósmoklasisty – ćwiczymy je dalej w części E8.</p>"
+ }
+];
+const PLAN_HTML="";
+const OPTU=(...a)=>a.map((t,k)=>({v:"ABCDEF"[k],t}));
+
+
+/* pokazuj tylko grupy tego wątku */
+if(typeof ONLY==="undefined"){var ONLY=["E8M", "E8M_ZAPAS", "Matematyka"];}
+GROUPS.splice(0,GROUPS.length,...GROUPS.filter(g=>ONLY.includes(g.key)));
+
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>(s||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+             del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const SKEY=id=>"testy_"+id, TKEY=id=>"testy_"+id+"_timer", AKEY=id=>"testy_"+id+"_attempts", HKEY=id=>"testy_"+id+"_hist";
+const isOpen=t=>t.type==="open";
+const taskMax=t=>isOpen(t)?t.parts.reduce((a,p)=>a+p.max,0):t.max;
+const sums=T=>{let c=0,o=0;T.tasks.forEach(t=>isOpen(t)?o+=taskMax(t):c+=taskMax(t));return{c,o,all:c+o};};
+const fmtDate=d=>{const [y,m,dd]=d.split("-");return `${+dd}.${m}.${y}`;};
+
+/* ---------------- ocena wg statutu szkoły (+/- w pasie 5 pp.) ---------------- */
+function gradeOf(p){if(p<=30)return"1";if(p<=35)return"2−";if(p<=45)return"2";if(p<=50)return"2+";if(p<=55)return"3−";if(p<=70)return"3";if(p<=75)return"3+";if(p<=80)return"4−";if(p<=84)return"4";if(p<=89)return"4+";if(p<=92)return"5−";if(p<=95)return"5+";return"6";}
+/* ---------------- hub ---------------- */
+function hub(){
+  document.title="Testy online";
+  const opened=store.get("testy_open")||{};
+  let h=`<header><h1>Testy online</h1><p>Kliknij nazwę, żeby rozwinąć listę testów. Najnowszy test jest na górze. Wynik wysyłasz tacie na WhatsApp po zakończeniu testu.</p></header>`;
+  GROUPS.forEach(g=>{
+    const list=TESTS.filter(t=>t.subject===g.key);
+    const mats=(typeof MATERIALS!=="undefined"?MATERIALS:[]).filter(m=>m.subject===g.key);
+    if(!list.length&&!mats.length)return;
+    const fresh=list.filter(t=>!t.grade&&!store.get(SKEY(t.id))&&!store.get(TKEY(t.id))).length;
+    h+=`<details class="grp${g.cert?" cert":""}" data-key="${g.key}"${opened[g.key]?" open":""}><summary><span class="gname">${esc(g.label)}</span>
+      <span class="gmeta">${fresh?`<span class="new">${fresh} do zrobienia</span>`:""}<span class="gcount">${list.length} ${list.length===1?"test":(list.length<5?"testy":"testów")}${mats.length?` + ${mats.length} do pobrania`:""}</span><span class="chev" aria-hidden="true">▾</span></span></summary>
+      ${g.desc?`<p class="gdesc">${g.desc}</p>`:""}<div class="cards">${mats.map(m=>`<a class="card mat${m.grade?" isdone":""}" href="#${m.id}">${m.grade?`<span class="grade${"123".includes(m.grade.o[0])?" low":""}"><small>ocena</small>${esc(m.grade.o)}</span>`:""}<div class="ctop"><span class="new mat${m.kind==="lekcja"?" lesson":""}">${m.kind||"zadanie do pobrania"}</span><span class="date">${fmtDate(m.added)}</span></div><b>${esc(m.title)}</b><span class="csub">${esc(m.sub)}</span></a>`).join("")}${g.plan?`<a class="card plan" href="#${g.plan}"><b>📋 Plan nauki do A2</b><span class="csub">Diagnoza, priorytety i fazy nauki do 31 marca 2027</span></a>`:""}`;
+    list.forEach(t=>{
+      const st=store.get(SKEY(t.id)),tm=store.get(TKEY(t.id)),s=sums(t);
+      let status="Nie rozpoczęty",cls="",gr="";
+      const school=!g.cert;
+      if(t.grade){const G=t.grade;status=`Zakończony · ${G.pts} p. (${G.pct}%)`;cls="done";
+        gr=school?`<span class="grade${"123".includes(G.o[0])?" low":""}"><small>ocena</small>${esc(G.o)}</span>`:`<span class="grade pct"><small>wynik</small>${G.pct}%</span>`;}
+      else if(st&&st.checked){cls="done";
+        if(s.o===0){const pct=Math.round(st.closedScore/s.c*100);status=`Zakończony · ${st.closedScore}/${s.c} p. (${pct}%)`;
+          gr=school?`<span class="grade${"123".includes(gradeOf(pct)[0])?" low":""}"><small>ocena</small>${gradeOf(pct)}</span>`:`<span class="grade pct"><small>wynik</small>${pct}%</span>`;}
+        else{status=`Zakończony · zamknięte ${st.closedScore}/${s.c} p. · otwarte sprawdzi Claude`;gr=`<span class="grade wait"><small>ocena</small>czeka</span>`;}}
+      else if(tm||st){status="W trakcie";cls="prog";}
+      h+=`<a class="card${cls==="done"?" isdone":""}" href="#${t.id}">${gr}
+        <div class="ctop">${!st&&!tm&&!t.grade?'<span class="new">nowy</span>':""}<span class="date">${fmtDate(t.added)}</span></div>
+        <b>${esc(t.title)}</b><span class="csub">${esc(t.sub)}</span>
+        <div class="cmeta"><span>${t.tasks.length} zadań · ${s.all} p. · ${t.minutes} min</span><span class="st ${cls}">${status}</span></div></a>`;
+    });
+    h+=`</div></details>`;
+  });
+  $("app").innerHTML=h;
+  $("bar").hidden=true;
+  document.querySelectorAll("details.grp").forEach(d=>d.addEventListener("toggle",()=>{const o=store.get("testy_open")||{};o[d.dataset.key]=d.open;store.set("testy_open",o);}));
+}
+
+/* ---------------- test ---------------- */
+function runTest(T){
+  document.title=T.title;
+  const S=sums(T);
+  let st=store.get(SKEY(T.id))||{v:{},checked:false,finishedAt:null,timedOut:false};
+  let h=`<a class="back" href="#">← Wszystkie testy</a>
+  <header><h1>${esc(T.title)}</h1><p>${esc(T.sub)}</p>
+   <div class="meta"><span class="chip">${T.subject}</span><span class="chip">${T.tasks.length} zadań</span><span class="chip">${S.all} punktów</span><span class="chip">${T.minutes} minut</span></div>
+   <div class="name"><label for="who">Imię</label><input type="text" id="who" autocomplete="given-name"></div>
+   <p class="note" style="margin-top:10px">Na rozwiązanie masz <b>${T.minutes} minut</b>. Zegar na dole ruszy 5 sekund po otwarciu testu; gdy czas się skończy, test sprawdzi się sam. Zadania zamknięte sprawdzają się automatycznie. Zadania otwarte (${S.o} p.) oceni Claude po wysłaniu wyniku tacie. Po sprawdzeniu nie można już zmieniać odpowiedzi. Odpowiedzi zapisują się w tej przeglądarce na bieżąco.</p>
+  </header>`;
+  if(T.requireOpen)h+=`<div class="must"><b>Uwaga: odpowiedź w każdym zadaniu jest obowiązkowa.</b> Testu nie da się zakończyć, dopóki wszystkie pola nie zostaną wypełnione (przy pisaniu – co najmniej minimalną liczbą słów). Pisz sam, bez tłumacza i bez kopiowania – ten test pokazuje, czego trzeba się jeszcze nauczyć.</div>`;
+  if(T.feedback)h+=T.feedback;
+  T.tasks.forEach((t,i)=>{h+=renderTask(t,i);});
+  h+=`<div class="banner" id="timeup">Czas minął. Test został sprawdzony automatycznie. Wyślij wynik tacie – zadania otwarte oceni Claude.</div>
+  <section class="task" id="summary" hidden>
+    <div class="th"><span class="num">✓</span><h2>Wynik</h2></div>
+    <p id="sumtext"></p>
+    <p class="note">Kliknij zielony przycisk: otworzy się WhatsApp z gotową wiadomością. Wybierz tatę i kliknij „Wyślij”.</p>
+    <div class="row"><a class="wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Wyślij wynik tacie na WhatsApp</a><button id="copy2" type="button">Kopiuj wynik</button><span class="copied" id="copied2"></span></div>
+    <textarea id="report" readonly hidden></textarea>
+  </section>`;
+  $("app").innerHTML=h;
+  $("bar").hidden=false;
+
+  const fields=()=>Array.from(document.querySelectorAll("#app input, #app select, #app textarea")).filter(e=>e.id&&e.id!=="report");
+  // restore
+  fields().forEach(f=>{if(f.id in st.v){if(f.type==="checkbox")f.checked=!!st.v[f.id];else if(f.type!=="radio")f.value=st.v[f.id];}});
+  Object.keys(st.v).filter(k=>k.startsWith("radio:")).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(6)}"][value="${st.v[k]}"]`);if(r)r.checked=true;});
+  function save(){st.v={};fields().forEach(f=>{if(f.type==="radio")return;st.v[f.id]=f.type==="checkbox"?(f.checked?1:0):f.value;});
+    document.querySelectorAll("#app input[type=radio]:checked").forEach(r=>st.v["radio:"+r.name]=r.value);store.set(SKEY(T.id),st);}
+  $("app").addEventListener("input",save);$("app").addEventListener("change",save);
+
+  // listening tasks read aloud by the browser's German voice
+  st.plays=st.plays||{};
+  const synth=window.speechSynthesis;let deVoices=[];
+  const loadVoices=()=>{try{deVoices=(synth?synth.getVoices():[]).filter(v=>/^de(-|_|$)/i.test(v.lang));}catch(e){deVoices=[];}};
+  loadVoices();if(synth&&"onvoiceschanged" in synth)synth.onvoiceschanged=loadVoices;
+  let speaking=false;
+  T.tasks.forEach((t,i)=>{if(!t.audio)return;const btn=$(`t${i+1}_play`),lab=$(`t${i+1}_plays`);
+    const upd=()=>{const n=st.plays[i]||0;lab.textContent=`Odsłuchania: ${n} / ${t.audio.plays}`;btn.disabled=n>=t.audio.plays||st.checked||speaking;};
+    upd();btn._upd=upd;
+    const tr=$(`t${i+1}_tr`),tx=$(`t${i+1}_text`);st.trans=st.trans||{};
+    if(st.trans[i]){tx.hidden=false;tr.hidden=true;}
+    tr.addEventListener("click",()=>{tx.hidden=false;tr.hidden=true;st.trans[i]=true;save();});
+    btn.addEventListener("click",()=>{
+      if(!synth){lab.textContent="Ta przeglądarka nie umie czytać tekstu na głos. Otwórz test w Chrome lub Edge.";return;}
+      loadVoices();
+      if(!deVoices.length){lab.textContent="Brak niemieckiego głosu w tej przeglądarce. Otwórz test w Chrome lub Edge.";return;}
+      if(speaking)return;speaking=true;st.plays[i]=(st.plays[i]||0)+1;save();
+      document.querySelectorAll(".play").forEach(b=>b.disabled=true);btn.textContent="🔊 Słuchaj…";
+      synth.cancel();
+      t.audio.lines.forEach(([who,text],k)=>{const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";
+        const vi=(who==="B"&&deVoices.length>1)?1:0;u.voice=deVoices[vi];u.rate=0.92;u.pitch=(who==="B"&&deVoices.length<2)?1.35:1;
+        if(k===t.audio.lines.length-1)u.onend=u.onerror=()=>{speaking=false;btn.textContent="▶ Odtwórz nagranie";document.querySelectorAll(".play").forEach(b=>b._upd&&b._upd());};
+        synth.speak(u);});
+    });
+  });
+
+  const radio=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value;
+  const mark=(el,ok)=>{if(!el)return;el.classList.remove("right","wrong");if(st.checked)el.classList.add(ok?"right":"wrong");};
+  const pts=(t,c,n)=>{if(t.scale){for(const [th,p] of t.scale)if(c>=th)return p;return 0;}if(t.mode==="all")return c===n?t.max:0;return Math.min(c,t.max);};
+  const okText=(v,acc)=>{v=norm(v);if(!v)return false;return acc.some(a=>Array.isArray(a)?a.every(x=>v.includes(norm(x))):(String(a).startsWith("=")?v.replace(/ /g,"")===norm(String(a).slice(1)).replace(/ /g,""):v.includes(norm(a))));};
+
+  function score(t,i){
+    const id="t"+(i+1);let c=0,n=0;
+    if(t.type==="choice"){t.rows.forEach((r,k)=>{n++;const ok=radio(`${id}_${k}`)===r.answer;if(ok)c++;mark(document.getElementById(`${id}_r${k}`),ok);});}
+    else if(t.type==="select"){t.rows.forEach((r,k)=>{n++;const s=$(`${id}_${k}`);const ok=s.value===r.answer;if(ok)c++;mark(s,ok);});}
+    else if(t.type==="pf"){t.rows.forEach((r,k)=>{n++;const ok=radio(`${id}_${k}`)===r.answer;if(ok)c++;mark(document.getElementById(`${id}_r${k}`),ok);});}
+    else if(t.type==="multi"){let all=true;t.items.forEach((it,k)=>{const ok=$(`${id}_${k}`).checked===!!it.c;all=all&&ok;mark($(`${id}_${k}`).parentElement,ok);});n=1;c=all?1:0;}
+    else if(t.type==="fill"){t.blanks.forEach((b,k)=>{n++;const e=$(`${id}_${k}`);const ok=b.kind==="select"?e.value===b.answer:okText(e.value,b.accept);if(ok)c++;mark(e,ok);});}
+    else if(t.type==="places"){t.groups.forEach((g,gi)=>{const seen=new Set();[0,1].forEach(k=>{n++;const e=$(`${id}_${gi}_${k}`);const v=norm(e.value);
+      const hit=v&&g.accept.find(a=>v.includes(norm(a)));const ok=!!hit&&!seen.has(hit);if(ok){seen.add(hit);c++;}mark(e,ok);});});}
+    return pts(t,c,n);
+  }
+
+  function render(){
+    let closedScore=0;
+    T.tasks.forEach((t,i)=>{
+      const sec=$("t"+(i+1));sec.classList.toggle("checked",st.checked);sec.classList.remove("done-ok","done-bad","done-part");
+      if(isOpen(t))return;
+      const p=score(t,i);const fb=sec.querySelector(".feedback");
+      if(st.checked){closedScore+=p;const s=p===t.max?"ok":(p===0?"bad":"part");sec.classList.add("done-"+s);fb.className="feedback fb-"+s;fb.innerHTML=`<b>${p} / ${t.max} p.</b> ${t.msg||""}`;}
+    });
+    fields().forEach(f=>{if(f.id!=="who")f.disabled=st.checked;});
+    document.querySelectorAll(".play").forEach(b=>b._upd&&b._upd());
+    if(st.checked){
+      st.closedScore=closedScore;store.set(SKEY(T.id),st);
+      $("score").innerHTML=!S.c?`Wysłane do oceny <small>wszystkie zadania (${S.o} p.) oceni Claude</small>`:`${closedScore} / ${S.c} p. <small>${S.o?`zamknięte · otwarte (${S.o} p.) oceni Claude`:Math.round(closedScore/S.c*100)+"%"}</small>`;
+      $("summary").hidden=false;
+      $("sumtext").innerHTML=(S.c?`Zadania zamknięte: <b>${closedScore} / ${S.c} p.</b>`:`Wszystkie zadania są otwarte.`)+(S.o?`<br>Zadania otwarte (razem ${S.o} p.): <b>do sprawdzenia przez Claude</b>.`:"")+` Wyślij wynik tacie, a dostaniesz ocenę i uwagi.`;
+      $("check").textContent="Test zakończony";$("check").disabled=true;
+      report(closedScore);
+    }
+  }
+
+  function report(c){
+    const who=$("who").value.trim()||"(bez imienia)";
+    const tm=store.get(TKEY(T.id));const used=(tm&&st.finishedAt)?Math.max(0,Math.round((st.finishedAt-tm)/1000)):null;
+    const lines=[`Test: ${T.title}`,`Uczeń: ${who}`];if(S.c)lines.push(`Zamknięte: ${c}/${S.c} p.`);if(S.o)lines.push(`Otwarte (${S.o} p.): do sprawdzenia przez Claude`);
+    if(used!=null)lines.push(`Czas: ${Math.floor(used/60)} min ${used%60} s z ${T.minutes} min${st.timedOut?" (czas minął)":""}`);
+    const att=store.get(AKEY(T.id))||1;lines.push(`Podejście: ${att}`);
+    const hist=store.get(HKEY(T.id))||[];
+    if(hist.length)lines.push("Wcześniejsze podejścia: "+hist.map(x=>`#${x.a}: ${x.done?x.s+"/"+S.c+" p.":"nieukończone"}${x.t!=null?`, ${Math.floor(x.t/60)} min ${x.t%60} s`:""}`).join(" · "));
+    lines.push("");
+    const per={},open={};
+    const secs={};let cur="";
+    T.tasks.forEach((t,i)=>{if(t.section)cur=t.section.split(" – ")[0];if(!isOpen(t)){const p=score(t,i);per[i+1]=p;lines.push(`Zad. ${i+1}: ${p}/${t.max}`);
+      if(cur){secs[cur]=secs[cur]||[0,0];secs[cur][0]+=p;secs[cur][1]+=t.max;}}});
+    if(Object.keys(secs).length)lines.push("","Części: "+Object.entries(secs).map(([k,v])=>`${k} ${v[0]}/${v[1]}`).join(" · "));
+    if(S.o)lines.push("","Odpowiedzi otwarte:");
+    T.tasks.forEach((t,i)=>{if(isOpen(t))t.parts.forEach((p,k)=>{const key=`${i+1}${t.parts.length>1?String.fromCharCode(97+k):""}`;const v=$(`t${i+1}_o${k}`).value.trim();open[key]=v;
+      lines.push(`[${key}] (max ${p.max} p.) ${v||"(brak odpowiedzi)"}`);});});
+    const raw={};fields().forEach(f=>{if(f.tagName==="TEXTAREA"||f.id==="who"||f.type==="radio")return;raw[f.id]=f.type==="checkbox"?(f.checked?1:0):f.value;});
+    document.querySelectorAll("#app input[type=radio]:checked").forEach(r=>raw[r.name]=r.value);
+    const data={test:T.id,v:3,who,closedScore:c,closedMax:S.c,openMax:S.o,closed:per,attempt:store.get(AKEY(T.id))||1,history:store.get(HKEY(T.id))||[],sections:secs,plays:st.plays,transcript:st.trans||{},tts:deVoices.length,open,raw,
+      start:tm?new Date(tm).toISOString():null,end:st.finishedAt?new Date(st.finishedAt).toISOString():null,usedSec:used,timedOut:!!st.timedOut};
+    {let h=2166136261;const str=JSON.stringify(data)+"|tw8";for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}data.sig=h.toString(16);}
+    lines.push("","---- DANE DLA CLAUDE (nie zmieniaj) ----",JSON.stringify(data));
+    $("report").value=lines.join("\n");
+    $("wa").href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));
+  }
+
+  $("copy2").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("report").value);$("copied2").textContent="Skopiowano.";}
+    catch(e){$("report").hidden=false;$("report").select();$("copied2").textContent="Zaznacz tekst poniżej i skopiuj ręcznie (Ctrl+C).";}});
+
+  const ABBR=new Set(["zsrs","zsrr","nkwd","pkwn","ss","krn","pzpr","rp","prl","nsdap","pc","sms","www","html","css"]);const words=v=>{const seen={};let n=0;(v||"").toLowerCase().split(/[\s.,;:!?…()\[\]"„”'\-–—]+/).forEach(w=>{const L=(w.match(/\p{L}/gu)||[]).length;if(!(/\d/.test(w)||(L>=2&&(/[aeiouyąęó]/.test(w)||ABBR.has(w)))))return;if(/^(.)\1+$/.test(w))return;seen[w]=(seen[w]||0)+1;if(seen[w]<=3)n++;});return n;};
+  document.querySelectorAll("#app textarea[data-min]").forEach(ta=>{const wc=$(ta.id+"_wc");if(!wc)return;const min=+ta.dataset.min;
+    const u=()=>{const n=words(ta.value);wc.textContent=`${n} ${n===1?"słowo":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"słowa":"słów")} (minimum ${min})`;wc.classList.toggle("short",n<min);};u();ta.addEventListener("input",u);});
+  // buttons
+  const chk=$("check");chk.disabled=false;chk.textContent="Zakończ i sprawdź";
+  chk.onclick=()=>{if(st.checked)return;
+    if(T.requireOpen){const miss=Array.from(document.querySelectorAll("#app textarea[data-min]")).find(ta=>words(ta.value)<+ta.dataset.min);
+      if(miss){const n=$("need");n.textContent="Nie możesz jeszcze zakończyć – każde zadanie wymaga odpowiedzi. Uzupełnij zaznaczone pole (sprawdź też minimalną liczbę słów).";n.hidden=false;
+        miss.classList.add("wrong");miss.scrollIntoView({block:"center"});miss.focus();setTimeout(()=>{n.hidden=true;miss.classList.remove("wrong");},6000);return;}}st.checked=true;if(!st.finishedAt)st.finishedAt=Date.now();save();render();timerStep();
+    const first=document.querySelector(".task.done-bad,.task.done-part");(first||$("summary")).scrollIntoView({block:"start"});};
+  const rs=$("reset");rs.textContent="Zacznij od nowa";
+  const sha=async t=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");};
+  const doReset=()=>{const tm=store.get(TKEY(T.id));const used=(tm&&st.finishedAt)?Math.max(0,Math.round((st.finishedAt-tm)/1000)):null;
+    const hist=store.get(HKEY(T.id))||[];hist.push({a:store.get(AKEY(T.id))||1,done:!!st.checked,s:st.checked?st.closedScore:null,t:used,end:st.finishedAt?new Date(st.finishedAt).toISOString():null});
+    store.set(HKEY(T.id),hist);store.del(SKEY(T.id));store.del(TKEY(T.id));location.reload();};
+  rs.onclick=()=>{const box=$("pinbox");box.hidden=false;$("pin").value="";$("pinmsg").textContent="";$("pin").focus();};
+  $("pincancel").onclick=()=>{$("pinbox").hidden=true;};
+  $("pinok").onclick=async()=>{const v=$("pin").value.trim();const h=RESET_HASH[T.id];
+    if(!h){doReset();return;}
+    let ok=false;try{ok=(await sha(T.id+":"+v))===h;}catch(e){ok=false;}
+    if(ok)doReset();else{$("pinmsg").textContent="Zły kod. Kod do ponownego rozwiązania testu ma tata.";}};
+  $("pin").onkeydown=e=>{if(e.key==="Enter")$("pinok").click();};
+
+  // timer
+  const DELAY=5*1000,LIMIT=T.minutes*60*1000;
+  let startAt=store.get(TKEY(T.id));
+  if(!startAt&&!st.checked){startAt=Date.now()+DELAY;store.set(TKEY(T.id),startAt);store.set(AKEY(T.id),(store.get(AKEY(T.id))||0)+1);}
+  const endAt=(startAt||Date.now())+LIMIT;
+  const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  clearInterval(window.__tick);
+  function timerStep(){
+    const now=Date.now(),t=$("timer");t.classList.remove("wait","soon","over");
+    if(st.checked&&!st.timedOut){$("tlabel").textContent="Zakończono";$("tval").textContent=startAt?fmt(endAt-Math.min(now,st.finishedAt||now)):"–";clearInterval(window.__tick);return;}
+    if(now<startAt){t.classList.add("wait");$("tlabel").textContent="Start za";$("tval").textContent=fmt(startAt-now);return;}
+    if(now<endAt){const left=endAt-now;$("tlabel").textContent="Pozostało";$("tval").textContent=fmt(left);if(left<=5*60*1000)t.classList.add("soon");return;}
+    t.classList.add("over");$("tlabel").textContent="Czas minął";$("tval").textContent="0:00";clearInterval(window.__tick);$("timeup").classList.add("show");
+    if(!st.checked){st.checked=true;st.timedOut=true;st.finishedAt=endAt;save();render();$("timeup").scrollIntoView({block:"start"});}
+  }
+  render();timerStep();
+  window.__tick=setInterval(timerStep,250);
+}
+
+function renderTask(t,i){
+  const id="t"+(i+1);
+  let b="";
+  if(t.type==="choice"){
+    const long=!!(t.options&&t.options[0]&&typeof t.options[0]==="object");
+    if(long||t.rows.some(r=>r.options)){t.rows.forEach((r,k)=>{const opts=r.options||t.options;b+=`<div class="sub" id="${id}_r${k}">${r.label?`<b>${esc(r.label)}</b>`:""}`+opts.map(o=>`<label class="row" for="${id}_${k}_${o.v}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o.v}" value="${o.v}"> ${o.v}) ${esc(o.t)}</label>`).join("")+`</div>`;});}
+    else{b+=`<table class="choice">`+t.rows.map((r,k)=>`<tr id="${id}_r${k}"><td>${esc(r.label)}</td>`+t.options.map(o=>`<td class="opt"><label for="${id}_${k}_${o}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o}" value="${o}">${o}</label></td>`).join("")+`</tr>`).join("")+`</table>`;}
+  }else if(t.type==="select"){
+    b+=`<div class="match">`+t.rows.map((r,k)=>`<select id="${id}_${k}" aria-label="${esc(r.label)}"><option value="">–</option>${t.options.map(o=>`<option value="${o}">${o}</option>`).join("")}</select><span>${esc(r.label)}</span>`).join("")+`</div>`;
+  }else if(t.type==="pf"){
+    b+=`<table class="choice">`+t.rows.map((r,k)=>`<tr id="${id}_r${k}"><td>${k+1}. ${esc(r.t)}</td>`+["P","F"].map(o=>`<td class="opt"><label for="${id}_${k}_${o}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o}" value="${o}">${o}</label></td>`).join("")+`</tr>`).join("")+`</table>`;
+  }else if(t.type==="multi"){
+    b+=`<div class="sub">`+t.items.map((it,k)=>`<label class="row" for="${id}_${k}"><input type="checkbox" id="${id}_${k}"> ${esc(it.t)}</label>`).join("")+`</div>`;
+  }else if(t.type==="fill"){
+    b+=`<p class="fill">`+t.html.replace(/\{\{(\d+)\}\}/g,(m,k)=>{const bl=t.blanks[+k];
+      if(bl.kind==="select")return `<select id="${id}_${k}" aria-label="Luka ${+k+1}"><option value="">…</option>${bl.options.map(o=>`<option value="${o.v}">${esc(o.t)}</option>`).join("")}</select>`;
+      return `<input type="text" id="${id}_${k}" aria-label="Luka ${+k+1}" style="width:min(${bl.w||160}px,100%)" autocomplete="off">`;})+`</p>`;
+  }else if(t.type==="places"){
+    b+=`<div class="cols">`+t.groups.map((g,gi)=>`<div><b>${esc(g.label)}</b>${[0,1].map(k=>`<input type="text" id="${id}_${gi}_${k}" aria-label="${esc(g.label)} ${k+1}" autocomplete="off">`).join("")}</div>`).join("")+`</div>`;
+  }else if(t.type==="open"){
+    b+=t.parts.map((p,k)=>`<div class="sub"><label for="${id}_o${k}">${p.label?`<b>${esc(p.label)}</b> `:""}<span class="pts">(${p.max} p.)</span></label><textarea id="${id}_o${k}" data-min="${p.minWords||1}"></textarea>
+      ${p.minWords?`<span class="wc" id="${id}_o${k}_wc">0 słów (minimum ${p.minWords})</span>`:""}
+      <div class="model">Tę odpowiedź oceni Claude. Omówienie z przykładową odpowiedzią pojawi się nad testem po sprawdzeniu.</div></div>`).join("");
+  }
+  const head=t.section?`<div class="secthead"><h2>${esc(t.section)}</h2>${t.sectionNote?`<p>${t.sectionNote}</p>`:""}</div>`:"";
+  const audio=t.audio?`<div class="player" data-task="${i}"><button type="button" class="play" id="${id}_play">▶ Odtwórz nagranie</button><span class="plays" id="${id}_plays">Odsłuchania: 0 / ${t.audio.plays}</span><button type="button" class="linkbtn" id="${id}_tr">Nie słyszę nagrania – pokaż tekst</button></div><div class="transcript" id="${id}_text" hidden>${t.audio.lines.map(([w,x])=>`<p>${t.audio.lines.length>1?`<b>${w==="A"?"–":"–"}</b> `:""}${esc(x)}</p>`).join("")}</div>`:"";
+  return `${head}<section class="task" id="${id}"><div class="th"><span class="num">${t.num||i+1}</span><h2>${esc(t.q)}</h2><span class="pts">0–${taskMax(t)} p.</span></div>
+    ${audio}${t.pre||""}${b}${isOpen(t)?"":'<div class="feedback"></div>'}</section>`;
+}
+
+function showMaterial(M){
+  document.title=M.title;$("bar").hidden=true;
+  $("app").innerHTML=`<a class="back" href="#">← Wszystkie testy</a><header><h1>${esc(M.title)}</h1><p>${esc(M.sub)}</p></header>
+   ${M.feedback||""}<section class="task lessonbody">${M.html}<div class="dl">${(M.files||[]).map((f,i)=>`<div class="dlrow"><button type="button" class="primary" data-i="${i}">⬇ ${esc(f.label)}</button><span class="note">${esc(f.note||"")}</span></div>`).join("")}</div>
+   <p class="note" id="dlmsg"></p></section>
+   ${M.answers?`<section class="task" id="ans"><div class="th"><h2>Odpowiedzi „na kartkę”</h2></div>
+     <p class="note">Wpisz tu wyniki, które w poleceniu mają być w miejscu kropek. Wyślą się tacie razem z czasem. Po kliknięciu „Skończyłem” nie można ich już zmienić.</p>
+     <div class="anslist">${M.answers.map((a,i)=>`<label for="ans_${i}"><span>${esc(a)}</span><input type="text" id="ans_${i}" autocomplete="off"></label>`).join("")}</div></section>`:""}
+   ${M.minutes?`<section class="task sw" id="sw"><div class="th"><h2>Stoper zadania</h2></div>
+     <p class="note">Kliknij „Zaczynam”, gdy masz otwarty plik i polecenie. Kliknij „Skończyłem”, gdy zapiszesz plik. Czas zobaczy tata i Claude.</p>
+     <div class="swrow"><div class="timer" id="swt"><span id="swl">Gotowy?</span><b id="swv">${M.minutes}:00</b></div>
+     <button type="button" class="primary" id="swstart">▶ Zaczynam</button><button type="button" id="swstop" hidden>■ Skończyłem</button></div>
+     <div id="swdone" hidden><p id="swsum"></p><div class="row"><a class="wa" id="swwa" href="https://wa.me/" target="_blank" rel="noopener">Wyślij czas tacie na WhatsApp</a><button type="button" id="swreset">Zacznij od nowa</button></div></div>
+   </section>`:""}`;
+  let dl=null;
+  const msg=t=>{$("dlmsg").textContent=t;};
+  document.querySelectorAll(".dl button").forEach(b=>b.addEventListener("click",async()=>{
+    const f=M.files[+b.dataset.i];
+    try{if(!dl&&window.claude&&claude.use)dl=await claude.use("downloads");}catch(e){dl=null;}
+    if(!dl){msg("Pobieranie nie działa w tym widoku. Otwórz stronę w przeglądarce na komputerze albo poproś tatę o pliki.");return;}
+    b.disabled=true;msg("Przygotowuję plik…");
+    try{const r=await fetch(f.path);if(!r.ok)throw {code:"fetch"};let blob=await r.blob();
+      if(f.b64){const t=(await blob.text()).trim();const bin=atob(t);const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);blob=new Blob([u]);}
+      await dl.save({filename:f.name,data:blob});msg("Zapisano: "+f.name+". Sprawdź folder Pobrane.");}
+    catch(e){const c=e&&e.code;msg(c==="declined"?"Anulowano pobieranie.":c==="rate_limited"?"Chwilę poczekaj i kliknij jeszcze raz.":"Nie udało się pobrać pliku. Poproś tatę o pliki.");}
+    finally{b.disabled=false;}
+  }));
+  stopwatch(M);
+}
+function stopwatch(M){
+  if(!M.minutes)return;
+  const K="mat_"+M.id,HK="mat_"+M.id+"_hist";
+  let st=store.get(K)||{};
+  const L=M.minutes*60000;
+  const fmt=ms=>{const s=Math.floor(Math.abs(ms)/1000);return (ms<0?"+":"")+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  const hm=t=>new Date(t).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
+  const day=t=>new Date(t).toLocaleDateString("pl-PL");
+  let tick=null;
+  const AK="mat_"+M.id+"_ans";const av=store.get(AK)||{};
+  (M.answers||[]).forEach((a,i)=>{const el=$("ans_"+i);el.value=av[i]||"";el.addEventListener("input",()=>{av[i]=el.value;store.set(AK,av);});});
+  function draw(){
+    (M.answers||[]).forEach((a,i)=>{$("ans_"+i).disabled=!!st.end;});
+    const t=$("swt");t.classList.remove("soon","over","wait");
+    const now=st.end||Date.now();
+    if(!st.start){$("swl").textContent="Gotowy?";$("swv").textContent=M.minutes+":00";$("swstart").hidden=false;$("swstop").hidden=true;$("swdone").hidden=true;return;}
+    const left=st.start+L-now;
+    $("swstart").hidden=true;$("swstop").hidden=!!st.end;
+    if(left>=0){$("swl").textContent=st.end?"Zostało":"Pozostało";$("swv").textContent=fmt(left);if(left<5*60000)t.classList.add("soon");}
+    else{$("swl").textContent="Ponad czas";$("swv").textContent=fmt(left);t.classList.add("over");}
+    if(st.end){clearInterval(tick);const used=Math.round((st.end-st.start)/1000);const mm=Math.floor(used/60),ss=used%60;
+      const hist=store.get(HK)||[];
+      $("swsum").innerHTML=`Zadanie zrobione w <b>${mm} min ${ss} s</b> (limit ${M.minutes} min). Start ${hm(st.start)}, koniec ${hm(st.end)}.`;
+      const lines=[`Zadanie: ${M.title}`,`Data: ${day(st.start)}`,`Start: ${hm(st.start)} · Koniec: ${hm(st.end)}`,`Czas pracy: ${mm} min ${ss} s (limit ${M.minutes} min)${used>M.minutes*60?" – PRZEKROCZONY":""}`,`Podejście: ${hist.length+1}`];
+      if(hist.length)lines.push("Wcześniejsze podejścia: "+hist.map((h,i)=>`#${i+1}: ${h.end?Math.round((h.end-h.start)/60000)+" min":"nieukończone"}`).join(" · "));
+      if(M.answers){lines.push("","Odpowiedzi na kartkę:");M.answers.forEach((a,i)=>lines.push(`${a}: ${(av[i]||"").trim()||"(brak)"}`));}
+      lines.push("","---- DANE DLA CLAUDE (nie zmieniaj) ----",JSON.stringify({task:M.id,answers:av,start:new Date(st.start).toISOString(),end:new Date(st.end).toISOString(),usedSec:used,limitMin:M.minutes,attempt:hist.length+1,history:hist}));
+      $("swwa").href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));$("swdone").hidden=false;}
+  }
+  $("swstart").onclick=()=>{st={start:Date.now()};store.set(K,st);draw();tick=setInterval(draw,500);};
+  let armed=false;
+  $("swstop").onclick=()=>{if(!armed){armed=true;$("swstop").textContent="Na pewno? Kliknij jeszcze raz";setTimeout(()=>{armed=false;$("swstop").textContent="■ Skończyłem";},4000);return;}
+    st.end=Date.now();store.set(K,st);draw();};
+  $("swreset").onclick=()=>{const box=$("pinbox");box.hidden=false;$("pin").value="";$("pinmsg").textContent="";$("pin").focus();
+    $("pincancel").onclick=()=>{box.hidden=true;};
+    $("pinok").onclick=async()=>{const v=$("pin").value.trim();let ok=false;
+      try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(M.id+":"+v));ok=Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")===RESET_HASH[M.id];}catch(e){}
+      if(ok){const h=store.get(HK)||[];h.push(Object.assign({},st,{answers:av}));store.set(HK,h);store.del(K);store.del(AK);location.reload();}else $("pinmsg").textContent="Zły kod. Kod ma tata.";};
+    $("pin").onkeydown=e=>{if(e.key==="Enter")$("pinok").click();};};
+  draw();if(st.start&&!st.end)tick=setInterval(draw,500);
+}
+function route(){
+  const h=location.hash.slice(1);const T=TESTS.find(t=>t.id===h);
+  window.scrollTo(0,0);
+  const M=(typeof MATERIALS!=="undefined"?MATERIALS:[]).find(m=>m.id===h);
+  if(M){clearInterval(window.__tick);showMaterial(M);return;}
+  if(T)runTest(T);else if(h==="plan-a2"&&typeof PLAN_HTML!=="undefined"){clearInterval(window.__tick);document.title="Plan nauki A2";$("app").innerHTML=PLAN_HTML;$("bar").hidden=true;}
+  else{clearInterval(window.__tick);hub();}
+}
+window.addEventListener("hashchange",()=>location.reload());
+route();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Testy online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* exam sheet: one centered column, task cards ruled like a school test, slate-blue accent */
+  --paper:#f6f7f9; --card:#ffffff; --ink:#1b2230; --muted:#5b6475; --line:#d8dce4;
+  --accent:#2f5d8a; --accent-soft:#e6eef7;
+  --ok:#1f7a4a; --ok-soft:#e3f3ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --display:"Source Serif 4", Georgia, serif; --body:"IBM Plex Sans", system-ui, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12161d; --card:#1a2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542;
+    --accent:#86b3e0; --accent-soft:#1f2c3b;
+    --ok:#6cc999; --ok-soft:#15291f; --bad:#f08a80; --bad-soft:#341a18; --warn:#e2b55a; --warn-soft:#30260f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12161d; --card:#1a2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542;
+  --accent:#86b3e0; --accent-soft:#1f2c3b;
+  --ok:#6cc999; --ok-soft:#15291f; --bad:#f08a80; --bad-soft:#341a18; --warn:#e2b55a; --warn-soft:#30260f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 120px;display:grid;gap:18px}
+header h1{font:700 1.75rem/1.2 var(--display);margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:500}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.name label{font-weight:500}
+input[type=text],textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+input[type=text]:focus,textarea:focus,select:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.name input{flex:1;min-width:200px}
+textarea{width:100%;min-height:92px;resize:vertical;line-height:1.5}
+.task{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px;display:grid;gap:12px;border-left:4px solid var(--line)}
+.task.done-ok{border-left-color:var(--ok)} .task.done-bad{border-left-color:var(--bad)} .task.done-part{border-left-color:var(--warn)}
+.th{display:flex;gap:12px;align-items:flex-start}
+.num{font:700 1.15rem/1 var(--display);color:var(--accent);min-width:1.6em;padding-top:3px}
+.th h2{font:600 1rem/1.45 var(--body);margin:0;flex:1}
+.pts{font-size:.85rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.list{margin:0;padding-left:0;list-style:none;display:grid;gap:4px}
+.source{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 6px 6px 0;font-style:italic}
+.source cite{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:6px}
+.sub{display:grid;gap:6px}
+.sub b{font-weight:600}
+table.choice{border-collapse:collapse;width:100%}
+table.choice td{border:1px solid var(--line);padding:8px 10px}
+table.choice td.opt{width:64px;text-align:center}
+.opt label{display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row select{min-width:70px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figure img{max-width:100%;border-radius:4px;border:1px solid var(--line)}
+figcaption{font-size:.88rem;color:var(--muted);text-align:center}
+.fill{line-height:2.3}
+.fill select{margin:0 4px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;padding-bottom:14px}
+.timeline::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--accent);border-radius:2px}
+.timeline div{display:grid;gap:4px;justify-items:center;font-size:.8rem;color:var(--muted)}
+.match{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols div{display:grid;gap:6px}
+@media (max-width:480px){.cols{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}}
+.feedback{display:none;border-radius:6px;padding:10px 12px;font-size:.93rem}
+.checked .feedback{display:block}
+.fb-ok{background:var(--ok-soft);color:var(--ok)} .fb-bad{background:var(--bad-soft);color:var(--bad)} .fb-part{background:var(--warn-soft);color:var(--warn)}
+.model{display:none;background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-size:.93rem}
+.checked .model{display:block}
+.model strong{color:var(--accent)}
+.self{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.self button{min-width:38px}
+.self button.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button{font:500 .95rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+.bar .in{max-width:780px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.score{font:700 1.2rem var(--display);font-variant-numeric:tabular-nums;margin-right:auto}
+.score small{font:400 .85rem var(--body);color:var(--muted);display:block}
+.wrong{outline:2px solid var(--bad);outline-offset:1px}
+.right{outline:2px solid var(--ok);outline-offset:1px}
+.note{font-size:.85rem;color:var(--muted)}
+.copied{font-size:.85rem;color:var(--ok)}
+.timer{display:grid;line-height:1.05;padding:4px 16px;border:2px solid var(--line);border-radius:8px;min-width:150px;text-align:center}
+.timer span{font-size:.85rem;color:var(--muted);font-weight:500}
+.timer b{font:700 2.4rem var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer.soon{border-color:var(--warn);background:var(--warn-soft)} .timer.soon b{color:var(--warn)}
+.timer.over{border-color:var(--bad);background:var(--bad-soft)} .timer.over b{color:var(--bad)}
+.timer.wait b{color:var(--accent)}
+.banner{display:none;background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:12px 14px;font-weight:600}
+.banner.show{display:block}
+.fb{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:18px;display:grid;gap:12px}
+.fb h2{font:700 1.3rem/1.25 var(--display);margin:0;text-wrap:balance}
+.fb h3{font:600 1rem var(--body);margin:6px 0 0}
+.fb p{margin:0}
+.fb .big{display:flex;gap:10px;flex-wrap:wrap}
+.fb .big div{border:1px solid var(--line);border-radius:6px;padding:8px 12px;display:grid;line-height:1.2}
+.fb .big b{font:700 1.4rem var(--display);font-variant-numeric:tabular-nums}
+.fb .big span{font-size:.8rem;color:var(--muted)}
+.fb ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.fb .ok{color:var(--ok);font-weight:600}.fb .bad{color:var(--bad);font-weight:600}
+.fb .tip{background:var(--accent-soft);border-radius:6px;padding:10px 12px}
+
+.wa{display:inline-flex;align-items:center;gap:8px;background:#1f8f4e;color:#fff;font-weight:600;text-decoration:none;border-radius:6px;padding:10px 16px}
+.wa:hover{background:#18763f}
+.wa:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.back{color:var(--accent);text-decoration:none;font-weight:500;justify-self:start}
+.back:hover{text-decoration:underline}
+.subject{display:grid;gap:10px}
+.subject h2{font:700 1.25rem var(--display);margin:8px 0 0;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.cards{display:grid;gap:10px}
+.card{display:grid;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--ink);text-decoration:none;border-left:4px solid var(--accent)}
+.card:hover{border-color:var(--accent)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card b{font:600 1.05rem/1.35 var(--body)}
+.csub{color:var(--muted);font-size:.9rem}
+.ctop{display:flex;gap:8px;align-items:center}
+.new{background:var(--accent);color:var(--card);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:1px 7px}
+.date{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.85rem;color:var(--muted);margin-top:4px}
+.st{font-weight:500}.st.done{color:var(--ok)}.st.prog{color:var(--warn)}
+.match select{min-width:64px}
+.fill input[type=text]{margin:0 4px}
+#app{display:grid;gap:18px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*EXTRA2*/
+.grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.gname{font:700 1.2rem var(--display)}
+.gmeta{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.chev{transition:transform .15s;font-size:1rem}
+.grp[open] .chev{transform:rotate(180deg)}
+.grp .cards{padding:0 12px 12px}
+.gdesc{margin:0;padding:0 16px 12px;color:var(--muted);font-size:.9rem}
+.grp.cert{border:2px solid var(--accent);background:var(--accent-soft)}
+.grp.cert .card{background:var(--card)}
+.secthead{border-bottom:2px solid var(--accent);padding:8px 2px 6px;display:grid;gap:4px}
+.secthead h2{font:700 1.3rem var(--display);margin:0;color:var(--accent)}
+.secthead p{margin:0;color:var(--muted);font-size:.9rem}
+.player{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.play{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:600}
+.play:disabled{opacity:.5;cursor:not-allowed}
+.plays{font-size:.88rem;color:var(--muted)}
+.source.de{font-style:normal}
+.ads p{margin:0 0 6px}
+.cards4{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0}
+.cards4 span{border:2px solid var(--accent);border-radius:8px;padding:10px 16px;font-weight:600;background:var(--card)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px;font-size:.85rem}
+.transcript{border:1px dashed var(--line);border-radius:6px;padding:10px 12px;font-size:.95rem}
+.transcript p{margin:0 0 6px}
+.wc{font-size:.82rem;color:var(--ok)}.wc.short{color:var(--warn)}
+.must{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:12px 14px}
+.must b{display:block;margin-bottom:4px}
+.card.plan{border-left-color:var(--ok)}
+.card.mat{border-left-color:var(--warn)}
+.new.mat{background:var(--warn)}
+.steps{margin:0;padding-left:22px;display:grid;gap:6px}
+.dl{display:grid;gap:10px}
+.dlrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.swrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sw .timer{min-width:140px}
+#swdone{display:grid;gap:8px}#swdone[hidden]{display:none}
+.lessonbody h2{font:700 1.15rem var(--display);margin:10px 0 0;color:var(--accent)}
+.lessonbody p,.lessonbody ul{margin:0}
+.lessonbody ul{padding-left:20px;display:grid;gap:5px}
+.rule{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 12px}
+.tblwrap{overflow-x:auto}
+.conj td,.conj th{text-align:center;padding:5px 6px;font-size:.92rem}
+.choice th{background:var(--accent-soft);padding:6px 8px;text-align:left;border:1px solid var(--line)}
+.new.lesson{background:var(--ok)}
+.anslist{display:grid;gap:8px}
+.anslist label{display:grid;grid-template-columns:1fr minmax(140px,220px);gap:10px;align-items:center}
+@media (max-width:520px){.anslist label{grid-template-columns:1fr}}
+code{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.9em}
+#pinbox{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:9;padding:16px}
+#pinbox[hidden]{display:none}
+.pinin{background:var(--card);border-radius:10px;padding:18px;max-width:360px;width:100%;display:grid;gap:8px}
+.pinin p{margin:0}
+#pin{width:90px;font-size:1.3rem;letter-spacing:.3em;text-align:center}
+.pinmsg{color:var(--bad);font-size:.9rem}
+.phase{border-top:1px solid var(--line);padding-top:8px}
+.phase h3{font:600 1.02rem var(--body);margin:4px 0}
+.phase ul{margin:0;padding-left:20px;display:grid;gap:4px}
+#need{position:fixed;left:16px;right:16px;bottom:92px;max-width:748px;margin:0 auto;background:var(--bad);color:#fff;border-radius:8px;padding:12px 14px;font-weight:600;z-index:5}
+:root{--dn-bg:#e9f3ec;--dn-line:#c3dccb;--dn-left:#6aa57f;--dn-ink:#22392b;--dn-mut:#4d6656;--dn-ok:#2f6b44;--gr-bg:#fbfaf6;--gr-line:#6aa57f;--gr-ink:#22392b;--lo-bg:#fdf1ef;--lo-ink:#b8382b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dn-bg:#26332c;--dn-line:#3c5246;--dn-left:#7fb894;--dn-ink:#e3eee7;--dn-mut:#b4c8bb;--dn-ok:#9fd8b2;--gr-bg:#1d2722;--gr-line:#7fb894;--gr-ink:#e3eee7;--lo-bg:#3a2826;--lo-ink:#ff9a8f}}
+:root[data-theme="dark"]{--dn-bg:#26332c;--dn-line:#3c5246;--dn-left:#7fb894;--dn-ink:#e3eee7;--dn-mut:#b4c8bb;--dn-ok:#9fd8b2;--gr-bg:#1d2722;--gr-line:#7fb894;--gr-ink:#e3eee7;--lo-bg:#3a2826;--lo-ink:#ff9a8f}
+.card{position:relative}
+.card.isdone{background:var(--dn-bg) !important;border-color:var(--dn-line);border-left-color:var(--dn-left);padding-right:104px;color:var(--dn-ink)}
+.card.isdone b{color:var(--dn-ink)}
+.card.isdone .csub,.card.isdone .date,.card.isdone .cmeta,.card.isdone .st{color:var(--dn-mut)}
+.card.isdone .st.done{color:var(--dn-ok);font-weight:700}
+.grade{position:absolute;top:12px;right:12px;min-width:76px;display:grid;justify-items:center;background:var(--gr-bg);border:2px solid var(--gr-line);border-radius:10px;padding:4px 8px 6px;font:700 2.1rem/1 var(--display);color:var(--gr-ink)}
+.grade small{font:600 .7rem var(--body);text-transform:uppercase;letter-spacing:.04em;color:var(--dn-mut);margin-bottom:3px}
+.grade.low{color:var(--lo-ink);border-color:var(--lo-ink);background:var(--lo-bg)}
+.grade.low small{color:var(--lo-ink)}
+.grade.pct{font-size:1.5rem}
+.grade.wait{font-size:1rem;color:#b07a10;border-color:#d8a23a}
+@media (max-width:520px){.card.isdone{padding-right:92px}.grade{min-width:66px;font-size:1.8rem}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div id="need" role="alert" hidden></div>
+<div id="pinbox" hidden><div class="pinin"><b>Ponowne rozwiązanie testu</b><p>Żeby zacząć od nowa, wpisz kod od taty.</p>
+<div class="row"><input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Kod od taty"><button type="button" class="primary" id="pinok">Zacznij od nowa</button><button type="button" id="pincancel">Anuluj</button></div><p id="pinmsg" class="pinmsg"></p></div></div>
+<div class="bar" id="bar" hidden><div class="in">
+  <div class="timer" id="timer" role="timer" aria-live="off"><span id="tlabel">Start za</span><b id="tval">0:05</b></div>
+  <div class="score" id="score">Rozwiązuj zadania<small>wynik pojawi się po sprawdzeniu</small></div>
+  <button id="reset" type="button">Zacznij od nowa</button>
+  <button class="primary" id="check" type="button">Zakończ i sprawdź</button>
+</div></div>
+<script>
+const RESET_HASH={"a2-diag-1": "b9554d389c85122ff10cc91c664dd00b9150d47e7fc1eb433bbc5623cedc98d6", "a2-diag-2": "b14026b4e11a5ece677c4b5052931284040c0177887d3cbbb2ca82840591681d", "a2-diag-3": "7a0802a104df71cce42b0c1b2d6c8165bc37aace2fe06415d29d06496a923593", "a2-l1-cw": "b2b2c6257505d3f90fc5adfa3c8e3be2689ec2b7b0cd3ac6aeb9bc2c8b159cb6", "a2-l2-cw": "ca0dabccd35ae80a663ef2b928c08fea4135373a4aa82c79ceded496fc88bcb0", "a2-dryl-weil": "3ee76866347b427c5fbd0ade835a74cdf9e64981bfeeac7194e0ac80a3b31073", "a2-l3-cw": "032ea5d6fa42d3ce16dac8bb136835e6e59cb194877137cf6da514b4523ed3a9", "niem-k1-spr": "1c078743675b0ad7ded29fdd78d506cc2e9c809b12b896210cb776fc28c3969c", "niem-k1-spr2": "2ce72cd3a9270bc148a4a3221acfc33bba123ba5c3d49937ef8688510cc6dde1"};
+const GROUPS=[
+ {key:"A2",label:"Certyfikat Niemiecki A2",cert:true,plan:"plan-a2",desc:"Przygotowanie do egzaminu Goethe-Zertifikat A2: Fit in Deutsch. Diagnoza zrobiona – plan nauki jest pierwszy na liście. Kolejne lekcje i testy będą się tu pojawiać."},
+ {key:"Niemiecki",label:"Niemiecki"},];
+
+const TESTS=[
+];
+
+const ABC=(a,b,c)=>[{v:"a",t:a},{v:"b",t:b},{v:"c",t:c}];
+TESTS.unshift(
+/* ================= DIAGNOZA A2 – CZĘŚĆ 1: LESEN + HÖREN ================= */
+{id:"a2-diag-1",subject:"A2",added:"2026-11-08",minutes:55,
+ title:"Test diagnozujący A2 – część 1: czytanie i słuchanie",
+ sub:"Lesen + Hören w formacie egzaminu Goethe-Zertifikat A2: Fit in Deutsch",
+ tasks:[
+ {section:"Lesen – czytanie (ok. 30 min)",sectionNote:"Na egzaminie: 4 części, 20 zadań, 30 minut. Polecenia są po niemiecku, tak jak na egzaminie.",
+  q:"Lesen, Teil 1. Lies den Text aus der Schülerzeitung und die Aufgaben. Wähle die richtige Lösung a, b oder c.",
+  pre:`<div class="source de"><b>Radio Pausenbrot – Schüler machen Radio</b><br>Seit zwei Jahren gibt es an der Gesamtschule Nord in Bremen ein eigenes Schulradio. Es heißt „Radio Pausenbrot“ und sendet jeden Dienstag und Donnerstag in der großen Pause, von 9.45 bis 10.05 Uhr. Zwölf Schülerinnen und Schüler aus den Klassen 7 bis 10 arbeiten mit. Sie schreiben Nachrichten aus der Schule, machen Interviews mit Lehrern und spielen Musik, die sich die Schüler wünschen.<br>Die Idee hatte die Musiklehrerin Frau Albers. „Am Anfang hatten wir nur ein altes Mikrofon und einen Laptop“, erzählt sie. Heute hat das Team ein kleines Studio im Keller. Das Geld dafür kommt vom Förderverein der Schule und von einem Flohmarkt, den die Radio-AG im letzten Sommer organisiert hat.<br>Der 15-jährige Malik ist von Anfang an dabei. „Am liebsten mache ich Interviews. Am Anfang war ich sehr nervös, aber jetzt macht es mir richtig Spaß.“ Wer mitmachen möchte, kann jeden Mittwoch um 14 Uhr ins Studio kommen. Vorkenntnisse braucht man nicht.</div>`,
+  type:"choice",mode:"each",max:5,options:[],
+  rows:[{label:"1. Radio Pausenbrot sendet …",answer:"b",options:ABC("jeden Tag in der Pause.","zweimal pro Woche.","nur am Mittwoch.")},
+        {label:"2. Im Radio-Team arbeiten …",answer:"b",options:ABC("nur Schüler aus der 10. Klasse.","zwölf Jugendliche.","Lehrer und Eltern.")},
+        {label:"3. Die Idee für das Schulradio hatte …",answer:"a",options:ABC("eine Lehrerin.","Malik.","der Förderverein.")},
+        {label:"4. Das Studio im Keller …",answer:"a",options:ABC("wurde mit Geld vom Flohmarkt und vom Förderverein bezahlt.","hat die Stadt Bremen bezahlt.","gibt es schon seit vielen Jahren.")},
+        {label:"5. Wer bei der Radio-AG mitmachen will, …",answer:"c",options:ABC("muss schon Erfahrung haben.","muss am Dienstag kommen.","kann am Mittwochnachmittag ins Studio gehen.")}],
+  msg:"Prawidłowo: 1b, 2b, 3a, 4a, 5c."},
+ {q:"Lesen, Teil 2. Du bist im Jugendzentrum „Kompass“. Lies die Infotafel. Wohin gehst du? Wähle a, b, c, d oder x (anderer Ort).",
+  pre:`<div class="source de"><b>Jugendzentrum Kompass – Wo finde ich was?</b><br><b>a) Erdgeschoss:</b> Café „Treffpunkt“ – Getränke, Snacks, Brettspiele · Info-Theke – Anmeldung für Kurse und Ausflüge<br><b>b) 1. Stock:</b> Computerraum – Hilfe bei Hausaufgaben, Programmierkurs (Mo, Mi) · Bibliothek – Bücher, Comics, Zeitschriften<br><b>c) 2. Stock:</b> Musikraum – Gitarre, Schlagzeug, Bandprobe · Tanzsaal – Hip-Hop (Di), Breakdance (Do)<br><b>d) Keller:</b> Fitnessraum · Tischtennis · Kicker<br><i>Die Fahrradwerkstatt ist im Hof, in der Garage hinter dem Haus.</i></div>`,
+  type:"select",options:["a","b","c","d","x"],mode:"each",max:5,
+  rows:[{label:"6. Du möchtest dich für den Ausflug an die Ostsee anmelden.",answer:"a"},
+        {label:"7. Du willst lernen, wie man ein Computerspiel programmiert.",answer:"b"},
+        {label:"8. Dein Fahrrad ist kaputt.",answer:"x"},
+        {label:"9. Du möchtest mit Freunden Tischtennis spielen.",answer:"d"},
+        {label:"10. Du möchtest Breakdance lernen.",answer:"c"}],
+  msg:"Prawidłowo: 6a, 7b, 8x (warsztat rowerowy jest na podwórku), 9d, 10c."},
+ {q:"Lesen, Teil 3. Lies die E-Mail. Wähle die richtige Lösung a, b oder c.",
+  pre:`<div class="source de">Hallo Kuba,<br>wie geht's dir? Ich bin seit Montag wieder zu Hause. Die Klassenfahrt nach München war super! Wir haben in einer Jugendherberge direkt im Zentrum gewohnt. Leider war unser Zimmer sehr klein und wir waren sechs Leute, deshalb habe ich nicht so gut geschlafen.<br>Am ersten Tag haben wir das Deutsche Museum besucht. Ich fand es toll, besonders die Flugzeuge. Meine Freundin Mia fand es langweilig, sie wollte lieber shoppen gehen. Am Mittwoch hat es den ganzen Tag geregnet, deshalb sind wir nicht in die Berge gefahren, sondern ins Schwimmbad gegangen. Das Beste war der letzte Abend: Wir haben zusammen gekocht und dann getanzt.<br>Du hast geschrieben, dass du im Juli nach Deutschland kommst. Das ist ja toll! Du kannst gern bei uns wohnen, meine Eltern finden die Idee auch gut. Mein Bruder ist dann bei unserer Oma, also kannst du sein Zimmer haben. Schreib mir bald, wann genau du kommst!<br>Viele Grüße<br>Lena</div>`,
+  type:"choice",mode:"each",max:5,options:[],
+  rows:[{label:"11. Lena hat in München …",answer:"b",options:ABC("bei einer Familie gewohnt.","in einer Jugendherberge gewohnt.","in einem Hotel gewohnt.")},
+        {label:"12. Lena hat schlecht geschlafen, weil …",answer:"a",options:ABC("das Zimmer klein war und viele Leute dort waren.","es auf der Straße laut war.","sie krank war.")},
+        {label:"13. Im Deutschen Museum …",answer:"b",options:ABC("hat sich Lena gelangweilt.","haben Lena die Flugzeuge gefallen.","war Mia begeistert.")},
+        {label:"14. Am Mittwoch …",answer:"b",options:ABC("ist die Klasse in die Berge gefahren.","war die Klasse schwimmen.","ist die Klasse shoppen gegangen.")},
+        {label:"15. Im Juli kann Kuba …",answer:"a",options:ABC("im Zimmer von Lenas Bruder schlafen.","bei Lenas Oma wohnen.","leider nicht kommen.")}],
+  msg:"Prawidłowo: 11b, 12a, 13b, 14b, 15a."},
+ {q:"Lesen, Teil 4. Sechs Jugendliche suchen einen Job oder einen Kurs. Lies die Anzeigen a–f. Welche Anzeige passt? Für eine Person gibt es keine Anzeige – dann wähle x.",
+  pre:`<div class="source de ads"><p><b>a)</b> Babysitter gesucht! Wir suchen für unseren Sohn (5) jemanden, der zweimal pro Woche nachmittags mit ihm spielt. Ab 15 Jahren.</p><p><b>b)</b> Hundefreund gesucht! Unsere Hündin Bella braucht am Samstag und Sonntag einen langen Spaziergang. 5 € pro Stunde.</p><p><b>c)</b> Nachhilfe in Mathe: Student hilft Schülern der Klassen 5–10. 12 € pro Stunde.</p><p><b>d)</b> Zeitungen austragen: jeden Samstag von 6 bis 9 Uhr, ab 13 Jahren. Du brauchst ein Fahrrad.</p><p><b>e)</b> Gitarrenunterricht für Anfänger in der Musikschule „Kolibri“, Gruppenkurs am Freitag.</p><p><b>f)</b> Ferienjob im Freibad: Wir suchen im August Hilfe im Kiosk. Ab 16 Jahren.</p></div>`,
+  type:"select",options:["a","b","c","d","e","f","x"],mode:"each",max:5,
+  rows:[{label:"16. Tim (14) hat ein Fahrrad und möchte am Wochenende morgens Geld verdienen.",answer:"d"},
+        {label:"17. Sara (15) liebt Tiere, hat aber nur am Wochenende Zeit.",answer:"b"},
+        {label:"18. Ole (13) hat in Mathe eine schlechte Note und braucht Hilfe.",answer:"c"},
+        {label:"19. Anna (16) möchte in den Sommerferien arbeiten.",answer:"f"},
+        {label:"20. Ben (14) möchte Klavier spielen lernen.",answer:"x"}],
+  msg:"Prawidłowo: 16d, 17b, 18c, 19f, 20x (kurs jest tylko na gitarę). Ogłoszenie a) do nikogo nie pasuje."},
+ /* ---- HÖREN ---- */
+ {section:"Hören – słuchanie (ok. 20 min)",sectionNote:"Nagrania czyta przeglądarka niemieckim głosem (najlepiej działa w Chrome lub Edge, z włączonym dźwiękiem). Najpierw przeczytaj pytanie, potem kliknij „Odtwórz”. Każde nagranie możesz odsłuchać tylko tyle razy, ile jest podane – jak na egzaminie.",
+  q:"Hören, Teil 1 – Text 1. Wann treffen sich die Schüler morgen?",
+  audio:{plays:2,lines:[["A","Achtung, eine Information für die Klassen 8a und 8b. Der Ausflug ins Theater morgen beginnt nicht um neun Uhr, sondern schon um halb neun. Bitte seid pünktlich am Haupteingang. Bringt auch etwas zu essen mit, denn die Cafeteria im Theater ist geschlossen."]]},
+  type:"choice",mode:"each",max:1,options:ABC("um 8.30 Uhr","um 9.00 Uhr","um 9.30 Uhr"),rows:[{label:"",answer:"a"}],
+  msg:"Prawidłowo: a – „schon um halb neun” (o 8.30). „Halb neun” = pół do dziewiątej!"},
+ {q:"Hören, Teil 1 – Text 2. Was soll Paul machen?",
+  audio:{plays:2,lines:[["B","Hallo Paul, hier ist Mama. Ich komme heute später nach Hause, erst um sieben. Im Kühlschrank ist noch Pizza von gestern. Kannst du bitte mit dem Hund rausgehen? Und vergiss deine Hausaufgaben nicht. Bis später!"]]},
+  type:"choice",mode:"each",max:1,options:ABC("Pizza kaufen","mit dem Hund spazieren gehen","Mama abholen"),rows:[{label:"",answer:"b"}],
+  msg:"Prawidłowo: b – „mit dem Hund rausgehen”."},
+ {q:"Hören, Teil 1 – Text 3. Wie ist das Wetter am Sonntagnachmittag?",
+  audio:{plays:2,lines:[["A","Und jetzt das Wetter für das Wochenende. Am Samstag scheint im Norden die Sonne, es wird bis zu zweiundzwanzig Grad warm. Am Sonntag kommen von Westen Wolken, und am Nachmittag gibt es Regen."]]},
+  type:"choice",mode:"each",max:1,options:ABC("Es ist sonnig.","Es regnet.","Es schneit."),rows:[{label:"",answer:"b"}],
+  msg:"Prawidłowo: b – „am Nachmittag gibt es Regen”."},
+ {q:"Hören, Teil 1 – Text 4. Wie viel bezahlt der Junge für die Jacke?",
+  audio:{plays:2,lines:[["A","Entschuldigung, wie viel kostet die blaue Jacke?"],["B","Die kostet neunundfünfzig Euro. Aber heute haben wir zwanzig Prozent Rabatt, dann kostet sie nur siebenundvierzig Euro."],["A","Oh, super, die nehme ich."]]},
+  type:"choice",mode:"each",max:1,options:ABC("20 Euro","47 Euro","59 Euro"),rows:[{label:"",answer:"b"}],
+  msg:"Prawidłowo: b – 47 euro (siebenundvierzig). Liczby czyta się od końca: sieben-und-vierzig."},
+ {q:"Hören, Teil 1 – Text 5. Welchen Film wollen die Freunde sehen?",
+  audio:{plays:2,lines:[["B","Hey Lukas, hast du am Freitag Zeit? Wir wollen ins Kino gehen. Aber nicht in den Actionfilm, der ist erst ab sechzehn. Wir gehen in die Komödie um achtzehn Uhr. Treffen wir uns vor dem Kino?"]]},
+  type:"choice",mode:"each",max:1,options:ABC("einen Actionfilm","eine Komödie","einen Horrorfilm"),rows:[{label:"",answer:"b"}],
+  msg:"Prawidłowo: b – „wir gehen in die Komödie”. Uwaga na pułapkę: „nicht in den Actionfilm”."},
+ {q:"Hören, Teil 4. Du hörst ein Interview mit der Fußballspielerin Emma. Sind die Aussagen richtig? Wähle Ja oder Nein.",
+  audio:{plays:2,lines:[["A","Emma, du bist fünfzehn und spielst schon in der Jugendnationalmannschaft. Wie oft trainierst du?"],["B","Viermal pro Woche nach der Schule, und am Wochenende haben wir meistens ein Spiel. Das ist viel, aber ich liebe Fußball."],["A","Und wie schaffst du das mit der Schule?"],["B","Das ist manchmal schwer. Meine Noten sind okay, aber nicht super. Mathe ist mein Problem. Zum Glück hilft mir mein Vater, er ist Mathelehrer."],["A","Hast du noch Zeit für Freunde?"],["B","Nicht so viel. Aber meine beste Freundin spielt auch in meiner Mannschaft, deshalb sehen wir uns fast jeden Tag."],["A","Was isst du vor einem Spiel?"],["B","Immer Nudeln. Und viel Wasser trinken ist wichtig. Süßigkeiten esse ich nur nach dem Spiel, wenn wir gewonnen haben."],["A","Was möchtest du später machen?"],["B","Natürlich Profi werden! Aber ich möchte auch studieren, vielleicht Sport oder Medizin."]]},
+  type:"choice",mode:"each",max:5,options:["Ja","Nein"],
+  rows:[{label:"1. Emma trainiert jeden Tag.",answer:"Nein"},{label:"2. Emma hat Probleme in Mathe.",answer:"Ja"},
+        {label:"3. Emma sieht ihre beste Freundin oft beim Training.",answer:"Ja"},{label:"4. Vor einem Spiel isst Emma gern Schokolade.",answer:"Nein"},
+        {label:"5. Emma will nur Fußballprofi werden und nicht studieren.",answer:"Nein"}],
+  msg:"Prawidłowo: 1 Nein (4 razy w tygodniu), 2 Ja, 3 Ja, 4 Nein (słodycze tylko po wygranym meczu), 5 Nein (chce też studiować)."}
+ ]},
+/* ================= DIAGNOZA A2 – CZĘŚĆ 2: GRAMMATIK + SCHREIBEN + SPRECHEN ================= */
+{id:"a2-diag-2",subject:"A2",added:"2026-11-08",minutes:50,
+ title:"Test diagnozujący A2 – część 2: gramatyka, pisanie, mówienie",
+ sub:"Gramatyka A2 + Schreiben w formacie egzaminu + Sprechen (w formie pisemnej)",
+ tasks:[
+ {section:"Grammatik – gramatyka (ok. 15 min)",sectionNote:"Tej części nie ma osobno na egzaminie, ale bez niej nie da się dobrze pisać i mówić. Pokaże, co trzeba powtórzyć.",
+  q:"Perfekt. Wähle die richtige Form.",type:"fill",mode:"each",max:5,
+  html:"1. Gestern {{0}} ich mit dem Bus zur Schule gefahren.<br>2. Wir {{1}} am Wochenende Pizza gegessen.<br>3. Hast du die Hausaufgaben schon {{2}}?<br>4. Meine Schwester ist heute um sechs Uhr {{3}}.<br>5. Was {{4}} ihr in den Ferien gemacht?",
+  blanks:[{kind:"select",answer:"bin",options:[{v:"habe",t:"habe"},{v:"bin",t:"bin"},{v:"war",t:"war"}]},
+          {kind:"select",answer:"haben",options:[{v:"sind",t:"sind"},{v:"hatten",t:"hatten"},{v:"haben",t:"haben"}]},
+          {kind:"select",answer:"gemacht",options:[{v:"machen",t:"machen"},{v:"gemacht",t:"gemacht"},{v:"gemachte",t:"gemachte"}]},
+          {kind:"select",answer:"aufgestanden",options:[{v:"aufgestanden",t:"aufgestanden"},{v:"aufgestehen",t:"aufgestehen"},{v:"geaufsteht",t:"geaufsteht"}]},
+          {kind:"select",answer:"habt",options:[{v:"seid",t:"seid"},{v:"habt",t:"habt"},{v:"hat",t:"hat"}]}],
+  msg:"Prawidłowo: bin (fahren → sein), haben, gemacht, aufgestanden, habt. Ruch z miejsca na miejsce i zmiana stanu → sein; reszta → haben."},
+ {q:"Artikel und Präpositionen (Akkusativ / Dativ). Wähle die richtige Form.",type:"fill",mode:"each",max:5,
+  html:"6. Ich lege das Buch auf {{0}} Tisch.<br>7. Das Buch liegt auf {{1}} Tisch.<br>8. Ich fahre mit {{2}} Fahrrad zur Schule.<br>9. Kannst du {{3}} bitte helfen?<br>10. Das Geschenk ist für {{4}} Mutter.",
+  blanks:[{kind:"select",answer:"den",options:[{v:"dem",t:"dem"},{v:"den",t:"den"},{v:"der",t:"der"}]},
+          {kind:"select",answer:"dem",options:[{v:"den",t:"den"},{v:"die",t:"die"},{v:"dem",t:"dem"}]},
+          {kind:"select",answer:"dem",options:[{v:"das",t:"das"},{v:"dem",t:"dem"},{v:"den",t:"den"}]},
+          {kind:"select",answer:"mir",options:[{v:"mich",t:"mich"},{v:"mir",t:"mir"},{v:"ich",t:"ich"}]},
+          {kind:"select",answer:"meine",options:[{v:"meiner",t:"meiner"},{v:"meinem",t:"meinem"},{v:"meine",t:"meine"}]}],
+  msg:"Prawidłowo: den (legen – wohin? → Akk.), dem (liegen – wo? → Dat.), dem (mit + Dat.), mir (helfen + Dat.), meine (für + Akk.)."},
+ {q:"Satzbau. Welcher Satz ist richtig?",type:"choice",mode:"each",max:5,options:[],
+  rows:[{label:"11.",answer:"a",options:ABC("Ich bleibe zu Hause, weil ich krank bin.","Ich bleibe zu Hause, weil bin ich krank.","Ich bleibe zu Hause, weil ich bin krank.")},
+        {label:"12.",answer:"b",options:ABC("Es regnet, deshalb wir bleiben zu Hause.","Es regnet, deshalb bleiben wir zu Hause.","Es regnet, deshalb wir zu Hause bleiben.")},
+        {label:"13.",answer:"c",options:ABC("Ich glaube, dass ist der Test leicht.","Ich glaube, dass der Test ist leicht.","Ich glaube, dass der Test leicht ist.")},
+        {label:"14.",answer:"a",options:ABC("Wann fängt der Film an?","Wann anfängt der Film?","Wann fängt an der Film?")},
+        {label:"15.",answer:"b",options:ABC("Ich kann heute nicht gehen ins Kino.","Ich kann heute nicht ins Kino gehen.","Ich heute kann nicht ins Kino gehen.")}],
+  msg:"Prawidłowo: 11a, 12b, 13c, 14a, 15b. Po weil/dass czasownik idzie na koniec; po deshalb czasownik od razu na 2. miejscu; przedrostek (an) i bezokolicznik na sam koniec."},
+ {q:"Formen. Wähle die richtige Form.",type:"fill",mode:"each",max:5,
+  html:"16. Ich habe {{0}} Hunger.<br>17. Mein Bruder ist {{1}} als ich.<br>18. Kinder, {{2}} bitte eure Zimmer auf!<br>19. Ich freue {{3}} auf die Ferien.<br>20. Wir fahren im Sommer {{4}} Österreich.",
+  blanks:[{kind:"select",answer:"keinen",options:[{v:"nicht",t:"nicht"},{v:"kein",t:"kein"},{v:"keinen",t:"keinen"}]},
+          {kind:"select",answer:"älter",options:[{v:"alter",t:"alter"},{v:"älter",t:"älter"},{v:"mehr alt",t:"mehr alt"}]},
+          {kind:"select",answer:"räumt",options:[{v:"räumen",t:"räumen"},{v:"räum",t:"räum"},{v:"räumt",t:"räumt"}]},
+          {kind:"select",answer:"mich",options:[{v:"mich",t:"mich"},{v:"mir",t:"mir"},{v:"sich",t:"sich"}]},
+          {kind:"select",answer:"nach",options:[{v:"in",t:"in"},{v:"nach",t:"nach"},{v:"zu",t:"zu"}]}],
+  msg:"Prawidłowo: keinen (der Hunger → keinen), älter, räumt (tryb rozkazujący do „ihr”), mich, nach (kraje bez rodzajnika → nach)."},
+ /* ---- SCHREIBEN ---- */
+ {section:"Schreiben – pisanie (ok. 20 min)",sectionNote:"Na egzaminie: 2 zadania, 30 minut, bez słownika. Pamiętaj o wszystkich trzech punktach polecenia i o powitaniu i pożegnaniu.",
+  q:"Schreiben, Teil 1. Du bist mit deiner Freundin Clara am Freitag im Kino verabredet. Du kannst aber nicht kommen. Schreib Clara eine SMS: Entschuldige dich. Schreib, warum du nicht kommen kannst. Mach einen neuen Vorschlag (Tag und Uhrzeit). Schreib 20–30 Wörter.",
+  type:"open",parts:[{label:"",max:5,model:"Hallo Clara, es tut mir leid, aber ich kann am Freitag nicht ins Kino kommen. Ich bin krank und muss zu Hause bleiben. Können wir am Sonntag um 17 Uhr gehen? Liebe Grüße, (dein Name). (Ocena: 3 punkty polecenia, długość, poprawność.)"}]},
+ {q:"Schreiben, Teil 2. Deine Deutschlehrerin, Frau Becker, macht am Samstag mit der Klasse einen Ausflug in den Zoo. Schreib ihr eine E-Mail: Bedanke dich für die Einladung. Schreib, warum du nicht mitkommen kannst. Frag, ob es noch einen anderen Ausflug gibt. Schreib 30–40 Wörter. (Achtung: Frau Becker = „Sie“!)",
+  type:"open",parts:[{label:"",max:5,model:"Liebe Frau Becker, vielen Dank für die Einladung zum Ausflug in den Zoo. Leider kann ich am Samstag nicht mitkommen, denn meine Familie fährt zu meiner Oma. Gibt es vielleicht noch einen anderen Ausflug? Viele Grüße, (dein Name). (Ocena: forma „Sie”, 3 punkty polecenia, 30–40 słów.)"}]},
+ /* ---- SPRECHEN ---- */
+ {section:"Sprechen – mówienie, wersja pisemna (ok. 15 min)",sectionNote:"Na egzaminie mówisz w parze. Tutaj napisz to, co byś powiedział – sprawdzimy, czy umiesz zadawać pytania i mówić o sobie. Pisz tak, jak mówisz, krótkimi zdaniami.",
+  q:"Sprechen, Teil 1. Du bekommst vier Karten mit Themen. Schreib zu jeder Karte eine Frage an deinen Partner. Danach schreib deine eigenen Antworten auf diese vier Fragen.",
+  pre:`<div class="source de cards4"><span>Geburtstag?</span><span>Wohnort?</span><span>Lieblingsessen?</span><span>Sprachen?</span></div>`,
+  type:"open",parts:[{label:"Twoje 4 pytania",max:4,model:"Wann hast du Geburtstag? · Wo wohnst du? · Was isst du am liebsten? / Was ist dein Lieblingsessen? · Welche Sprachen sprichst du? (Ważne: szyk pytania – czasownik na 2. miejscu po słowie pytającym.)"},
+                     {label:"Twoje 4 odpowiedzi",max:4,model:"Ich habe am 3. März Geburtstag. · Ich wohne in einem Dorf bei Gdańsk. · Am liebsten esse ich Pizza. · Ich spreche Polnisch, Deutsch und Englisch."}]},
+ {q:"Sprechen, Teil 2. Erzähl über dich. Thema: Was machst du am Wochenende? Schreib 5–6 Sätze. Ideen: Sport? Freunde? Familie? Computer? Was hast du letztes Wochenende gemacht?",
+  type:"open",parts:[{label:"",max:4,model:"Am Wochenende schlafe ich lange. Am Samstag spiele ich oft Fußball mit meinen Freunden. Am Sonntag essen wir mit der Familie zu Mittag. Am Abend spiele ich manchmal Computerspiele. Letztes Wochenende war ich mit meinen Eltern in Gdańsk, wir sind am Meer spazieren gegangen. (Ocena: zakres tematu, różne czasowniki, czas przeszły, poprawność.)"}]},
+ {q:"Sprechen, Teil 3. Dein Freund schlägt vor: „Gehen wir am Samstag um 15 Uhr ins Schwimmbad?“ Du hast am Samstag um 15 Uhr Training. Antworte ihm und mach einen anderen Vorschlag.",
+  type:"open",parts:[{label:"",max:2,model:"Tut mir leid, am Samstag um 15 Uhr habe ich Training. Geht es bei dir am Sonntag um 11 Uhr? / Wie wäre es mit Samstag um 18 Uhr?"}]}
+ ]}
+);
+
+TESTS.unshift(
+/* ================= DIAGNOZA A2 – CZĘŚĆ 3: SCHREIBEN + SPRECHEN ================= */
+{id:"a2-diag-3",subject:"A2",added:"2026-11-08",minutes:25,requireOpen:true,
+ title:"Test diagnozujący A2 – część 3: pisanie i mówienie",
+ sub:"Schreiben i Sprechen w formacie egzaminu – wszystkie odpowiedzi obowiązkowe",
+ tasks:[
+ {section:"Schreiben – pisanie",sectionNote:"Na egzaminie te dwa zadania to 25 punktów. Napisz wszystkie trzy punkty polecenia, dodaj powitanie i pożegnanie.",
+  q:"Schreiben, Teil 1. Du bist heute um 16 Uhr mit deinem Freund Max verabredet: Ihr wollt zusammen Fahrrad fahren. Du hast aber Zahnschmerzen und musst zum Zahnarzt. Schreib Max eine SMS: Sag das Treffen ab. Schreib, warum. Schlag einen neuen Termin vor. Schreib 20–30 Wörter.",
+  type:"open",parts:[{label:"",max:5,minWords:15,model:"Hallo Max, sorry, ich kann heute um 16 Uhr nicht Fahrrad fahren. Ich habe Zahnschmerzen und muss zum Zahnarzt. Hast du morgen um 15 Uhr Zeit? Bis dann, (Name)"}]},
+ {q:"Schreiben, Teil 2. Dein Trainer, Herr Wagner, organisiert am Sonntag ein Fußballturnier für die Jugendmannschaft. Schreib ihm eine E-Mail: Bedanke dich für die Information. Schreib, dass du kommst und was du mitbringst. Frag, wann das Turnier beginnt. Schreib 30–40 Wörter. (Achtung: Herr Wagner = „Sie“!)",
+  type:"open",parts:[{label:"",max:5,minWords:20,model:"Lieber Herr Wagner, vielen Dank für die Information über das Turnier. Ich komme gern am Sonntag und bringe einen Kuchen und Wasser mit. Können Sie mir bitte sagen, wann das Turnier beginnt? Viele Grüße, (Name)"}]},
+ {section:"Sprechen – mówienie (wersja pisemna)",sectionNote:"Na egzaminie mówisz w parze. Tu napisz dokładnie to, co powiedziałbyś na głos. Pytania: słowo pytające + czasownik + ty/du.",
+  q:"Sprechen, Teil 1. Du hast vier Karten. Schreib zu jeder Karte eine Frage an deinen Partner und deine eigene Antwort auf diese Frage.",
+  pre:`<div class="source de cards4"><span>Familie?</span><span>Haustier?</span><span>Schule?</span><span>Lieblingsfach?</span></div>`,
+  type:"open",parts:[
+   {label:"Karta „Familie?” – pytanie i Twoja odpowiedź",max:2,minWords:6,model:"Wie viele Geschwister hast du? – Ich habe einen Bruder."},
+   {label:"Karta „Haustier?” – pytanie i Twoja odpowiedź",max:2,minWords:6,model:"Hast du ein Haustier? – Ja, ich habe einen Hund. / Nein, ich habe kein Haustier."},
+   {label:"Karta „Schule?” – pytanie i Twoja odpowiedź",max:2,minWords:6,model:"In welche Klasse gehst du? – Ich gehe in die achte Klasse."},
+   {label:"Karta „Lieblingsfach?” – pytanie i Twoja odpowiedź",max:2,minWords:6,model:"Was ist dein Lieblingsfach? – Mein Lieblingsfach ist Sport."}]},
+ {q:"Sprechen, Teil 2. Erzähl über dich. Thema: Meine Schule. Schreib 5–6 Sätze. Ideen: Wie kommst du zur Schule? Welche Fächer magst du (nicht)? Was machst du in der Pause? Was hast du gestern in der Schule gemacht?",
+  type:"open",parts:[{label:"",max:4,minWords:30,model:"Ich fahre jeden Tag mit dem Bus zur Schule. Ich mag Sport und Informatik, aber Chemie mag ich nicht. In der Pause spreche ich mit meinen Freunden. Gestern haben wir in Deutsch einen Test geschrieben."}]},
+ {q:"Sprechen, Teil 3. Du und deine Freundin Lea wollt zusammen ein Geschenk für eure Lehrerin kaufen. Lea fragt: „Können wir am Donnerstag nach der Schule gehen?“ Du hast am Donnerstag bis 17 Uhr Nachhilfe. Antworte Lea und mach zwei andere Vorschläge.",
+  type:"open",parts:[{label:"",max:3,minWords:15,model:"Am Donnerstag kann ich leider nicht, ich habe bis 17 Uhr Nachhilfe. Geht es am Freitag um 14 Uhr? Oder vielleicht am Samstagvormittag?"}]}
+ ]}
+);
+
+const PLAN_HTML=`
+<a class="back" href="#">← Wszystkie testy</a>
+<header><h1>Plan nauki do certyfikatu A2</h1><p>Goethe-Zertifikat A2: Fit in Deutsch · egzamin 31 maja 2027, Goethe-Institut Warszawa · zapisy tylko 28–29 kwietnia 2027</p>
+<div class="meta"><span class="chip">cel: gotowość do 31 marca 2027</span><span class="chip">20 tygodni</span><span class="chip">ok. 1,5–2 h tygodniowo + lekcje w szkole</span></div></header>
+
+<section class="fb"><h2>Gdzie jesteś teraz (diagnoza z 8 listopada)</h2>
+<div class="big"><div><b>75%</b><span>czytanie</span></div><div><b>80%</b><span>słuchanie</span></div><div><b>55%</b><span>gramatyka</span></div><div><b>~10%</b><span>pisanie</span></div><div><b>~50%</b><span>mówienie</span></div></div>
+<p>Rozumiesz już sporo – czytanie i słuchanie są blisko poziomu A2. Najwięcej punktów tracisz w <b>pisaniu</b>, bo nie robisz tego, o co prosi polecenie. Dziś egzamin dałby ok. 45/100 pkt, do zdania trzeba 60, a do progu części pisemnej brakuje kilkunastu punktów. Dobra wiadomość: pisanie najłatwiej poprawić, bo SMS i e-mail na egzaminie zawsze wyglądają tak samo.</p>
+<h3>Twoje 5 priorytetów</h3>
+<ul>
+<li><b>Czytaj polecenie i zaznacz 3 punkty</b>, zanim zaczniesz pisać. Każdy punkt = jedno zdanie.</li>
+<li><b>Odmiana czasownika:</b> du <i>hast, kommst, heißt</i> · Sie <i>haben, kommen</i> · ihr <i>habt, seid</i>.</li>
+<li><b>Szyk zdania:</b> czasownik na 2. miejscu (<i>Am Sonntag <u>habe</u> ich…</i>), po <i>weil/dass</i> na końcu.</li>
+<li><b>Przypadki:</b> <i>einen Hund, keinen Hunger, dein/deine, legen → den / liegen → dem</i>.</li>
+<li><b>Pułapki w czytaniu i słuchaniu:</b> <i>nicht …, sondern …</i>, zmiana osoby, podobne słowa.</li>
+</ul></section>
+
+<section class="task"><div class="th"><h2>Tydzień nauki – schemat</h2></div>
+<table class="choice">
+<tr><td><b>Sesja 1</b> (20–30 min)</td><td>Gramatyka: krótka lekcja + ćwiczenia online</td></tr>
+<tr><td><b>Sesja 2</b> (20–30 min)</td><td>Pisanie: 1 SMS albo 1 e-mail według szablonu – ocenia Claude</td></tr>
+<tr><td><b>Sesja 3</b> (20 min, gdy jest czas)</td><td>Czytanie lub słuchanie w formacie egzaminu</td></tr>
+<tr><td><b>Weekend</b> (30–45 min)</td><td>Słówka z tematu tygodnia + mini-test tygodnia</td></tr>
+</table>
+<p class="note">Tydzień z wyjazdem lub chorobą? Zrób chociaż sesję 2 (pisanie). W każdej fazie jest tydzień zapasu, więc nic się nie zawali.</p></section>
+
+<section class="task"><div class="th"><h2>Fazy</h2></div>
+<div class="phase"><h3>Faza 1 · 9 XI – 20 XII · Fundamenty (6 tyg.)</h3><ul>
+<li>Odmiana czasowników (du/Sie/ihr), czasowniki modalne, szyk: pytania, czasownik na 2. miejscu, <i>weil/dass/deshalb</i>.</li>
+<li>Pisanie: jak czytać polecenie; szablon SMS (powitanie – 3 punkty – pożegnanie). Zwroty: <i>Tut mir leid, ich kann nicht… / Ich habe Zahnschmerzen… / Hast du am … Zeit?</i></li>
+<li>Czytanie: pułapki <i>nicht…sondern, aber, doch</i>.</li>
+<li>Tematy słówek: szkoła, rodzina, czas wolny, godziny i daty (<i>halb neun</i>!).</li>
+<li>Wspólnie z konkursem z niemieckiego (II etap 16 XII) – ta sama gramatyka.</li>
+<li><b>Sprawdzian fazy:</b> SMS min. 3/5 pkt, gramatyka min. 70%.</li></ul></div>
+<div class="phase"><h3>Faza 2 · 21 XII – 31 I · Przypadki i e-mail (6 tyg., w tym święta)</h3><ul>
+<li>Akkusativ/Dativ, przyimki, <i>legen/liegen, stellen/stehen</i>, zaimki dzierżawcze, <i>kein</i>; Perfekt (sein czy haben).</li>
+<li>Pisanie: e-mail formalny na „Sie” (<i>Lieber Herr…/Liebe Frau…, Vielen Dank für…, Können Sie mir sagen…?</i>).</li>
+<li>Mówienie: karty z pytaniami (Teil 1) i umawianie terminu (Teil 3): <i>Geht es am…? Wie wäre es mit…? Da kann ich leider nicht.</i></li>
+<li>Słuchanie w naturalnym tempie (nagrania Goethe, Deutsche Welle).</li>
+<li><b>Sprawdzian fazy:</b> pisanie min. 15/25, mówienie (pisemnie) min. 60%.</li></ul></div>
+<div class="phase"><h3>Faza 3 · 1 II – 15 III · Format egzaminu (6 tyg., z feriami)</h3><ul>
+<li>Każda część egzaminu po kolei: Lesen 1–4, Hören 1–4, Schreiben 1–2, Sprechen 1–3, na czas.</li>
+<li>Mówienie Teil 2 – krótkie wypowiedzi na typowe tematy: weekend, szkoła, kieszonkowe, wakacje, jedzenie, urodziny, sport.</li>
+<li>Słówka: zakupy, zdrowie, pogoda, podróże, mieszkanie.</li>
+<li><b>Sprawdzian fazy:</b> pół egzaminu próbnego, min. 60%.</li></ul></div>
+<div class="phase"><h3>Faza 4 · 16 III – 31 III · Egzaminy próbne (2 tyg.)</h3><ul>
+<li>Dwa pełne egzaminy próbne w warunkach egzaminacyjnych (oficjalny Modellsatz i Übungssatz Goethe z nagraniami).</li>
+<li>Poprawa ostatnich słabych punktów.</li>
+<li><b>Cel:</b> min. 70/100 pkt, pisanie min. 18/25, mówienie min. 17/25.</li></ul></div>
+<div class="phase"><h3>Kwiecień – maj · Utrwalanie</h3><ul>
+<li>1–2 sesje tygodniowo, mówienie w parach z nauczycielką.</li>
+<li><b>Zapisy na egzamin: 28–29 kwietnia 2027</b> (tylko 2 dni!).</li>
+<li>Ostatni egzamin próbny na początku maja.</li></ul></div>
+</section>
+<p class="note">Lekcje, ćwiczenia i testy pojawiają się w zakładce „Certyfikat Niemiecki A2” po kolei, w miarę postępów – plan może się zmieniać po każdym sprawdzianie.</p>
+`;
+
+const MATERIALS=[
+
+];
+
+MATERIALS.unshift(
+/* ---------------- NIEMIECKI A2 – LEKCJA 1 ---------------- */
+{id:"a2-lekcja-1",subject:"A2",added:"2026-11-09",kind:"lekcja",
+ title:"Lekcja 1: Odmiana czasownika, szyk zdania i SMS",
+ sub:"Faza 1 planu · ok. 20 minut czytania · potem „Ćwiczenia do lekcji 1”",
+ html:`
+<h2>1. Odmiana – trzy końcówki, które musisz znać na pamięć</h2>
+<p>W teście napisałeś <i>habst du, wer ist du, was ist du Lieblingsfach</i>. Zapamiętaj prostą zasadę:</p>
+<div class="rule"><b>du → -st</b> &nbsp;·&nbsp; <b>ihr → -t</b> &nbsp;·&nbsp; <b>Sie / sie / wir → tak jak bezokolicznik</b></div>
+<div class="tblwrap"><table class="choice conj">
+<tr><th></th><th>sein</th><th>haben</th><th>kommen</th><th>heißen</th><th>sprechen</th><th>fahren</th><th>helfen</th></tr>
+<tr><td>ich</td><td>bin</td><td>habe</td><td>komme</td><td>heiße</td><td>spreche</td><td>fahre</td><td>helfe</td></tr>
+<tr><td><b>du</b></td><td><b>bist</b></td><td><b>hast</b></td><td><b>kommst</b></td><td><b>heißt</b></td><td><b>sprichst</b></td><td><b>fährst</b></td><td><b>hilfst</b></td></tr>
+<tr><td>er/sie/es</td><td>ist</td><td>hat</td><td>kommt</td><td>heißt</td><td>spricht</td><td>fährt</td><td>hilft</td></tr>
+<tr><td>wir</td><td>sind</td><td>haben</td><td>kommen</td><td>heißen</td><td>sprechen</td><td>fahren</td><td>helfen</td></tr>
+<tr><td><b>ihr</b></td><td><b>seid</b></td><td><b>habt</b></td><td><b>kommt</b></td><td><b>heißt</b></td><td><b>sprecht</b></td><td><b>fahrt</b></td><td><b>helft</b></td></tr>
+<tr><td>sie/<b>Sie</b></td><td>sind</td><td>haben</td><td>kommen</td><td>heißen</td><td>sprechen</td><td>fahren</td><td>helfen</td></tr>
+</table></div>
+<ul>
+<li><b>Haczyk 1:</b> <i>haben</i> gubi „b”: du <b>hast</b>, er <b>hat</b>. Nigdy „habst”.</li>
+<li><b>Haczyk 2:</b> <i>sprechen, helfen, essen, nehmen</i> zmieniają <b>e → i</b> przy du i er: <i>du sprichst, du hilfst, du isst</i>. <i>fahren, schlafen</i>: <b>a → ä</b>: <i>du fährst</i>.</li>
+<li><b>Haczyk 3:</b> „dein / deine” = twój / twoja: <i>Was ist <b>dein</b> Lieblingsfach? Wie heißt <b>deine</b> Schwester?</i></li>
+<li><b>Sie</b> (wielką literą) = Pan/Pani. Do nauczyciela i trenera: <i>Können <b>Sie</b> mir helfen?</i></li>
+</ul>
+
+<h2>2. Pytania – szyk</h2>
+<div class="rule"><b>Słowo pytające + czasownik + du + reszta?</b> &nbsp;→&nbsp; <i>Wo <u>wohnst</u> du? Wann <u>hast</u> du Geburtstag?</i><br>
+<b>Pytanie tak/nie: czasownik na początku</b> &nbsp;→&nbsp; <i><u>Hast</u> du ein Haustier? <u>Spielst</u> du Fußball?</i></div>
+<p>Słowa pytające: <b>Wer?</b> kto · <b>Was?</b> co · <b>Wo?</b> gdzie · <b>Woher?</b> skąd · <b>Wohin?</b> dokąd · <b>Wann?</b> kiedy · <b>Wie?</b> jak · <b>Wie viele?</b> ile · <b>Warum?</b> dlaczego · <b>Welche/r/s?</b> który</p>
+<p>Karty na egzaminie → gotowe pytania: <i>Geburtstag? → Wann hast du Geburtstag? · Wohnort? → Wo wohnst du? · Geschwister? → Hast du Geschwister? · Hobby? → Was machst du gern in deiner Freizeit?</i></p>
+
+<h2>3. Szyk zdania – czasownik na 2. miejscu</h2>
+<div class="rule">Czasownik jest <b>zawsze na drugim miejscu</b>, nawet gdy zdanie zaczyna się od czasu lub miejsca.</div>
+<ul>
+<li><i>Ich spiele am Sonntag Fußball.</i> → <i>Am Sonntag <b>spiele</b> ich Fußball.</i> (NIE: „Am Sonntag ich spiele”)</li>
+<li><b>deshalb / dann / heute</b> + czasownik: <i>Es regnet, deshalb <b>bleiben</b> wir zu Hause.</i></li>
+<li><b>weil / dass</b> → czasownik <b>na koniec</b>: <i>…, weil ich krank <b>bin</b>.</i> · <i>Ich glaube, dass der Test leicht <b>ist</b>.</i></li>
+<li><b>Czasownik rozdzielny</b>: przedrostek na koniec: <i>Der Film <b>fängt</b> um 18 Uhr <b>an</b>. Wann <b>fängt</b> der Film <b>an</b>?</i></li>
+<li><b>Modalny</b> (können, müssen, wollen): drugi czasownik na koniec: <i>Ich <b>kann</b> heute nicht ins Kino <b>gehen</b>.</i></li>
+</ul>
+
+<h2>4. SMS na egzaminie – przepis na 5 punktów</h2>
+<div class="rule"><b>Zanim zaczniesz: przeczytaj polecenie i ponumeruj 3 punkty (1, 2, 3).</b> Każdy punkt = jedno, dwa zdania. Nic nie pomijaj!</div>
+<div class="tblwrap"><table class="choice">
+<tr><td><b>Powitanie</b></td><td><i>Hallo Max, / Hi Clara,</i></td></tr>
+<tr><td><b>Odwołanie / przeprosiny</b></td><td><i>Es tut mir leid, aber ich kann heute nicht kommen.</i> · <i>Sorry, ich komme zu spät.</i></td></tr>
+<tr><td><b>Powód (weil!)</b></td><td><i>Ich bin krank.</i> · <i>Ich habe Zahnschmerzen.</i> · <i>Ich muss zum Arzt.</i> · <i>…, weil ich Training habe.</i></td></tr>
+<tr><td><b>Nowa propozycja</b></td><td><i>Hast du am Samstag um 15 Uhr Zeit?</i> · <i>Wollen wir am Sonntag ins Kino gehen?</i> · <i>Geht es morgen um 16 Uhr?</i></td></tr>
+<tr><td><b>Podziękowanie</b></td><td><i>Danke für die Einladung!</i> · <i>Vielen Dank für deine Nachricht.</i></td></tr>
+<tr><td><b>Pożegnanie</b></td><td><i>Liebe Grüße, (imię)</i> · <i>Bis bald!</i></td></tr>
+</table></div>
+<p><b>Wzór (polecenie: odwołaj spotkanie – powód – nowy termin):</b><br>
+<i>Hallo Max, es tut mir leid, aber ich kann heute nicht Fahrrad fahren. Ich habe Zahnschmerzen und muss zum Zahnarzt. Hast du morgen um 15 Uhr Zeit? Liebe Grüße, (imię)</i> &nbsp;(26 słów ✔)</p>
+<p class="note">Teraz otwórz „Ćwiczenia do lekcji 1” w tej samej zakładce.</p>`},
+
+
+
+
+
+
+);
+
+const OPT=(...a)=>a.map((t,i)=>({v:"abcdefgh"[i],t}));
+TESTS.unshift(
+/* ---------------- A2 – ĆWICZENIA DO LEKCJI 1 ---------------- */
+{id:"a2-l1-cw",grade:{o:"3−",pct:55,pts:"12/22"},subject:"A2",added:"2026-11-09",minutes:25,requireOpen:true,
+ feedback:"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do ćwiczeń z lekcji 1 (10 listopada)</h2>\n  <div class=\"big\">\n    <div><b>12 / 22 p.</b><span>wynik po sprawdzeniu (55%)</span></div>\n    <div><b>5 / 6 p.</b><span>szyk i pytania – dobrze!</span></div>\n    <div><b>3 / 8 p.</b><span>odmiana czasownika</span></div>\n    <div><b>2 / 5 p.</b><span>SMS</span></div>\n  </div>\n  <p><b>Szyk zdania już umiesz</b> – pytania (Wann <b>hast du</b>…?), czasownik na 2. miejscu (Am Samstag <b>spiele ich</b>…), kann … kommen na końcu. To był Twój słaby punkt w diagnozie, a teraz prawie bez błędu.</p>\n  <h3>1. Odmiana – to jest teraz najważniejsze (3/8)</h3>\n  <div class=\"rule\"><b>du</b> → -st: du <b>hast</b> (nie „hat”), du <b>hilfst</b> (e → i!), du sprichst, du fährst<br>\n  <b>ihr</b> → -t: ihr <b>kommt</b>, ihr <b>seid</b> (nie „sind”)<br>\n  <b>Sie</b> (pan/pani) → jak bezokolicznik: Herr Wagner, <b>sprechen</b> Sie Englisch?</div>\n  <p>Pomyliłeś dokładnie te formy: Hat → <b>Hast</b>, kommst → <b>kommt</b>, spricht → <b>sprechen</b>, Helfst → <b>Hilfst</b>, sind → <b>seid</b>.</p>\n  <h3>2. Szyk po „weil” (zad. 2.5)</h3>\n  <div class=\"rule\">Po <b>weil</b> czasownik idzie <b>na sam koniec</b>: … weil ich krank <b>bin</b>. · … weil ich die Samstagsschule <b>besuche</b>.</div>\n  <h3>3. Pytania (2/3)</h3>\n  <ul>\n    <li><span class=\"ok\">Wo wohnst du?</span> – dobrze (pisze się <b>wohnst</b>, z „h”).</li>\n    <li><span class=\"bad\">„Was ist du Lieblingssport?”</span> → <b>Was ist dein Lieblingssport?</b> „du” = ty, „dein” = twój.</li>\n    <li><span class=\"ok\">Hast du Geschwister?</span> – dobrze, tylko <b>bez „eine”</b> (Geschwister = rodzeństwo, liczba mnoga).</li>\n  </ul>\n  <h3>4. SMS (2/5) – znowu nie wszystkie punkty polecenia!</h3>\n  <p>Polecenie miało <b>3 punkty</b>: 1. podziękuj, 2. napisz dlaczego nie, 3. zaproponuj inny termin. Zrobiłeś tylko punkt 2. Za każdy brakujący punkt na egzaminie tracisz punkty – nawet jeśli reszta jest dobra.</p>\n  <div class=\"rule\"><b>Wzór:</b> Hallo Paul, <b>danke für die Einladung!</b> Leider kann ich am Samstag nicht <b>kommen</b>, weil ich in Danzig die Samstagsschule <b>besuche</b>. <b>Hast du am Sonntag um 15 Uhr Zeit?</b> Liebe Grüße, …</div>\n  <p class=\"note\">Sztuczka na egzamin: przed pisaniem <b>ponumeruj punkty polecenia na kartce</b> i po napisaniu odhacz każdy. Pisownia: Entschuldigung, Geburtstagsparty, weil.</p>\n</section>",
+ title:"Ćwiczenia do lekcji 1: odmiana, pytania, szyk, SMS",
+ sub:"Najpierw przeczytaj Lekcję 1 · 25 minut · zadania pisemne obowiązkowe",
+ tasks:[
+ {section:"Odmiana czasownika",q:"Wähle die richtige Form.",type:"fill",mode:"each",max:8,
+  html:"1. Wie alt {{0}} du?<br>2. {{1}} du einen Bruder?<br>3. Woher {{2}} ihr?<br>4. Herr Wagner, {{3}} Sie Englisch?<br>5. Mein Bruder {{4}} jeden Tag mit dem Bus.<br>6. {{5}} du mir bitte?<br>7. Ihr {{6}} heute sehr müde.<br>8. Was {{7}} du am Wochenende?",
+  blanks:[{kind:"select",answer:"bist",options:[{v:"ist",t:"ist"},{v:"bist",t:"bist"},{v:"seid",t:"seid"}]},
+          {kind:"select",answer:"Hast",options:[{v:"Habst",t:"Habst"},{v:"Hat",t:"Hat"},{v:"Hast",t:"Hast"}]},
+          {kind:"select",answer:"kommt",options:[{v:"kommt",t:"kommt"},{v:"kommst",t:"kommst"},{v:"kommen",t:"kommen"}]},
+          {kind:"select",answer:"sprechen",options:[{v:"sprichst",t:"sprichst"},{v:"sprechen",t:"sprechen"},{v:"spricht",t:"spricht"}]},
+          {kind:"select",answer:"fährt",options:[{v:"fahrt",t:"fahrt"},{v:"fährt",t:"fährt"},{v:"fahren",t:"fahren"}]},
+          {kind:"select",answer:"Hilfst",options:[{v:"Helfst",t:"Helfst"},{v:"Hilfst",t:"Hilfst"},{v:"Hilft",t:"Hilft"}]},
+          {kind:"select",answer:"seid",options:[{v:"sind",t:"sind"},{v:"seit",t:"seit"},{v:"seid",t:"seid"}]},
+          {kind:"select",answer:"machst",options:[{v:"machst",t:"machst"},{v:"macht",t:"macht"},{v:"machen",t:"machen"}]}],
+  msg:"Prawidłowo: bist, Hast, kommt, sprechen, fährt, Hilfst, seid, machst. Zasada: du → -st, ihr → -t, Sie → jak bezokolicznik."},
+ {section:"Pytania i szyk",q:"Welche Frage / welcher Satz ist richtig?",type:"choice",mode:"each",max:6,options:[],
+  rows:[{label:"1. Karte „Geburtstag?”",answer:"b",options:OPT("Wann du hast Geburtstag?","Wann hast du Geburtstag?","Wann Geburtstag hast du?")},
+        {label:"2. Karte „Lieblingsfach?”",answer:"a",options:OPT("Was ist dein Lieblingsfach?","Was ist du Lieblingsfach?","Was dein Lieblingsfach ist?")},
+        {label:"3. Karte „Haustier?”",answer:"c",options:OPT("Du hast ein Haustier?","Habst du ein Haustier?","Hast du ein Haustier?")},
+        {label:"4.",answer:"b",options:OPT("Am Samstag ich spiele Fußball.","Am Samstag spiele ich Fußball.","Am Samstag spiele Fußball ich.")},
+        {label:"5.",answer:"a",options:OPT("Ich komme nicht, weil ich krank bin.","Ich komme nicht, weil ich bin krank.","Ich komme nicht, weil bin ich krank.")},
+        {label:"6.",answer:"c",options:OPT("Ich kann heute nicht kommen ins Kino.","Ich heute kann nicht ins Kino kommen.","Ich kann heute nicht ins Kino kommen.")}],
+  msg:"Prawidłowo: 1b, 2a, 3c, 4b, 5a, 6c."},
+ {q:"Schreib zu jeder Karte eine Frage an deinen Partner (ein ganzer Satz mit Fragezeichen).",
+  pre:`<div class="source de cards4"><span>Wohnort?</span><span>Sport?</span><span>Geschwister?</span></div>`,
+  type:"open",parts:[{label:"Wohnort?",max:1,minWords:3,model:"Wo wohnst du?"},{label:"Sport?",max:1,minWords:3,model:"Welchen Sport machst du? / Spielst du Fußball?"},{label:"Geschwister?",max:1,minWords:3,model:"Hast du Geschwister?"}]},
+ {section:"SMS – według przepisu",sectionNote:"Ponumeruj sobie 3 punkty polecenia. Każdy punkt = jedno lub dwa zdania. Powitanie i pożegnanie!",
+  q:"Dein Freund Paul lädt dich am Samstag zu seiner Geburtstagsparty ein. Du kannst nicht kommen. Schreib Paul eine SMS: 1. Bedanke dich für die Einladung. 2. Schreib, warum du nicht kommen kannst. 3. Schlag ein anderes Treffen vor (Tag, Uhrzeit). Schreib 20–30 Wörter.",
+  type:"open",parts:[{label:"",max:5,minWords:18,model:"Hallo Paul, danke für die Einladung! Leider kann ich am Samstag nicht kommen, weil ich mit meinen Eltern zu meiner Oma fahre. Hast du am Sonntag um 15 Uhr Zeit? Liebe Grüße, (Name)"}]}
+ ]},
+
+);
+
+
+
+
+/* ---------------- A2 – LEKCJA 2 ---------------- */
+MATERIALS.unshift(
+{id:"a2-lekcja-2",subject:"A2",added:"2026-11-10",kind:"lekcja",
+ title:"Lekcja 2: czasowniki modalne, weil/deshalb, godziny i SMS z 3 punktami",
+ sub:"Faza 1 planu · ok. 25 minut · potem „Ćwiczenia do lekcji 2”",
+ html:`
+<h2>0. Szybka powtórka – te formy pomyliłeś w ćwiczeniach 1</h2>
+<div class="rule"><b>du</b> → -st: du <b>hast</b>, du <b>hilfst</b>, du <b>sprichst</b>, du <b>isst</b><br>
+<b>ihr</b> → -t: ihr <b>kommt</b>, ihr <b>habt</b>, ihr <b>seid</b> (!)<br>
+<b>Sie</b> (Pan/Pani) → jak bezokolicznik: <b>Sprechen Sie</b> Englisch? <b>Kommen Sie</b> aus Polen?</div>
+<p>Powiedz na głos 3 razy: <i>ich bin, du bist, er ist, wir sind, <b>ihr seid</b>, sie sind</i>.</p>
+
+<h2>1. Czasowniki modalne – mogę, muszę, chcę</h2>
+<div class="tblwrap"><table class="choice conj"><tr><th></th><th>können<br><small>móc, umieć</small></th><th>müssen<br><small>musieć</small></th><th>wollen<br><small>chcieć</small></th><th>dürfen<br><small>wolno</small></th><th>möchten<br><small>chciałbym</small></th></tr>
+<tr><th>ich</th><td>kann</td><td>muss</td><td>will</td><td>darf</td><td>möchte</td></tr>
+<tr><th>du</th><td>kannst</td><td>musst</td><td>willst</td><td>darfst</td><td>möchtest</td></tr>
+<tr><th>er/sie/es</th><td>kann</td><td>muss</td><td>will</td><td>darf</td><td>möchte</td></tr>
+<tr><th>wir</th><td>können</td><td>müssen</td><td>wollen</td><td>dürfen</td><td>möchten</td></tr>
+<tr><th>ihr</th><td>könnt</td><td>müsst</td><td>wollt</td><td>dürft</td><td>möchtet</td></tr>
+<tr><th>sie/Sie</th><td>können</td><td>müssen</td><td>wollen</td><td>dürfen</td><td>möchten</td></tr></table></div>
+<div class="rule"><b>Haczyk:</b> ich i er mają <b>tę samą formę bez końcówki</b>: ich kann, er kann (nie „er kannt”).<br>
+<b>Szyk – „klamra”:</b> modalny na <b>2. miejscu</b>, drugi czasownik <b>na samym końcu</b>:<br>
+Ich <b>kann</b> heute nicht ins Kino <b>gehen</b>. · Am Samstag <b>muss</b> ich zu meiner Oma <b>fahren</b>. · <b>Kannst</b> du mir <b>helfen</b>?</div>
+
+<h2>2. weil czy deshalb? – dlaczego / dlatego</h2>
+<div class="rule"><b>weil</b> = bo, ponieważ → czasownik <b>na koniec</b>:<br>Ich komme nicht, <b>weil</b> ich krank <b>bin</b>. · …, weil ich am Samstag zur Schule <b>gehe</b>. · …, weil ich lernen <b>muss</b>.<br><br>
+<b>deshalb</b> = dlatego → czasownik <b>od razu po deshalb</b>:<br>Ich bin krank, <b>deshalb bleibe</b> ich zu Hause.<br><br>
+<b>dass</b> = że → czasownik na koniec: Ich glaube, <b>dass</b> der Film gut <b>ist</b>.</div>
+
+<h2>3. Godziny – pułapka „halb”!</h2>
+<div class="rule"><b>halb neun = 8:30</b> (pół do dziewiątej – jak po polsku!), a <b>nie</b> 9:30.<br>
+7:15 = <b>Viertel nach</b> sieben · 6:45 = <b>Viertel vor</b> sieben · 9:20 = <b>zwanzig nach</b> neun · 10:50 = <b>zehn vor</b> elf<br>
+Oficjalnie (dworzec, kino): 20:30 = <b>zwanzig Uhr dreißig</b>.<br>
+<b>um</b> 8 Uhr = o 8 · <b>am</b> Montag = w poniedziałek · <b>am</b> Wochenende = w weekend</div>
+
+<h2>4. SMS – zwroty do każdego punktu polecenia</h2>
+<div class="tblwrap"><table class="choice"><tr><th>punkt w poleceniu</th><th>gotowe zdanie</th></tr>
+<tr><td>podziękuj</td><td><b>Danke für die Einladung!</b> / Vielen Dank für deine Nachricht!</td></tr>
+<tr><td>przeproś / odmów</td><td><b>Tut mir leid, aber</b> ich kann am Samstag nicht kommen.</td></tr>
+<tr><td>napisz dlaczego</td><td>…, <b>weil</b> ich zu meiner Oma fahren <b>muss</b>. / …, weil ich krank <b>bin</b>.</td></tr>
+<tr><td>zaproponuj termin</td><td><b>Hast du am</b> Sonntag <b>um</b> 15 Uhr <b>Zeit?</b> / <b>Können wir</b> am Freitag ins Kino <b>gehen</b>?</td></tr>
+<tr><td>zapytaj o coś</td><td><b>Welchen</b> Film möchtest du sehen? / <b>Wann</b> fängt die Party an?</td></tr>
+<tr><td>pożegnaj się</td><td><b>Liebe Grüße</b>, (imię) / <b>Bis bald!</b></td></tr></table></div>
+
+<h2>5. Przepis: 3 punkty = 3 zdania + powitanie + pożegnanie</h2>
+<ol class="steps">
+<li>Przeczytaj polecenie i <b>napisz na kartce 1, 2, 3</b> – co trzeba zrobić.</li>
+<li>Napisz powitanie: <i>Hallo Paul,</i></li>
+<li>Do każdego numeru <b>jedno–dwa zdania</b> z tabelki wyżej.</li>
+<li>Pożegnanie: <i>Liebe Grüße, …</i></li>
+<li><b>Odhacz</b> 1 ✔ 2 ✔ 3 ✔. Brak jednego punktu = utrata punktów, nawet gdy reszta jest dobra.</li></ol>
+<p><b>Przykład – SMS do Paula z ćwiczeń 1, tym razem na 5 punktów:</b></p>
+<div class="source de">Hallo Paul,<br>① <b>danke für die Einladung!</b><br>② Leider kann ich am Samstag nicht kommen, <b>weil</b> ich in Danzig die Samstagsschule <b>besuche</b>.<br>③ <b>Hast du am Sonntag um 15 Uhr Zeit?</b> Wir können zusammen Pizza essen.<br>Liebe Grüße, (twoje imię)</div>
+<p class="note">Teraz zrób „Ćwiczenia do lekcji 2”. Możesz mieć lekcję otwartą obok – ale SMS napisz sam.</p>`}
+);
+
+/* ---------------- A2 – ĆWICZENIA DO LEKCJI 2 ---------------- */
+TESTS.splice(TESTS.findIndex(t=>t.id==="a2-l1-cw"),0,
+{id:"a2-l2-cw",grade:{o:"3",pct:57,pts:"16/28"},subject:"A2",added:"2026-11-10",minutes:30,requireOpen:true,
+ feedback:"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do ćwiczeń z lekcji 2 (11 listopada)</h2>\n  <div class=\"big\">\n    <div><b>16 / 28 p.</b><span>wynik po sprawdzeniu (57%)</span></div>\n    <div><b>4 / 5 p.</b><span>godziny – dobrze!</span></div>\n    <div><b>0 / 2 p.</b><span>zdania z weil</span></div>\n    <div><b>2 / 5 p.</b><span>SMS</span></div>\n  </div>\n  <p><b>Postęp:</b> odmiana du/ihr/Sie prawie bez błędu (ihr seid, sprechen Sie, du hilfst – wczoraj źle, dziś dobrze!), a „halb neun = 8:30” zapamiętane. Ale pisałeś 11 minut z 30 – SMS i zdania z weil potrzebują więcej czasu.</p>\n  <p class=\"note\">Liczby w nagłówku wiadomości i dane w raporcie się nie zgadzają (16 i 14 punktów za zamknięte). Liczę zawsze z danych – wysyłaj raport bez poprawek.</p>\n  <h3>1. weil – czasownik NA KONIEC (0/2, trzeci raz ten sam błąd!)</h3>\n  <div class=\"rule\">Napisałeś: weil <b>habe</b> ich Fieber ✗ · weil <b>muss</b> ich helfen meiner Mutter ✗<br>\n  Prawidłowo: …, weil ich Fieber <b>habe</b>. · …, weil ich meiner Mutter helfen <b>muss</b>.<br>\n  <b>Sztuczka:</b> po <b>weil</b> zaczynasz od <b>ich</b>, a czasownik zostawiasz na sam koniec – jak w zdaniu „…bo ja gorączkę <b>mam</b>”.</div>\n  <h3>2. Czasowniki modalne (3/6)</h3>\n  <ul>\n    <li><span class=\"bad\">er willt</span> → er <b>will</b> (ich i er: bez końcówki!)</li>\n    <li><span class=\"bad\">wir darf</span> → wir <b>dürfen</b> (wir = jak bezokolicznik)</li>\n    <li><span class=\"bad\">ihr musst</span> → ihr <b>müsst</b> (ihr → -t)</li>\n  </ul>\n  <h3>3. SMS (2/5)</h3>\n  <p>Punkt 2 (inny termin) i punkt 3 (pytanie o film) – są. Ale <b>punkt 1 – dlaczego nie możesz – brakuje</b>. Samo „ich kann nicht” to nie powód! Brakuje też pożegnania.</p>\n  <div class=\"rule\"><b>Wzór:</b> Hallo Lena, tut mir leid, aber am Freitag <b>kann</b> ich nicht ins Kino <b>gehen</b>, weil ich zum Zahnarzt gehen <b>muss</b>. Hast du am Samstag um halb fünf Zeit? <b>Welchen Film möchtest du sehen?</b> Liebe Grüße, (imię)</div>\n  <p>Pisownia: <b>gehen</b> (nie gechen), <b>möchtest</b>, <b>welchen</b> Film. Kino: <b>ins</b> Kino gehen.</p>\n</section>",
+ title:"Ćwiczenia do lekcji 2: modalne, weil/deshalb, godziny, SMS",
+ sub:"Najpierw przeczytaj Lekcję 2 · 30 minut · SMS: ponumeruj 3 punkty!",
+ tasks:[
+ {section:"Powtórka odmiany",q:"Wähle die richtige Form.",type:"fill",mode:"each",max:6,
+  html:"1. Ihr {{0}} heute aber früh da!<br>2. Frau Kowalska, {{1}} Sie Deutsch?<br>3. {{2}} du heute Zeit?<br>4. {{3}} du mir bei den Hausaufgaben?<br>5. Woher {{4}} ihr?<br>6. Du {{5}} gern Pizza, oder?",
+  blanks:[{kind:"select",answer:"seid",options:[{v:"sind",t:"sind"},{v:"seid",t:"seid"},{v:"seit",t:"seit"}]},
+          {kind:"select",answer:"sprechen",options:[{v:"spricht",t:"spricht"},{v:"sprichst",t:"sprichst"},{v:"sprechen",t:"sprechen"}]},
+          {kind:"select",answer:"Hast",options:[{v:"Hat",t:"Hat"},{v:"Hast",t:"Hast"},{v:"Habst",t:"Habst"}]},
+          {kind:"select",answer:"Hilfst",options:[{v:"Helfst",t:"Helfst"},{v:"Hilfst",t:"Hilfst"},{v:"Hilft",t:"Hilft"}]},
+          {kind:"select",answer:"kommt",options:[{v:"kommst",t:"kommst"},{v:"kommen",t:"kommen"},{v:"kommt",t:"kommt"}]},
+          {kind:"select",answer:"isst",options:[{v:"esst",t:"esst"},{v:"isst",t:"isst"},{v:"essen",t:"essen"}]}],
+  msg:"Prawidłowo: seid, sprechen, Hast, Hilfst, kommt, isst."},
+ {section:"Czasowniki modalne",q:"Wähle die richtige Form.",type:"fill",mode:"each",max:6,
+  html:"1. Ich {{0}} heute leider nicht kommen.<br>2. Du {{1}} zuerst deine Hausaufgaben machen.<br>3. Mein Bruder {{2}} ein neues Fahrrad kaufen.<br>4. Hier {{3}} wir nicht fotografieren.<br>5. {{4}} du ein Eis?<br>6. Ihr {{5}} morgen um acht Uhr in der Schule sein.",
+  blanks:[{kind:"select",answer:"kann",options:[{v:"kann",t:"kann"},{v:"kannst",t:"kannst"},{v:"können",t:"können"}]},
+          {kind:"select",answer:"musst",options:[{v:"muss",t:"muss"},{v:"musst",t:"musst"},{v:"müsst",t:"müsst"}]},
+          {kind:"select",answer:"will",options:[{v:"willt",t:"willt"},{v:"wollt",t:"wollt"},{v:"will",t:"will"}]},
+          {kind:"select",answer:"dürfen",options:[{v:"darf",t:"darf"},{v:"dürfen",t:"dürfen"},{v:"dürft",t:"dürft"}]},
+          {kind:"select",answer:"Möchtest",options:[{v:"Möchte",t:"Möchte"},{v:"Möchtest",t:"Möchtest"},{v:"Möchtet",t:"Möchtet"}]},
+          {kind:"select",answer:"müsst",options:[{v:"müssen",t:"müssen"},{v:"musst",t:"musst"},{v:"müsst",t:"müsst"}]}],
+  msg:"Prawidłowo: kann, musst, will (er – bez końcówki!), dürfen, Möchtest, müsst."},
+ {q:"Welcher Satz ist richtig?",type:"choice",mode:"each",max:4,options:[],
+  rows:[{label:"1.",answer:"b",options:OPT("Ich kann nicht kommen heute.","Ich kann heute nicht kommen.","Ich heute kann nicht kommen.")},
+        {label:"2.",answer:"a",options:OPT("Am Sonntag muss ich meiner Oma helfen.","Am Sonntag ich muss meiner Oma helfen.","Am Sonntag muss helfen ich meiner Oma.")},
+        {label:"3.",answer:"c",options:OPT("Ich bleibe zu Hause, weil ich bin krank.","Ich bleibe zu Hause, weil bin ich krank.","Ich bleibe zu Hause, weil ich krank bin.")},
+        {label:"4.",answer:"a",options:OPT("Es regnet, deshalb spielen wir nicht Fußball.","Es regnet, deshalb wir spielen nicht Fußball.","Es regnet, deshalb wir nicht Fußball spielen.")}],
+  msg:"Prawidłowo: 1b, 2a, 3c, 4a. Modalny na 2. miejscu, bezokolicznik na końcu; weil → czasownik na koniec; deshalb → czasownik zaraz po nim."},
+ {section:"Godziny",q:"Wie spät ist es? Wähle die richtige Uhrzeit.",type:"select",options:["halb acht","halb neun","Viertel nach sieben","Viertel vor sieben","zwanzig nach neun","zehn vor elf"],mode:"each",max:5,
+  rows:[{label:"8:30",answer:"halb neun"},{label:"7:15",answer:"Viertel nach sieben"},{label:"6:45",answer:"Viertel vor sieben"},{label:"9:20",answer:"zwanzig nach neun"},{label:"10:50",answer:"zehn vor elf"}],
+  msg:"Prawidłowo: 8:30 = halb neun (nie halb acht!), 7:15 = Viertel nach sieben, 6:45 = Viertel vor sieben, 9:20 = zwanzig nach neun, 10:50 = zehn vor elf."},
+ {section:"Zdania z weil",q:"Połącz dwa zdania w jedno za pomocą „weil”. Uważaj na miejsce czasownika!",
+  type:"open",parts:[{label:"Ich komme heute nicht. Ich habe Fieber.",max:1,minWords:6,model:"Ich komme heute nicht, weil ich Fieber habe."},
+                     {label:"Ich kann am Samstag nicht kommen. Ich muss meiner Mutter helfen.",max:1,minWords:8,model:"Ich kann am Samstag nicht kommen, weil ich meiner Mutter helfen muss."}]},
+ {section:"SMS – według przepisu",sectionNote:"<b>Najpierw napisz na kartce 1, 2, 3.</b> Po napisaniu odhacz każdy punkt. Powitanie i pożegnanie!",
+  q:"Deine Freundin Lena schreibt: „Kommst du am Freitag mit ins Kino?” Du kannst am Freitag nicht. Schreib Lena eine SMS: 1. Schreib, warum du am Freitag nicht kannst. 2. Schlag einen anderen Tag und eine Uhrzeit vor. 3. Frag, welchen Film sie sehen möchte. Schreib 20–30 Wörter.",
+  type:"open",parts:[{label:"",max:5,minWords:20,model:"Hallo Lena, tut mir leid, aber am Freitag kann ich nicht, weil ich zum Zahnarzt gehen muss. Hast du am Samstag um halb fünf Zeit? Welchen Film möchtest du sehen? Liebe Grüße, (twoje imię)"}]}
+ ]}
+);
+
+/* ---------------- A2 – DRYL: WEIL + SMS ---------------- */
+TESTS.splice(TESTS.findIndex(t=>t.id==="a2-l2-cw"),0,
+{id:"a2-dryl-weil",grade:{o:"3+",pct:72,pts:"18/25"},subject:"A2",added:"2026-11-11",minutes:30,requireOpen:true,
+ feedback:"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do drylu „weil” + SMS (11 listopada)</h2>\n  <div class=\"big\">\n    <div><b>18 / 25 p.</b><span>wynik po sprawdzeniu (72%)</span></div>\n    <div><b>4 / 4 p.</b><span>zdania z weil – BEZBŁĘDNIE!</span></div>\n    <div><b>4 / 5 p.</b><span>SMS krok po kroku</span></div>\n    <div><b>3 / 5 p.</b><span>SMS sam</span></div>\n  </div>\n  <p><b>Udało się!</b> Wczoraj: „weil habe ich Fieber”. Dziś wszystkie 4 zdania dobrze: weil ich krank <b>bin</b> · weil ich Hausaufgaben machen <b>muss</b> · weil ich Halsschmerzen <b>habe</b> · weil meine Tante Geburtstag <b>hat</b>. I wykorzystałeś 20 minut – widać różnicę!</p>\n  <h3>Co jeszcze poprawić</h3>\n  <ul>\n    <li><span class=\"bad\">SMS do Anny – brak punktu 3!</span> Polecenie: 1. dlaczego nie masz czasu ✔, 2. inny dzień i godzina ✔, 3. <b>zapytaj, gdzie się uczycie</b> ✗. Wystarczyło jedno zdanie: <b>Wo können wir lernen?</b> Za każdy brakujący punkt tracisz punkty. <b>Odhaczaj 1 ✔ 2 ✔ 3 ✔ na kartce!</b></li>\n    <li><span class=\"bad\">W swobodnym SMS-ie weil znowu uciekło:</span> „weil ich besuche am Mittwoch die Schule” → weil ich am Mittwoch die Schule <b>besuche</b>. W ćwiczeniach umiesz – w SMS-ie sprawdź każde „weil”, czy czasownik jest na końcu.</li>\n    <li><span class=\"bad\">ich kein habe Zeit</span> → ich <b>habe keine</b> Zeit (czasownik na 2. miejscu!). · <span class=\"bad\">ich kann gehen ins Kino nicht</span> → ich <b>kann</b> nicht ins Kino <b>gehen</b>.</li>\n    <li>SMS do Maxa: on zapraszał na <b>mecz</b> (Fußballspiel), a nie do kina – i ma na imię Max. Czytaj polecenie uważnie. Propozycja: „Ich kann am Freitag um halb zehn <b>kommen</b>.” – na końcu potrzebny czasownik.</li>\n    <li>Zad. 2: zdanie 3 – weil mein Bruder krank <b>ist</b> (b); zdanie 4 – <b>deshalb bleibe ich</b> (a): po deshalb czasownik od razu!</li>\n  </ul>\n  <p class=\"note\">Pisownia: gehe (nie geche), Halsschmerzen, Geburtstag, für (zamiast fuer możesz pisać ü). Przecinek przed weil: …nicht<b>,</b> weil…</p>\n</section>",
+ title:"Dryl: zdania z „weil” i SMS z 3 punktami",
+ sub:"Aż zapamiętasz! · 30 minut · wykorzystaj cały czas",
+ tasks:[
+ {section:"Zasada – przeczytaj 2 razy na głos",sectionNote:"<b>weil = bo.</b> Po <b>weil</b> mówisz <b>ich</b> (albo inną osobę), a czasownik idzie <b>NA SAM KONIEC</b>.<br>…, weil ich krank <b>bin</b>. · …, weil ich Fieber <b>habe</b>. · …, weil ich lernen <b>muss</b>.<br>Jak po polsku „po staremu”: „…bo ja chory <b>jestem</b>”, „…bo ja uczyć się <b>muszę</b>”.",
+  q:"Który czasownik wpiszesz NA KOŃCU zdania?",type:"fill",mode:"each",max:6,
+  html:"1. Ich bleibe zu Hause, weil ich Fieber {{0}}.<br>2. Ich komme nicht, weil ich krank {{1}}.<br>3. Ich kann nicht kommen, weil ich für den Test lernen {{2}}.<br>4. Ich gehe nicht ins Kino, weil ich kein Geld {{3}}.<br>5. Ich bin müde, weil ich wenig {{4}}. (schlafen)<br>6. Ich kann am Samstag nicht, weil ich zu meiner Oma fahren {{5}}.",
+  blanks:[{kind:"text",accept:["=habe"],w:90},{kind:"text",accept:["=bin"],w:90},{kind:"text",accept:["=muss"],w:90},{kind:"text",accept:["=habe"],w:90},{kind:"text",accept:["=schlafe"],w:100},{kind:"text",accept:["=muss"],w:90}],
+  msg:"Prawidłowo: habe, bin, muss, habe, schlafe, muss – zawsze na samym końcu."},
+ {q:"Welcher Satz ist richtig?",type:"choice",mode:"each",max:5,options:[],
+  rows:[{label:"1.",answer:"c",options:OPT("…, weil habe ich keine Zeit.","…, weil ich habe keine Zeit.","…, weil ich keine Zeit habe.")},
+        {label:"2.",answer:"a",options:OPT("…, weil ich meiner Mutter helfen muss.","…, weil muss ich meiner Mutter helfen.","…, weil ich muss meiner Mutter helfen.")},
+        {label:"3.",answer:"b",options:OPT("…, weil ist mein Bruder krank.","…, weil mein Bruder krank ist.","…, weil mein Bruder ist krank.")},
+        {label:"4.",answer:"a",options:OPT("Ich bin krank, deshalb bleibe ich zu Hause.","Ich bin krank, deshalb ich bleibe zu Hause.","Ich bin krank, deshalb ich zu Hause bleibe.")},
+        {label:"5.",answer:"c",options:OPT("…, weil ich am Samstag habe Training.","…, weil habe ich am Samstag Training.","…, weil ich am Samstag Training habe.")}],
+  msg:"Prawidłowo: 1c, 2a, 3b, 4a, 5c. Uwaga na 4: deshalb działa odwrotnie – czasownik zaraz po nim."},
+ {section:"Teraz sam",q:"Połącz zdania za pomocą „weil”. Przepisz całe zdanie.",
+  type:"open",parts:[{label:"Ich komme nicht zur Party. Ich bin krank.",max:1,minWords:7,model:"Ich komme nicht zur Party, weil ich krank bin."},
+                     {label:"Ich kann heute nicht. Ich muss Hausaufgaben machen.",max:1,minWords:7,model:"Ich kann heute nicht, weil ich Hausaufgaben machen muss."},
+                     {label:"Ich gehe nicht schwimmen. Ich habe Halsschmerzen.",max:1,minWords:7,model:"Ich gehe nicht schwimmen, weil ich Halsschmerzen habe."},
+                     {label:"Ich kann am Sonntag nicht kommen. Meine Tante hat Geburtstag.",max:1,minWords:8,model:"Ich kann am Sonntag nicht kommen, weil meine Tante Geburtstag hat."}]},
+ {section:"SMS krok po kroku",sectionNote:"Polecenie: <i>Dein Freund Max lädt dich am Sonntag zum Fußballspiel ein. Du kannst nicht.</i> <b>1.</b> Bedanke dich. <b>2.</b> Schreib, warum du nicht kommen kannst. <b>3.</b> Schlag einen anderen Tag vor. – Każdy punkt piszesz w osobnym polu.",
+  q:"Napisz SMS do Maxa – każdy element osobno.",
+  type:"open",parts:[{label:"Powitanie",max:0,minWords:2,model:"Hallo Max,"},
+                     {label:"Punkt 1 – podziękuj",max:1,minWords:3,model:"danke für die Einladung!"},
+                     {label:"Punkt 2 – dlaczego nie możesz (użyj weil!)",max:2,minWords:8,model:"Leider kann ich am Sonntag nicht kommen, weil ich mit meinen Eltern zu meiner Oma fahre."},
+                     {label:"Punkt 3 – zaproponuj inny dzień i godzinę",max:1,minWords:5,model:"Hast du am Samstag um drei Uhr Zeit?"},
+                     {label:"Pożegnanie",max:1,minWords:2,model:"Liebe Grüße, (imię)"}]},
+ {section:"SMS sam – na egzamin",sectionNote:"<b>Najpierw napisz na kartce 1, 2, 3.</b> Napisz SMS. Potem odhacz każdy punkt: 1 ✔ 2 ✔ 3 ✔. Powitanie i pożegnanie!",
+  q:"Deine Freundin Anna möchte am Mittwoch mit dir für den Mathetest lernen. Du hast am Mittwoch keine Zeit. Schreib Anna eine SMS: 1. Schreib, warum du am Mittwoch keine Zeit hast. 2. Schlag einen anderen Tag und eine Uhrzeit vor. 3. Frag, wo ihr lernen könnt. Schreib 20–30 Wörter.",
+  type:"open",parts:[{label:"",max:5,minWords:20,model:"Hallo Anna, tut mir leid, aber am Mittwoch habe ich keine Zeit, weil ich Training habe. Hast du am Donnerstag um vier Uhr Zeit? Wo können wir lernen – bei dir oder bei mir? Liebe Grüße, (imię)"}]}
+ ]}
+);
+
+/* ---------------- A2 – LEKCJA 3 ---------------- */
+MATERIALS.unshift(
+{id:"a2-lekcja-3",subject:"A2",added:"2026-11-11",kind:"lekcja",
+ title:"Lekcja 3: deshalb, dass, czasowniki rozdzielne i pułapka „nicht…, sondern…”",
+ sub:"Faza 1 planu · ok. 20 minut · potem „Ćwiczenia do lekcji 3” (na końcu SMS z odhaczaniem)",
+ html:`
+<h2>1. Trzy słówka – trzy miejsca czasownika</h2>
+<div class="tblwrap"><table class="choice"><tr><th>słowo</th><th>znaczy</th><th>czasownik</th><th>przykład</th></tr>
+<tr><td><b>weil</b></td><td>bo</td><td>na <b>koniec</b></td><td>Ich bleibe zu Hause, weil ich krank <b>bin</b>.</td></tr>
+<tr><td><b>dass</b></td><td>że</td><td>na <b>koniec</b></td><td>Ich glaube, dass der Test leicht <b>ist</b>.</td></tr>
+<tr><td><b>deshalb</b></td><td>dlatego</td><td><b>zaraz po</b> deshalb</td><td>Ich bin krank, deshalb <b>bleibe</b> ich zu Hause.</td></tr></table></div>
+<p>Zapamiętaj parę: <b>weil i dass wyrzucają czasownik na koniec</b>, a <b>deshalb przyciąga go do siebie</b>.</p>
+
+<h2>2. Czasowniki rozdzielne – przedrostek ucieka na koniec</h2>
+<p>Niektóre czasowniki mają przedrostek: <b>an</b>rufen (dzwonić), <b>auf</b>stehen (wstawać), <b>ein</b>kaufen (robić zakupy), <b>fern</b>sehen (oglądać TV), <b>mit</b>kommen (iść razem), <b>an</b>fangen (zaczynać).</p>
+<div class="rule">W zwykłym zdaniu przedrostek idzie <b>na koniec</b>:<br>
+Ich <b>rufe</b> dich morgen <b>an</b>. · Ich <b>stehe</b> um sieben Uhr <b>auf</b>. · <b>Kommst</b> du <b>mit</b>? · Der Film <b>fängt</b> um acht <b>an</b>.<br>
+Ale po <b>weil / dass</b> i po czasowniku modalnym – czasownik jest <b>w całości</b> na końcu:<br>
+…, weil ich früh <b>aufstehe</b>. · Ich <b>kann</b> heute nicht <b>mitkommen</b>.</div>
+
+<h2>3. Pułapka w czytaniu i słuchaniu: „nicht…, sondern…”</h2>
+<p>Na egzaminie często słyszysz najpierw złą odpowiedź, a dopiero potem dobrą:</p>
+<div class="rule">Wir treffen uns <b>nicht</b> um vier, <b>sondern</b> um fünf. → <b>o piątej</b>!<br>
+Ich wollte ins Kino gehen, <b>aber</b> dann haben wir Pizza gegessen. → byli na <b>pizzy</b>.<br>
+Gehst du nicht mit? – <b>Doch!</b> → <b>tak, idę</b> (doch = „ależ tak”).</div>
+<p><b>Zasada:</b> czytaj i słuchaj <b>do końca zdania</b>. Słowa <b>sondern, aber, doch</b> zmieniają odpowiedź.</p>
+
+<h2>4. SMS – od teraz zawsze z odhaczaniem</h2>
+<p>W każdym ćwiczeniu na końcu będzie SMS i pole <b>„Odhacz”</b>. Wpisz tam numer każdego punktu i pierwsze słowa zdania, które go realizuje, np.:</p>
+<div class="source de">1 ✔ – „…, weil ich …”<br>2 ✔ – „Hast du am Sonntag …”<br>3 ✔ – „Wie fahren wir …”</div>
+<p>Jeśli któregoś punktu nie możesz wpisać – <b>to znak, że go brakuje</b>. Dopisz go w SMS-ie, zanim zakończysz.</p>
+<p class="note">Teraz zrób „Ćwiczenia do lekcji 3”.</p>`}
+);
+
+/* ---------------- A2 – ĆWICZENIA DO LEKCJI 3 ---------------- */
+TESTS.splice(TESTS.findIndex(t=>t.id==="a2-dryl-weil"),0,
+{id:"a2-l3-cw",subject:"A2",added:"2026-11-11",minutes:30,requireOpen:true,
+ title:"Ćwiczenia do lekcji 3: deshalb, dass, czasowniki rozdzielne + SMS z odhaczaniem",
+ sub:"Najpierw przeczytaj Lekcję 3 · 30 minut · SMS i pole „Odhacz” obowiązkowe",
+ tasks:[
+ {section:"weil, dass, deshalb",q:"Welcher Satz ist richtig?",type:"choice",mode:"each",max:5,options:[],
+  rows:[{label:"1.",answer:"b",options:OPT("Ich glaube, dass ist der Film gut.","Ich glaube, dass der Film gut ist.","Ich glaube, dass der Film ist gut.")},
+        {label:"2.",answer:"a",options:OPT("Es regnet, deshalb fahren wir mit dem Bus.","Es regnet, deshalb wir fahren mit dem Bus.","Es regnet, deshalb wir mit dem Bus fahren.")},
+        {label:"3.",answer:"c",options:OPT("Ich lerne viel, weil ich will eine gute Note.","Ich lerne viel, weil will ich eine gute Note.","Ich lerne viel, weil ich eine gute Note will.")},
+        {label:"4.",answer:"b",options:OPT("Ich habe morgen Training, deshalb ich kann nicht kommen.","Ich habe morgen Training, deshalb kann ich nicht kommen.","Ich habe morgen Training, deshalb ich nicht kommen kann.")},
+        {label:"5.",answer:"a",options:OPT("Mama sagt, dass wir um acht Uhr essen.","Mama sagt, dass essen wir um acht Uhr.","Mama sagt, dass wir essen um acht Uhr.")}],
+  msg:"Prawidłowo: 1b, 2a, 3c, 4b, 5a. weil/dass → czasownik na koniec; deshalb → czasownik zaraz po nim."},
+ {section:"Czasowniki rozdzielne",q:"Wpisz brakujące części (czasownik i przedrostek).",type:"fill",mode:"each",max:6,
+  html:"1. (anrufen) Ich {{0}} dich morgen {{1}}.<br>2. (aufstehen) Am Sonntag {{2}} ich um zehn Uhr {{3}}.<br>3. (mitkommen) {{4}} du ins Kino {{5}}?",
+  blanks:[{kind:"text",accept:["=rufe"],w:90},{kind:"text",accept:["=an"],w:60},{kind:"text",accept:["=stehe"],w:90},{kind:"text",accept:["=auf"],w:60},{kind:"text",accept:["=kommst"],w:100},{kind:"text",accept:["=mit"],w:60}],
+  msg:"Prawidłowo: rufe … an · stehe … auf · Kommst … mit."},
+ {q:"Wybierz poprawne zdanie.",type:"choice",mode:"each",max:2,options:[],
+  rows:[{label:"1.",answer:"c",options:OPT("Ich bin müde, weil ich stehe früh auf.","Ich bin müde, weil ich früh stehe auf.","Ich bin müde, weil ich früh aufstehe.")},
+        {label:"2.",answer:"a",options:OPT("Ich kann heute leider nicht mitkommen.","Ich kann heute leider nicht kommen mit.","Ich kann mitkommen heute leider nicht.")}],
+  msg:"Prawidłowo: 1c, 2a – po weil i po modalnym czasownik rozdzielny jest w całości na końcu."},
+ {section:"Pułapka: nicht…, sondern… / aber / doch",q:"Lies die Nachricht und wähle a, b oder c.",
+  pre:`<div class="source de">Hallo Ola, kleine Änderung: Wir treffen uns morgen nicht vor dem Kino, sondern im Café neben dem Kino. Der Film fängt auch nicht um 18 Uhr an, sondern erst um 18.30 Uhr. Ich wollte eigentlich mit dem Fahrrad kommen, aber es soll regnen, deshalb nehme ich den Bus. Kommt deine Schwester nicht mit? Doch, oder? Bis morgen! Marta</div>`,
+  type:"choice",mode:"each",max:3,options:[],
+  rows:[{label:"1. Ola und Marta treffen sich …",answer:"b",options:OPT("vor dem Kino.","im Café.","an der Bushaltestelle.")},
+        {label:"2. Der Film beginnt um …",answer:"c",options:OPT("18.00 Uhr.","19.30 Uhr.","18.30 Uhr.")},
+        {label:"3. Marta kommt …",answer:"a",options:OPT("mit dem Bus.","mit dem Fahrrad.","zu Fuß.")}],
+  msg:"Prawidłowo: 1b (nicht vor dem Kino, sondern im Café), 2c (nicht um 18, sondern um 18.30), 3a (Fahrrad – aber Regen – deshalb Bus)."},
+ {section:"Napisz sam",q:"Napisz trzy zdania po niemiecku według wskazówek.",
+  type:"open",parts:[{label:"Z „weil”: nie idziesz na trening, bo boli cię głowa (Kopfschmerzen haben).",max:1,minWords:7,model:"Ich gehe nicht zum Training, weil ich Kopfschmerzen habe."},
+                     {label:"Z „deshalb”: jutro jest test, dlatego się dzisiaj uczysz (lernen).",max:1,minWords:6,model:"Morgen ist ein Test, deshalb lerne ich heute."},
+                     {label:"Z „dass”: myślisz (ich denke), że niemiecki jest łatwy (leicht).",max:1,minWords:5,model:"Ich denke, dass Deutsch leicht ist."}]},
+ {section:"SMS z odhaczaniem",sectionNote:"Najpierw przeczytaj polecenie i ponumeruj punkty. Napisz SMS. Potem w polu <b>„Odhacz”</b> wpisz każdy numer i pierwsze słowa zdania, które go realizuje. Brakuje jakiegoś? Dopisz go w SMS-ie!",
+  q:"Dein Freund Jonas schreibt: „Kommst du am Samstag mit ins Schwimmbad?” Du kannst am Samstag nicht. Schreib Jonas eine SMS: 1. Schreib, warum du nicht kannst. 2. Schlag einen anderen Tag und eine Uhrzeit vor. 3. Frag, wie ihr zum Schwimmbad fahrt. Schreib 20–30 Wörter.",
+  type:"open",parts:[{label:"SMS",max:5,minWords:20,model:"Hallo Jonas, danke! Leider kann ich am Samstag nicht mitkommen, weil ich zu meiner Oma fahre. Hast du am Sonntag um zwei Uhr Zeit? Wie fahren wir zum Schwimmbad – mit dem Bus oder mit dem Fahrrad? Liebe Grüße, (imię)"},
+                     {label:"Odhacz: 1 ✔ – … · 2 ✔ – … · 3 ✔ – …",max:0,minWords:6,model:"1 ✔ – weil ich zu meiner Oma fahre · 2 ✔ – Hast du am Sonntag · 3 ✔ – Wie fahren wir"}]}
+ ]}
+);
+
+/* osobne pole pod certyfikatem A2 */
+GROUPS.splice(GROUPS.findIndex(g=>g.key==="A2")+1,0,{key:"ADV",label:"Der Adventskalender",desc:"Wiersz z kalendarza adwentowego – codziennie nowy wers, tłumaczenie i słówka."});
+var ONLY=["A2","ADV"];
+/* ---------------- A2 – KALENDARZ ADWENTOWY (wiersz, dopisywany codziennie) ---------------- */
+MATERIALS.unshift(
+{id:"a2-advent",subject:"ADV",added:"2026-12-09",kind:"lekcja",
+ title:"Der Adventskalender – wiersz dzień po dniu",
+ sub:"Codziennie nowy wers z kalendarza na Trello · tłumaczenie i słówka",
+ html:`
+<p>Każdego dnia w kalendarzu adwentowym pojawia się kolejny wers wiersza. Tutaj zbieramy wersy, tłumaczenie i nowe słówka. Przeczytaj cały wiersz na głos – od początku.</p>
+
+<h2>Wiersz do dziś</h2>
+<div class="source de">Leise fällt der weiße Schnee,<br>auf die Häuser und den See.<br>Alle Straßen werden weiß,<br>draußen ist es kalt wie Eis.<br><br>In den Fenstern Kerzen stehen,<br>Kinder durch die Straßen gehen.<br>Überall erklingt ein Lied,<br>weil die Weihnachtszeit beginnt.<br><br>Bunte Kugeln, heller Schein,</div>
+<p><i>Cicho pada biały śnieg<br>na domy i na jezioro.<br>Wszystkie ulice robią się białe,<br>na dworze jest zimno jak lód.<br><br>W oknach stoją świece,<br>dzieci idą ulicami.<br>Wszędzie rozbrzmiewa piosenka,<br>bo zaczyna się czas Bożego Narodzenia.<br><br>Kolorowe bombki, jasny blask,</i></p>
+
+<h2>1.12 – Leise fällt der weiße Schnee,</h2>
+<p><i>Cicho pada biały śnieg,</i></p>
+<ul>
+<li><b>leise</b> – cicho</li>
+<li><b>fallen</b> – padać, spadać → <b>es fällt</b> (er/sie/es z przegłosem: a → ä)</li>
+<li><b>weiß</b> – biały → <b>der weiße Schnee</b></li>
+<li><b>der Schnee</b> – śnieg</li>
+</ul>
+<div class="rule"><b>Szyk:</b> zdanie zaczyna się od <b>Leise</b>, więc czasownik <b>fällt</b> stoi na <b>2. miejscu</b>, a podmiot <i>der weiße Schnee</i> idzie za nim.</div>
+
+<h2>2.12 – auf die Häuser und den See.</h2>
+<p><i>na domy i na jezioro.</i></p>
+<ul>
+<li><b>das Haus → die Häuser</b> – dom → domy (liczba mnoga z przegłosem)</li>
+<li><b>der See</b> – jezioro &nbsp;·&nbsp; uwaga: <b>die See</b> = morze!</li>
+</ul>
+<div class="rule"><b>auf + biernik (Akkusativ)</b> – śnieg spada <i>na coś</i>, jest ruch: pytanie <b>wohin?</b> (dokąd?).<br>
+<i>der See</i> → <b>den See</b>, <i>die Häuser</i> → <b>die Häuser</b>.</div>
+<p class="note">Rym: <b>Schnee – See</b>.</p>
+
+<h2>3.12 – Alle Straßen werden weiß,</h2>
+<p><i>Wszystkie ulice robią się białe,</i></p>
+<ul>
+<li><b>alle</b> – wszystkie, wszyscy</li>
+<li><b>die Straße → die Straßen</b> – ulica → ulice</li>
+<li><b>werden</b> – stawać się, robić się → <b>sie werden</b> (oni/one), <b>es wird</b> (ono)</li>
+</ul>
+<div class="rule"><b>werden + przymiotnik</b> = stawać się jakimś: <i>Es wird kalt.</i> – Robi się zimno. · <i>Die Straßen werden weiß.</i><br>
+Porównaj: po <b>werden</b> przymiotnik jest <b>bez końcówki</b> (weiß), ale przed rzeczownikiem ma końcówkę: <b>der weiße Schnee</b>.</div>
+
+<h2>4.12 – draußen ist es kalt wie Eis.</h2>
+<p><i>na dworze jest zimno jak lód.</i></p>
+<ul>
+<li><b>draußen</b> – na dworze, na zewnątrz</li>
+<li><b>kalt</b> – zimno, zimny</li>
+<li><b>wie</b> – jak (w porównaniach)</li>
+<li><b>das Eis</b> – lód (a także lody!)</li>
+</ul>
+<div class="rule"><b>es ist kalt</b> – jest zimno. Po niemiecku zawsze trzeba podmiot – tu jest to „es” (po polsku go nie ma).<br>
+<b>Szyk:</b> zdanie zaczyna się od <b>draußen</b>, więc <b>ist</b> na 2. miejscu, a <b>es</b> za nim: <i>Draußen <b>ist es</b> kalt.</i> (= <i>Es ist draußen kalt.</i>)</div>
+<p class="note">Rym: <b>weiß – Eis</b>.</p>
+
+<h2>5.12 – In den Fenstern Kerzen stehen,</h2>
+<p><i>W oknach stoją świece,</i></p>
+<ul>
+<li><b>das Fenster → die Fenster</b> – okno → okna</li>
+<li><b>die Kerze → die Kerzen</b> – świeca → świece</li>
+<li><b>stehen</b> – stać</li>
+</ul>
+<div class="rule"><b>in + celownik (Dativ)</b> – świece stoją <i>w oknach</i>, nie ma ruchu: pytanie <b>wo?</b> (gdzie?).<br>
+W celowniku liczby mnogiej rzeczownik dostaje <b>-n</b>: <i>die Fenster</i> → <b>in den Fenstern</b>.<br>
+Porównaj z 2.12: <i>auf <b>die</b> Häuser</i> – ruch (wohin?) → biernik.</div>
+
+<h2>6.12 – Kinder durch die Straßen gehen.</h2>
+<p><i>dzieci idą ulicami.</i></p>
+<ul>
+<li><b>das Kind → die Kinder</b> – dziecko → dzieci</li>
+<li><b>durch</b> – przez (zawsze z <b>biernikiem</b>): <i>durch die Straßen</i> – przez ulice, ulicami</li>
+<li><b>gehen</b> – iść, chodzić</li>
+</ul>
+<div class="rule"><b>Uwaga – to jest wiersz!</b> Dla rymu czasownik stoi na końcu. W normalnym zdaniu czasownik jest na <b>2. miejscu</b>:<br>
+<i>In den Fenstern <b>stehen</b> Kerzen.</i> · <i>Kinder <b>gehen</b> durch die Straßen.</i><br>
+Na koniec czasownik idzie tylko po <b>weil, dass, wenn</b> – w SMS-ie pisz normalnie!</div>
+<p class="note">Rym: <b>stehen – gehen</b>.</p>
+
+<h2>7.12 – Überall erklingt ein Lied,</h2>
+<p><i>Wszędzie rozbrzmiewa piosenka,</i></p>
+<ul>
+<li><b>überall</b> – wszędzie</li>
+<li><b>erklingen</b> – rozbrzmiewać, zabrzmieć → <b>es erklingt</b></li>
+<li><b>das Lied → die Lieder</b> – piosenka, pieśń (<i>ein Lied</i> – jakaś piosenka)</li>
+</ul>
+<div class="rule"><b>Tu szyk jest normalny:</b> zdanie zaczyna się od <b>Überall</b>, więc czasownik <b>erklingt</b> stoi na <b>2. miejscu</b>, a podmiot <i>ein Lied</i> za nim – tak jak w 1.12: <i>Leise <b>fällt</b> der Schnee.</i></div>
+
+<h2>8.12 – weil die Weihnachtszeit beginnt.</h2>
+<p><i>bo zaczyna się czas Bożego Narodzenia.</i></p>
+<ul>
+<li><b>weil</b> – bo, ponieważ</li>
+<li><b>die Weihnachtszeit</b> – czas świąt Bożego Narodzenia (<i>Weihnachten</i> + <i>die Zeit</i>)</li>
+<li><b>beginnen</b> – zaczynać (się) → <b>es beginnt</b></li>
+</ul>
+<div class="must"><b>WEIL → czasownik NA KONIEC!</b>
+Tu czasownik na końcu to nie poezja, tylko prawdziwa zasada – dokładnie ta, którą ćwiczysz:<br>
+<i>Überall erklingt ein Lied, <b>weil</b> die Weihnachtszeit <b>beginnt</b>.</i><br>
+Spróbuj sam (napisz w głowie, potem sprawdź): „Cieszę się, bo zaczynają się ferie.” → <i>Ich freue mich, weil die Ferien <b>beginnen</b>.</i></div>
+
+<h2>9.12 – Bunte Kugeln, heller Schein,</h2>
+<p><i>Kolorowe bombki, jasny blask,</i></p>
+<ul>
+<li><b>bunt</b> – kolorowy, kolorowa</li>
+<li><b>die Kugel → die Kugeln</b> – kula → kule; na choince: bombki (<i>die Christbaumkugel</i>)</li>
+<li><b>hell</b> – jasny (przeciwieństwo: <b>dunkel</b> – ciemny)</li>
+<li><b>der Schein</b> – blask, światło</li>
+</ul>
+<div class="rule"><b>Przymiotnik bez rodzajnika</b> pokazuje rodzaj końcówką:<br>
+<b>heller</b> Schein (der → <b>-er</b>) · <b>bunte</b> Kugeln (liczba mnoga → <b>-e</b>)<br>
+Porównaj: <i>der weiße Schnee</i> z 1.12 – z rodzajnikiem końcówka jest krótsza.</div>`}
+);
+
+/* ---------------- NIEMIECKI SZKOŁA – Maximal 2, Kapitel 1 „Das ist meine Familie!” ---------------- */
+(function(){
+  const i=GROUPS.findIndex(g=>g.key==="Niemiecki");
+  const g=i>=0?GROUPS.splice(i,1)[0]:{key:"Niemiecki"};
+  g.label="Niemiecki – szkoła (Maximal 2)";
+  g.desc="Lekcje i sprawdziany do podręcznika szkolnego Maximal 2. Na górze najnowsze.";
+  GROUPS.splice(GROUPS.findIndex(x=>x.key==="ADV")+1,0,g);
+})();
+if(!ONLY.includes("Niemiecki"))ONLY.push("Niemiecki");
+
+MATERIALS.unshift(
+{id:"niem-k1-powt",subject:"Niemiecki",added:"2026-12-08",kind:"lekcja",
+ title:"Powtórka przed sprawdzianem: Kapitel 1 – Das ist meine Familie!",
+ sub:"Maximal 2, lekcje 1A–1C · ok. 30 minut · potem „Sprawdzian próbny”",
+ html:`
+<p>Przeczytaj wszystko po kolei. Przykłady mów <b>na głos</b>. Na końcu każdej części jest „Sprawdź się” – zakryj odpowiedź i spróbuj sam.</p>
+
+<h2>1. Rodzina – słówka</h2>
+<div class="tblwrap"><table class="choice conj">
+<tr><th>niemiecki</th><th>polski</th><th>niemiecki</th><th>polski</th></tr>
+<tr><td>der Vater / die Mutter</td><td>ojciec / matka</td><td>die Eltern</td><td>rodzice</td></tr>
+<tr><td>der Sohn / die Tochter</td><td>syn / córka</td><td>die Geschwister</td><td>rodzeństwo</td></tr>
+<tr><td>der Bruder / die Schwester</td><td>brat / siostra</td><td>die Großeltern</td><td>dziadkowie</td></tr>
+<tr><td>der Großvater (Opa) / die Großmutter (Oma)</td><td>dziadek / babcia</td><td>der Onkel / die Tante</td><td>wujek / ciocia</td></tr>
+<tr><td>der Cousin / die Cousine</td><td>kuzyn / kuzynka</td><td>die Patchworkfamilie</td><td>rodzina patchworkowa</td></tr>
+</table></div>
+
+<p><b>Z Twojego zeszytu – rodzina „przez ślub” i chrzestni:</b></p>
+<div class="tblwrap"><table class="choice conj">
+<tr><th>niemiecki</th><th>polski</th></tr>
+<tr><td>die Schwiegereltern</td><td>teściowie</td></tr>
+<tr><td>der Schwiegervater / die Schwiegermutter</td><td>teść / teściowa</td></tr>
+<tr><td>der Schwiegersohn / die Schwiegertochter</td><td>zięć / synowa</td></tr>
+<tr><td>der Schwager / die Schwägerin</td><td>szwagier / szwagierka</td></tr>
+<tr><td>der Pate, der Patenonkel / die Patentante</td><td>ojciec chrzestny / matka chrzestna</td></tr>
+<tr><td>das Patenkind</td><td>chrześniak, chrześniaczka</td></tr>
+<tr><td>der Stiefvater / die Stiefmutter</td><td>ojczym / macocha</td></tr>
+<tr><td>der Halbbruder / die Halbschwester</td><td>brat przyrodni / siostra przyrodnia</td></tr>
+</table></div>
+<div class="rule"><b>Liczba mnoga z przegłosem</b> – tu najczęściej są błędy:<br>
+der Bruder → die <b>Brüder</b> · der Vater → die <b>Väter</b> · die Mutter → die <b>Mütter</b> · die Tochter → die <b>Töchter</b> · der Sohn → die <b>Söhne</b><br>
+Bez przegłosu: die Schwester → die Schwestern · die Tante → die Tanten · der Onkel → die Onkel</div>
+<p><b>Sprawdź się:</b> Der Mann von meiner Schwester ist mein … → <i>Schwager</i>. · Die Mutter von meiner Frau ist meine … → <i>Schwiegermutter</i>. · Der neue Mann von Mama (nicht mein Papa) ist mein … → <i>Stiefvater</i>.</p>
+
+<h2>2. Czyj? – „Jörgs Frau” = „die Frau von Jörg”</h2>
+<div class="rule">Przy imionach dodajesz <b>-s</b> (bez apostrofu!): <b>Jörgs</b> Frau, <b>Lenas</b> Bruder, <b>Elkes</b> Mann.<br>
+To samo inaczej: die Frau <b>von</b> Jörg, der Bruder <b>von</b> Lena.</div>
+
+<h2>3. Zaimki dzierżawcze – mój, twój, jego, jej</h2>
+<div class="tblwrap"><table class="choice conj">
+<tr><th></th><th>der Vater / das Kind</th><th>die Mutter / die Eltern</th></tr>
+<tr><th>ich</th><td>mein</td><td>meine</td></tr>
+<tr><th>du</th><td>dein</td><td>deine</td></tr>
+<tr><th>er / es</th><td>sein</td><td>seine</td></tr>
+<tr><th>sie (ona)</th><td>ihr</td><td>ihre</td></tr>
+<tr><th>wir</th><td>unser</td><td>unsere</td></tr>
+<tr><th>ihr</th><td>euer</td><td>eure</td></tr>
+<tr><th>sie (oni) / Sie</th><td>ihr / Ihr</td><td>ihre / Ihre</td></tr>
+</table></div>
+<div class="rule"><b>Pułapka:</b> „jej” = <b>ihr</b>, „jego” = <b>sein</b>. Das ist Lena. <b>Ihr</b> Bruder heißt Max. · Das ist Paul. <b>Seine</b> Schwester heißt Anna.<br>
+<b>Biernik (kogo? co?)</b> – zmienia się tylko rodzaj męski: Ich liebe <b>meinen</b> Vater, <b>meine</b> Mutter und <b>mein</b> Kind.</div>
+
+<h2>4. Zaimki osobowe w bierniku – mnie, ciebie, jego, ją</h2>
+<div class="rule">ich → <b>mich</b> · du → <b>dich</b> · er → <b>ihn</b> · sie → <b>sie</b><br>
+Mein Bruder nervt <b>mich</b>. · Ich verstehe <b>dich</b>. · Ich finde <b>ihn</b> cool. · Klara liebt Leon – sie liebt <b>ihn</b>. · Für <b>dich</b> hat sie keine Zeit.</div>
+<p><b>mögen</b> (lubić): ich <b>mag</b>, du <b>magst</b>, er/sie <b>mag</b>, wir <b>mögen</b>. · <i>Ich mag Elektronik. Magst du deine Schwester?</i><br>
+<b>finden</b> (uważać): <i>Wie findest du ihn? – Ich finde ihn super / nett / langweilig.</i></p>
+
+<h2>5. Czas przeszły od „sein” – był, była</h2>
+<div class="tblwrap"><table class="choice conj">
+<tr><th>ich</th><td><b>war</b></td><th>wir</th><td><b>waren</b></td></tr>
+<tr><th>du</th><td><b>warst</b></td><th>ihr</th><td><b>wart</b></td></tr>
+<tr><th>er/sie/es</th><td><b>war</b></td><th>sie/Sie</th><td><b>waren</b></td></tr>
+</table></div>
+<p><i>Opa Manfred ist Rentner, aber früher <b>war</b> er Arzt von Beruf. · Mama und Papa <b>waren</b> in Wien. · Wo <b>warst</b> du gestern?</i></p>
+
+<h2>6. Zawody – Berufe</h2>
+<div class="tblwrap"><table class="choice conj">
+<tr><th>on</th><th>ona</th><th>co robi?</th></tr>
+<tr><td>der Arzt</td><td>die <b>Ä</b>rztin</td><td>untersucht die Patienten</td></tr>
+<tr><td>der Lehrer</td><td>die Lehrerin</td><td>unterrichtet Schulfächer</td></tr>
+<tr><td>der Koch</td><td>die K<b>ö</b>chin</td><td>kocht die Speisen</td></tr>
+<tr><td>der Bauer</td><td>die B<b>ä</b>uerin</td><td>baut Pflanzen an</td></tr>
+<tr><td>der Kellner</td><td>die Kellnerin</td><td>serviert das Essen</td></tr>
+<tr><td>der Mechaniker</td><td>die Mechanikerin</td><td>repariert Autos</td></tr>
+<tr><td>der Verkäufer</td><td>die Verkäuferin</td><td>verkauft Waren</td></tr>
+<tr><td>der Polizist</td><td>die Polizistin</td><td>sucht Kriminelle</td></tr>
+<tr><td>der Sekretär</td><td>die Sekretärin</td><td>telefoniert und schreibt E-Mails</td></tr>
+<tr><td>der Manager</td><td>die Managerin</td><td>organisiert alles</td></tr>
+<tr><td>der Taxifahrer</td><td>die Taxifahrerin</td><td>fährt Taxi</td></tr>
+<tr><td>der Referent</td><td>die Referentin</td><td>organisiert Workshops</td></tr>
+</table></div>
+<div class="rule"><b>Pytanie i odpowiedź:</b> Was ist er von Beruf? – Er ist Taxifahrer von Beruf. (= Er ist von Beruf Taxifahrer.)<br>
+Was machen deine Eltern beruflich? · <b>Bez „ein”</b>: Er ist <s>ein</s> Lehrer.<br>
+<b>Liczba mnoga!</b> Opa und Onkel <b>sind Bauern</b> von Beruf. (nie „sind Bauer”) · Meine Omas sind Rentner<b>innen</b>.</div>
+<div class="rule"><b>Kim chcesz zostać?</b> Was möchtest du werden? – Ich <b>möchte</b> Ingenieur <b>werden</b>. (werden na końcu!)<br>
+Z „weil”: Ich möchte Arzt werden, <b>weil</b> ich Menschen helfen <b>möchte</b>. (czasownik na sam koniec)</div>
+<p>Czasowniki z przegłosem: <b>fahren</b> → du f<b>ä</b>hrst, er f<b>ä</b>hrt · <b>schlafen</b> → du schl<b>ä</b>fst, er schl<b>ä</b>ft · <b>waschen</b> → du w<b>ä</b>schst, er w<b>ä</b>scht. (ich, wir, ihr – bez przegłosu!)</p>
+
+<h2>7. Twoje zdania z zeszytu – poprawione</h2>
+<ul>
+<li>Mein Vater ist von Beruf Automatisierungsingenieur und arbeitet in einer Elektronikfabrik als Leiter der Instandhaltung. ✔</li>
+<li>Meine Mutter hat einen Masterabschluss in Verwaltung und ist von Beruf Beamtin. ✔</li>
+<li>Meine Großmütter sind Rentnerinnen. ✔ · Mein Opa ist Elektriker von Beruf. ✔</li>
+<li>Opa und Onkel sind <b>Bauern</b> von Beruf. (liczba mnoga!)</li>
+<li>Ich möchte Automatisierungsingenieur werden. Ich möchte Menschen helfen. Ich mag Elektronik. ✔</li>
+</ul>
+<p class="note">Teraz zrób „Sprawdzian próbny: Kapitel 1”. Lekcji w tym czasie nie podglądaj – jutro też nie będzie podpowiedzi.</p>`}
+);
+
+TESTS.unshift(
+{id:"niem-k1-spr",grade:{o:"3",pct:64,pts:"55/86"},feedback:"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do sprawdzianu próbnego z rozdziału 1 (8 grudnia)</h2>\n  <div class=\"big\">\n    <div><b>55 / 86 p.</b><span>wynik (64%) – ocena 3</span></div>\n    <div><b>6 / 6 p.</b><span>słówka rodzina – bezbłędnie!</span></div>\n    <div><b>6 / 6 p.</b><span>co robią zawody – bezbłędnie!</span></div>\n    <div><b>0 / 6 p.</b><span>SMS – nienapisany</span></div>\n  </div>\n  <p><b>Dobra wiadomość:</b> słówka masz opanowane. Teść, synowa, szwagierka, chrzestni, ojczym, macocha – wszystko dobrze. Zawody i to, co robią – też bezbłędnie. <i>Jörgs Frau</i>, <i>war/warst</i> i czytanie (5/6) – dobrze. Na jutro do poprawy jest głównie <b>gramatyka</b> (9/18).</p>\n  <p class=\"note\">Raport, który dostał tata, różni się trochę od tego, co zapisała strona (podpis się nie zgadza). Punkty za zadania zamknięte się zgadzają, więc liczę z danych. Wysyłaj raport tak, jak go skopiujesz, bez poprawek.</p>\n\n  <h3>1. Zaimki dzierżawcze (4/9) – „źle zrozumiałem”? Sprawdź, czy naprawdę umiesz:</h3>\n  <ul>\n    <li>Das ist Lena. <span class=\"bad\">Ihre</span> Bruder → <b>Ihr</b> Bruder (der Bruder → bez -e)</li>\n    <li>Das ist Paul. <span class=\"bad\">Sein</span> Schwester → <b>Seine</b> Schwester (die Schwester → z -e)</li>\n    <li>Tom, wie heißt <span class=\"bad\">sein</span> Vater? → <b>dein</b> Vater (mówisz do Toma = du → dein)</li>\n    <li>Wir besuchen <span class=\"bad\">eure</span> Oma → <b>unsere</b> Oma (wir → unser)</li>\n    <li>Ich liebe <span class=\"bad\">mein</span> Vater → <b>meinen</b> Vater (biernik, rodzaj męski → -en)</li>\n  </ul>\n  <div class=\"rule\"><b>Dwa kroki:</b> 1) <b>czyje?</b> – ich → mein, du → dein, er → sein, sie → ihr, wir → unser, ihr → euer. 2) <b>jaki rodzaj?</b> – der → bez końcówki, die → <b>-e</b>, a „kogo? co?” przy der → <b>-en</b>.</div>\n\n  <h3>2. mich, dich, ihn, sie (3/6)</h3>\n  <ul>\n    <li>Klara liebt Leon → sie liebt <b>ihn</b> (nie „sie”) – on → <b>ihn</b></li>\n    <li>Ich mag meine Cousine → ich mag <b>sie</b> (nie „ihr”) – ona → <b>sie</b></li>\n    <li>Ich finde Leon cool → ich finde <b>ihn</b> cool (nie „er”) – po <i>finden, lieben, mögen, verstehen</i> zawsze <b>mich, dich, ihn, sie</b></li>\n  </ul>\n  <p class=\"note\">W zdaniu 6 („Deine Schwester hat für … keine Zeit?”) Twoje „mich” też ma sens – zaliczyłem je. To był mój niejasny przykład.</p>\n\n  <h3>3. Przegłos (umlaut) – tu straciłeś najwięcej</h3>\n  <ul>\n    <li>Liczba mnoga: <span class=\"bad\">Bruder</span> → <b>Brüder</b>, <span class=\"bad\">Muttern</span> → <b>Mütter</b>, <span class=\"bad\">Onkeln</span> → <b>Onkel</b></li>\n    <li>Czasowniki: er <span class=\"bad\">fahrt</span> → <b>fährt</b>, er <span class=\"bad\">schlaft</span> → <b>schläft</b>, du <span class=\"bad\">waschst</span> → <b>wäschst</b>, wir <span class=\"bad\">magen</span> → <b>mögen</b></li>\n    <li>die <span class=\"bad\">Bauerin</span> → <b>Bäuerin</b></li>\n  </ul>\n  <div class=\"rule\">fahren, schlafen, waschen: przegłos jest <b>tylko przy du i er/sie/es</b>: du fährst, er fährt – ale wir fahren, ihr fahrt.</div>\n\n  <h3>4. Zdania (3/6) i pytania (3/6 p.)</h3>\n  <ul>\n    <li><span class=\"bad\">Was dein Vater ist von Beruf?</span> → <b>Was ist</b> dein Vater von Beruf? (w pytaniu czasownik zaraz po „was”)</li>\n    <li><span class=\"bad\">Meine Oma waren</span> → Meine Oma <b>war</b> (jedna osoba)</li>\n    <li><span class=\"bad\">Mein</span> Mutter → <b>Meine</b> Mutter · <span class=\"bad\">Lererin</span> → <b>Lehrerin</b> · <span class=\"bad\">beruf</span> → <b>Beruf</b> (rzeczowniki wielką literą!)</li>\n    <li><span class=\"bad\">Ich habe nicht Geschwister</span> → Ich habe <b>keine</b> Geschwister. (przed rzeczownikiem: <b>kein/keine</b>, nie „nicht”)</li>\n  </ul>\n  <p><b>O „weil” masz rację</b> – to nie jest materiał z rozdziału 1 i jutro raczej go nie będzie. Na sprawdzianie możesz napisać prościej, dwa zdania: <i>Ich möchte Arzt werden. Ich möchte Menschen helfen.</i> – i to jest dobrze. Ale jeśli już użyjesz „weil”, to czasownik na koniec: …, weil ich Menschen helfen <b>möchte</b>.</p>\n\n  <h3>5. SMS (0/6) – nic nie trzeba „mieć”</h3>\n  <p>Hanna jest wymyślona – nie musisz znać nikogo w Berlinie. Polecenie to po prostu: <b>napisz kilka zdań o swojej rodzinie</b>. Takie zadanie bardzo często jest na sprawdzianie – i na każdym egzaminie. Pole „Odhacz” nie daje punktów: to tylko lista kontrolna, gdzie wpisujesz, którym zdaniem zrobiłeś punkt 1, 2 i 3.</p>\n  <div class=\"rule\"><b>Wzór (A1, bez weil):</b> Hallo Hanna, in meiner Familie sind meine Mutter, mein Vater, mein Bruder und ich. Mein Vater ist Ingenieur von Beruf. Meine Mutter ist Beamtin. Ich möchte Ingenieur werden. Ich mag Elektronik. Liebe Grüße, (imię)<br>\n  <b>Odhacz:</b> 1 ✔ – in meiner Familie sind · 2 ✔ – Mein Vater ist Ingenieur · 3 ✔ – Ich möchte Ingenieur werden</div>\n  <p><b>Na jutro:</b> przeczytaj jeszcze raz w powtórce części 3, 4 i 6 i powiedz na głos wzór SMS-a. Słówka już umiesz – powodzenia!</p>\n</section>",subject:"Niemiecki",added:"2026-12-08",minutes:50,requireOpen:true,
+ title:"Sprawdzian próbny: Kapitel 1 – Das ist meine Familie!",
+ sub:"Maximal 2, lekcje 1A–1C · 50 minut · najpierw przeczytaj powtórkę · na końcu SMS + „Odhacz”",
+ tasks:[
+ {section:"Rodzina – słówka",q:"Wähle das richtige Wort. (Wybierz niemieckie słowo do polskiego.)",type:"select",
+  options:["der Schwiegervater","die Schwiegermutter","der Schwiegersohn","die Schwiegertochter","der Schwager","die Schwägerin","der Patenonkel","die Patentante","das Patenkind","der Stiefvater","die Stiefmutter","der Halbbruder","die Halbschwester","die Geschwister","die Großeltern"],
+  scale:[[12,6],[10,5],[8,4],[6,3],[4,2],[2,1]],max:6,
+  rows:[{label:"teść",answer:"der Schwiegervater"},{label:"teściowa",answer:"die Schwiegermutter"},{label:"zięć",answer:"der Schwiegersohn"},{label:"synowa",answer:"die Schwiegertochter"},
+        {label:"szwagier",answer:"der Schwager"},{label:"szwagierka",answer:"die Schwägerin"},{label:"ojciec chrzestny",answer:"der Patenonkel"},{label:"matka chrzestna",answer:"die Patentante"},
+        {label:"chrześniak",answer:"das Patenkind"},{label:"ojczym",answer:"der Stiefvater"},{label:"macocha",answer:"die Stiefmutter"},{label:"rodzeństwo",answer:"die Geschwister"}],
+  msg:"Prawidłowo: teść – der Schwiegervater, teściowa – die Schwiegermutter, zięć – der Schwiegersohn, synowa – die Schwiegertochter, szwagier – der Schwager, szwagierka – die Schwägerin, chrzestny – der Patenonkel, chrzestna – die Patentante, chrześniak – das Patenkind, ojczym – der Stiefvater, macocha – die Stiefmutter, rodzeństwo – die Geschwister. Punktacja: 12 dobrze – 6 p., 10–11 – 5 p., 8–9 – 4 p., 6–7 – 3 p., 4–5 – 2 p., 2–3 – 1 p."},
+
+ {q:"Wer ist das? Wähle die richtige Antwort.",type:"choice",mode:"each",max:8,options:[],
+  rows:[{label:"1. Die Schwester von meinem Vater ist meine …",answer:"b",options:OPT("Cousine","Tante","Schwägerin")},
+        {label:"2. Der Sohn von meinem Onkel ist mein …",answer:"c",options:OPT("Bruder","Neffe","Cousin")},
+        {label:"3. Der Vater von meiner Mutter ist mein …",answer:"a",options:OPT("Großvater","Schwiegervater","Onkel")},
+        {label:"4. Der Mann von meiner Schwester ist mein …",answer:"b",options:OPT("Schwiegersohn","Schwager","Stiefvater")},
+        {label:"5. Die Mutter von meiner Frau ist meine …",answer:"a",options:OPT("Schwiegermutter","Stiefmutter","Großmutter")},
+        {label:"6. Der neue Mann von meiner Mutter (nicht mein Papa) ist mein …",answer:"c",options:OPT("Schwager","Patenonkel","Stiefvater")},
+        {label:"7. Papa hat mit seiner neuen Frau eine Tochter. Sie ist meine …",answer:"b",options:OPT("Stiefmutter","Halbschwester","Cousine")},
+        {label:"8. Ich bin die Patentante von Tom. Tom ist mein …",answer:"a",options:OPT("Patenkind","Schwiegersohn","Halbbruder")}],
+  msg:"Prawidłowo: 1b Tante, 2c Cousin, 3a Großvater, 4b Schwager, 5a Schwiegermutter, 6c Stiefvater, 7b Halbschwester, 8a Patenkind."},
+
+ {q:"Ergänze den Plural. (Wybierz liczbę mnogą.)",type:"fill",mode:"each",max:6,
+  html:"1. der Bruder – zwei {{0}}<br>2. die Tochter – drei {{1}}<br>3. der Sohn – zwei {{2}}<br>4. die Schwester – zwei {{3}}<br>5. die Mutter – viele {{4}}<br>6. der Onkel – zwei {{5}}",
+  blanks:[{kind:"select",answer:"Brüder",options:[{v:"Bruder",t:"Bruder"},{v:"Brüder",t:"Brüder"},{v:"Bruders",t:"Bruders"}]},
+          {kind:"select",answer:"Töchter",options:[{v:"Tochtern",t:"Tochtern"},{v:"Tochter",t:"Tochter"},{v:"Töchter",t:"Töchter"}]},
+          {kind:"select",answer:"Söhne",options:[{v:"Söhne",t:"Söhne"},{v:"Sohne",t:"Sohne"},{v:"Sohns",t:"Sohns"}]},
+          {kind:"select",answer:"Schwestern",options:[{v:"Schwester",t:"Schwester"},{v:"Schwestern",t:"Schwestern"},{v:"Schwöstern",t:"Schwöstern"}]},
+          {kind:"select",answer:"Mütter",options:[{v:"Muttern",t:"Muttern"},{v:"Mütter",t:"Mütter"},{v:"Mutters",t:"Mutters"}]},
+          {kind:"select",answer:"Onkel",options:[{v:"Onkel",t:"Onkel"},{v:"Önkel",t:"Önkel"},{v:"Onkeln",t:"Onkeln"}]}],
+  msg:"Prawidłowo: Brüder, Töchter, Söhne, Schwestern, Mütter, Onkel."},
+
+ {section:"Zaimki dzierżawcze",q:"Wähle das richtige Possessivpronomen.",type:"fill",mode:"each",max:9,
+  html:"1. Das ist Lena. {{0}} Bruder heißt Max.<br>2. Das ist Paul. {{1}} Schwester heißt Anna.<br>3. Tom, wie heißt {{2}} Vater?<br>4. Wir besuchen am Sonntag {{3}} Oma.<br>5. Kinder, wo sind {{4}} Eltern?<br>6. Herr Müller, ist das {{5}} Sohn?<br>7. Klara und Jan sind Geschwister. {{6}} Eltern sind in Brasilien.<br>8. Ich liebe {{7}} Vater.<br>9. Ich mag {{8}} Mutter.",
+  blanks:[{kind:"select",answer:"Ihr",options:[{v:"Sein",t:"Sein"},{v:"Ihr",t:"Ihr"},{v:"Ihre",t:"Ihre"}]},
+          {kind:"select",answer:"Seine",options:[{v:"Sein",t:"Sein"},{v:"Seine",t:"Seine"},{v:"Ihre",t:"Ihre"}]},
+          {kind:"select",answer:"dein",options:[{v:"dein",t:"dein"},{v:"deine",t:"deine"},{v:"sein",t:"sein"}]},
+          {kind:"select",answer:"unsere",options:[{v:"unser",t:"unser"},{v:"unsere",t:"unsere"},{v:"eure",t:"eure"}]},
+          {kind:"select",answer:"eure",options:[{v:"unsere",t:"unsere"},{v:"euer",t:"euer"},{v:"eure",t:"eure"}]},
+          {kind:"select",answer:"Ihr",options:[{v:"Ihr",t:"Ihr"},{v:"Ihre",t:"Ihre"},{v:"dein",t:"dein"}]},
+          {kind:"select",answer:"Ihre",options:[{v:"Seine",t:"Seine"},{v:"Ihr",t:"Ihr"},{v:"Ihre",t:"Ihre"}]},
+          {kind:"select",answer:"meinen",options:[{v:"mein",t:"mein"},{v:"meine",t:"meine"},{v:"meinen",t:"meinen"}]},
+          {kind:"select",answer:"meine",options:[{v:"mein",t:"mein"},{v:"meine",t:"meine"},{v:"meinen",t:"meinen"}]}],
+  msg:"Prawidłowo: 1 Ihr (jej brat), 2 Seine (jego siostra), 3 dein, 4 unsere, 5 eure, 6 Ihr (Pana syn), 7 Ihre (ich rodzice), 8 meinen (biernik, rodzaj męski), 9 meine."},
+
+ {q:"Wie sagt man das anders? (Jak to powiedzieć krócej?)",type:"choice",mode:"each",max:3,options:[],
+  rows:[{label:"1. die Frau von Jörg",answer:"a",options:OPT("Jörgs Frau","Jörg's Frau","Frau Jörgs")},
+        {label:"2. der Bruder von Lena",answer:"c",options:OPT("Lena Bruder","Bruder Lenas","Lenas Bruder")},
+        {label:"3. der Mann von Elke",answer:"b",options:OPT("Elke's Mann","Elkes Mann","Mann von Elkes")}],
+  msg:"Prawidłowo: Jörgs Frau, Lenas Bruder, Elkes Mann – samo -s, bez apostrofu."},
+
+ {section:"Gramatyka",q:"Präteritum von „sein”. Wähle die richtige Form.",type:"fill",mode:"each",max:6,
+  html:"1. Mein Opa {{0}} früher Arzt von Beruf.<br>2. Wo {{1}} du gestern?<br>3. Wir {{2}} im Sommer in Wien.<br>4. {{3}} ihr im Prater?<br>5. Ich {{4}} am Samstag im Jugendklub.<br>6. Meine Großeltern {{5}} Bauern von Beruf.",
+  blanks:[{kind:"select",answer:"war",options:[{v:"war",t:"war"},{v:"warst",t:"warst"},{v:"waren",t:"waren"}]},
+          {kind:"select",answer:"warst",options:[{v:"war",t:"war"},{v:"warst",t:"warst"},{v:"wart",t:"wart"}]},
+          {kind:"select",answer:"waren",options:[{v:"wart",t:"wart"},{v:"war",t:"war"},{v:"waren",t:"waren"}]},
+          {kind:"select",answer:"Wart",options:[{v:"Waren",t:"Waren"},{v:"Wart",t:"Wart"},{v:"Warst",t:"Warst"}]},
+          {kind:"select",answer:"war",options:[{v:"war",t:"war"},{v:"warst",t:"warst"},{v:"wart",t:"wart"}]},
+          {kind:"select",answer:"waren",options:[{v:"war",t:"war"},{v:"wart",t:"wart"},{v:"waren",t:"waren"}]}],
+  msg:"Prawidłowo: war, warst, waren, Wart, war, waren."},
+
+ {q:"Mich, dich, ihn oder sie? Wähle das richtige Pronomen.",type:"fill",mode:"each",max:6,
+  html:"1. Mein Bruder ist so laut! Er nervt {{0}}.<br>2. Lena, ich verstehe {{1}} nicht.<br>3. Klara hat einen Freund. Sie liebt {{2}}.<br>4. Meine Cousine ist super. Ich mag {{3}}.<br>5. Wie findest du Leon? – Ich finde {{4}} cool.<br>6. Deine Schwester hat für {{5}} keine Zeit? Das ist nicht nett.",
+  blanks:[{kind:"select",answer:"mich",options:[{v:"mich",t:"mich"},{v:"dich",t:"dich"},{v:"ihn",t:"ihn"}]},
+          {kind:"select",answer:"dich",options:[{v:"du",t:"du"},{v:"dich",t:"dich"},{v:"sie",t:"sie"}]},
+          {kind:"select",answer:"ihn",options:[{v:"er",t:"er"},{v:"sie",t:"sie"},{v:"ihn",t:"ihn"}]},
+          {kind:"select",answer:"sie",options:[{v:"ihn",t:"ihn"},{v:"sie",t:"sie"},{v:"ihr",t:"ihr"}]},
+          {kind:"select",answer:"ihn",options:[{v:"ihn",t:"ihn"},{v:"er",t:"er"},{v:"sie",t:"sie"}]},
+          {kind:"select",answer:"dich",options:[{v:"du",t:"du"},{v:"mich",t:"mich"},{v:"dich",t:"dich"}]}],
+  msg:"Prawidłowo: mich, dich, ihn, sie, ihn, dich."},
+
+ {q:"Wähle die richtige Form von „mögen”, „fahren”, „schlafen” und „waschen”.",type:"fill",mode:"each",max:6,
+  html:"1. Ich {{0}} Elektronik.<br>2. {{1}} du deinen Cousin?<br>3. Wir {{2}} Tiere.<br>4. Dein Vater {{3}} Taxi, oder?<br>5. Am Samstag {{4}} er bis 14 Uhr.<br>6. Du {{5}} heute das Auto!",
+  blanks:[{kind:"select",answer:"mag",options:[{v:"mag",t:"mag"},{v:"magst",t:"magst"},{v:"möge",t:"möge"}]},
+          {kind:"select",answer:"Magst",options:[{v:"Mag",t:"Mag"},{v:"Magst",t:"Magst"},{v:"Mögst",t:"Mögst"}]},
+          {kind:"select",answer:"mögen",options:[{v:"mag",t:"mag"},{v:"magen",t:"magen"},{v:"mögen",t:"mögen"}]},
+          {kind:"select",answer:"fährt",options:[{v:"fahrt",t:"fahrt"},{v:"fährt",t:"fährt"},{v:"fährst",t:"fährst"}]},
+          {kind:"select",answer:"schläft",options:[{v:"schlaft",t:"schlaft"},{v:"schläft",t:"schläft"},{v:"schlafen",t:"schlafen"}]},
+          {kind:"select",answer:"wäschst",options:[{v:"waschst",t:"waschst"},{v:"wäscht",t:"wäscht"},{v:"wäschst",t:"wäschst"}]}],
+  msg:"Prawidłowo: mag, Magst, mögen, fährt, schläft, wäschst."},
+
+ {section:"Zawody",q:"Was macht man in diesen Berufen? Wähle die passende Tätigkeit.",type:"select",
+  options:["untersucht die Patienten","unterrichtet Schulfächer","repariert Autos","serviert das Essen","kocht die Speisen","baut Pflanzen an","verkauft Waren","sucht Kriminelle","organisiert alles"],
+  scale:[[8,6],[7,5],[6,4],[4,3],[3,2],[2,1]],max:6,
+  rows:[{label:"Die Ärztin …",answer:"untersucht die Patienten"},{label:"Der Lehrer …",answer:"unterrichtet Schulfächer"},{label:"Der Mechaniker …",answer:"repariert Autos"},{label:"Die Kellnerin …",answer:"serviert das Essen"},
+        {label:"Der Koch …",answer:"kocht die Speisen"},{label:"Der Bauer …",answer:"baut Pflanzen an"},{label:"Die Verkäuferin …",answer:"verkauft Waren"},{label:"Der Polizist …",answer:"sucht Kriminelle"}],
+  msg:"Prawidłowo: Ärztin – untersucht die Patienten, Lehrer – unterrichtet Schulfächer, Mechaniker – repariert Autos, Kellnerin – serviert das Essen, Koch – kocht die Speisen, Bauer – baut Pflanzen an, Verkäuferin – verkauft Waren, Polizist – sucht Kriminelle. Jedna odpowiedź (organisiert alles = Manager) była zbędna. Punktacja: 8 – 6 p., 7 – 5 p., 6 – 4 p., 4–5 – 3 p., 3 – 2 p., 2 – 1 p."},
+
+ {q:"Und die Frau? Ergänze die weibliche Form.",type:"fill",mode:"each",max:6,
+  html:"1. der Arzt – die {{0}}<br>2. der Koch – die {{1}}<br>3. der Bauer – die {{2}}<br>4. der Lehrer – die {{3}}<br>5. der Kellner – die {{4}}<br>6. der Taxifahrer – die {{5}}",
+  blanks:[{kind:"select",answer:"Ärztin",options:[{v:"Arztin",t:"Arztin"},{v:"Ärztin",t:"Ärztin"},{v:"Ärzte",t:"Ärzte"}]},
+          {kind:"select",answer:"Köchin",options:[{v:"Köchin",t:"Köchin"},{v:"Kochin",t:"Kochin"},{v:"Köche",t:"Köche"}]},
+          {kind:"select",answer:"Bäuerin",options:[{v:"Bauerin",t:"Bauerin"},{v:"Bauerinn",t:"Bauerinn"},{v:"Bäuerin",t:"Bäuerin"}]},
+          {kind:"text",accept:["=Lehrerin"],w:140},{kind:"text",accept:["=Kellnerin"],w:140},{kind:"text",accept:["=Taxifahrerin"],w:160}],
+  msg:"Prawidłowo: Ärztin, Köchin, Bäuerin (z przegłosem!), Lehrerin, Kellnerin, Taxifahrerin."},
+
+ {q:"Welcher Satz ist richtig?",type:"choice",mode:"each",max:6,options:[],
+  rows:[{label:"1.",answer:"a",options:OPT("Was ist dein Vater von Beruf?","Was dein Vater ist von Beruf?","Was ist von Beruf dein Vater ist?")},
+        {label:"2.",answer:"c",options:OPT("Er ist ein Lehrer von Beruf.","Er hat Lehrer von Beruf.","Er ist Lehrer von Beruf.")},
+        {label:"3.",answer:"b",options:OPT("Opa und Onkel sind Bauer von Beruf.","Opa und Onkel sind Bauern von Beruf.","Opa und Onkel ist Bauern von Beruf.")},
+        {label:"4.",answer:"b",options:OPT("Ich möchte werden Ärztin.","Ich möchte Ärztin werden.","Ich werden möchte Ärztin.")},
+        {label:"5.",answer:"a",options:OPT("Meine Oma war Lehrerin von Beruf.","Meine Oma waren Lehrerin von Beruf.","Meine Oma warst Lehrerin von Beruf.")},
+        {label:"6.",answer:"c",options:OPT("Ich möchte Arzt werden, weil ich möchte Menschen helfen.","Ich möchte Arzt werden, weil möchte ich Menschen helfen.","Ich möchte Arzt werden, weil ich Menschen helfen möchte.")}],
+  msg:"Prawidłowo: 1a, 2c (bez „ein”), 3b (liczba mnoga: Bauern), 4b (werden na końcu), 5a, 6c (weil → czasownik na sam koniec)."},
+
+ {section:"Czytanie",q:"Lies den Text. Richtig (P) oder falsch (F)?",type:"pf",mode:"each",max:6,
+  pre:`<div class="source de">Hallo! Ich heiße Tim und bin 14 Jahre alt. Wir sind eine Patchworkfamilie. Meine Eltern sind geschieden. Ich wohne mit meiner Mutter und ihrem Mann Frank in Leipzig. Frank ist mein Stiefvater. Er ist Koch von Beruf und arbeitet in einem Restaurant. Ich finde ihn sehr nett. Meine Mutter ist Ärztin. Sie arbeitet viel, auch am Wochenende. Mein Vater wohnt in Berlin. Er hat eine neue Frau und eine kleine Tochter, Mia. Mia ist meine Halbschwester – sie ist erst zwei! Mein Opa war früher Polizist, jetzt ist er Rentner. Und ich? Ich möchte Mechaniker werden, weil ich Autos super finde.</div>`,
+  rows:[{t:"Tim wohnt mit seinem Vater in Leipzig.",answer:"F"},{t:"Frank ist Tims Stiefvater.",answer:"P"},{t:"Frank arbeitet in einem Krankenhaus.",answer:"F"},
+        {t:"Tims Mutter hat am Wochenende oft frei.",answer:"F"},{t:"Mia ist die Tochter von Tims Vater.",answer:"P"},{t:"Tims Opa arbeitet jetzt als Polizist.",answer:"F"}],
+  msg:"Prawidłowo: 1F (mieszka z mamą), 2P, 3F (pracuje w restauracji – jest kucharzem), 4F (pracuje też w weekend), 5P, 6F (był policjantem, teraz jest emerytem)."},
+
+ {section:"Pisanie",q:"Antworte in ganzen Sätzen. (Odpowiedz pełnymi zdaniami.)",type:"open",
+  parts:[{label:"Was sind deine Eltern von Beruf?",max:2,minWords:6,model:"Mein Vater ist Automatisierungsingenieur von Beruf. Meine Mutter ist Beamtin von Beruf."},
+         {label:"Hast du Geschwister? Wie findest du sie / ihn?",max:2,minWords:6,model:"Ja, ich habe einen Bruder. Er ist fünf Jahre alt. Ich finde ihn lustig, aber manchmal nervt er mich."},
+         {label:"Was möchtest du werden? Warum? (użyj „weil”!)",max:2,minWords:8,model:"Ich möchte Automatisierungsingenieur werden, weil ich Elektronik mag."}]},
+
+ {section:"SMS z odhaczaniem",sectionNote:"Najpierw przeczytaj polecenie i ponumeruj punkty. Napisz SMS. Potem w polu <b>„Odhacz”</b> wpisz każdy numer i pierwsze słowa zdania, które go realizuje. Brakuje jakiegoś? Dopisz go w SMS-ie!",
+  q:"Deine Brieffreundin Hanna aus Berlin fragt: „Erzähl mal von deiner Familie!” Schreib Hanna eine SMS: 1. Schreib, wer zu deiner Familie gehört. 2. Schreib, was zwei Personen aus deiner Familie von Beruf sind. 3. Schreib, was du später werden möchtest und warum. Schreib 25–40 Wörter.",
+  type:"open",parts:[{label:"SMS",max:6,minWords:25,model:"Hallo Hanna, in meiner Familie sind meine Eltern, mein Bruder und ich. Wir haben auch eine Katze. Mein Vater ist Ingenieur von Beruf und meine Mutter ist Beamtin. Ich möchte Automatisierungsingenieur werden, weil ich Elektronik mag. Liebe Grüße, (imię)"},
+                     {label:"Odhacz: 1 ✔ – … · 2 ✔ – … · 3 ✔ – …",max:0,minWords:6,model:"1 ✔ – in meiner Familie sind · 2 ✔ – Mein Vater ist Ingenieur · 3 ✔ – Ich möchte … werden, weil"}]}
+ ]}
+);
+
+/* ---------------- Sprawdzian próbny nr 2 (A1, bez weil) ---------------- */
+TESTS.unshift(
+{id:"niem-k1-spr2",subject:"Niemiecki",added:"2026-12-08",minutes:40,requireOpen:true,
+ title:"Sprawdzian próbny 2: Kapitel 1 – Familie (poziom A1)",
+ sub:"Maximal 2, lekcje 1A–1C · 40 minut · ćwiczymy to, co poszło słabiej: mein/dein, ihn/sie, przegłos, kein",
+ tasks:[
+ {section:"Zaimki dzierżawcze",sectionNote:"Dwa kroki: 1) <b>czyje?</b> ich → mein, du → dein, er → sein, sie → ihr, wir → unser, ihr → euer. 2) <b>jaki rodzaj?</b> der/das → bez końcówki, die i liczba mnoga → <b>-e</b>, „kogo? co?” przy der → <b>-en</b>.",
+  q:"Wähle das richtige Wort.",type:"fill",mode:"each",max:10,
+  html:"1. Ich heiße Ola. {{0}} Vater heißt Marek.<br>2. Anna, wie alt ist {{1}} Schwester?<br>3. Das ist Herr Kowalski. {{2}} Frau ist Ärztin.<br>4. Das ist Frau Nowak. {{3}} Sohn ist Mechaniker.<br>5. Das ist Frau Nowak. {{4}} Tochter ist Lehrerin.<br>6. Wir wohnen in Danzig. {{5}} Großeltern wohnen in Krakau.<br>7. Max und Lea, wo wohnt {{6}} Onkel?<br>8. Ich besuche {{7}} Onkel.<br>9. Ich mag {{8}} Cousine.<br>10. Ben, liebst du {{9}} Bruder?",
+  blanks:[{kind:"select",answer:"Mein",options:[{v:"Mein",t:"Mein"},{v:"Meine",t:"Meine"},{v:"Dein",t:"Dein"}]},
+          {kind:"select",answer:"deine",options:[{v:"dein",t:"dein"},{v:"deine",t:"deine"},{v:"seine",t:"seine"}]},
+          {kind:"select",answer:"Seine",options:[{v:"Sein",t:"Sein"},{v:"Seine",t:"Seine"},{v:"Ihre",t:"Ihre"}]},
+          {kind:"select",answer:"Ihr",options:[{v:"Sein",t:"Sein"},{v:"Ihr",t:"Ihr"},{v:"Ihre",t:"Ihre"}]},
+          {kind:"select",answer:"Ihre",options:[{v:"Seine",t:"Seine"},{v:"Ihr",t:"Ihr"},{v:"Ihre",t:"Ihre"}]},
+          {kind:"select",answer:"Unsere",options:[{v:"Unser",t:"Unser"},{v:"Unsere",t:"Unsere"},{v:"Eure",t:"Eure"}]},
+          {kind:"select",answer:"euer",options:[{v:"euer",t:"euer"},{v:"eure",t:"eure"},{v:"unser",t:"unser"}]},
+          {kind:"select",answer:"meinen",options:[{v:"mein",t:"mein"},{v:"meine",t:"meine"},{v:"meinen",t:"meinen"}]},
+          {kind:"select",answer:"meine",options:[{v:"mein",t:"mein"},{v:"meine",t:"meine"},{v:"meinen",t:"meinen"}]},
+          {kind:"select",answer:"deinen",options:[{v:"dein",t:"dein"},{v:"deine",t:"deine"},{v:"deinen",t:"deinen"}]}],
+  msg:"Prawidłowo: 1 Mein (der Vater), 2 deine (du, die Schwester), 3 Seine (jego, die Frau), 4 Ihr (jej, der Sohn), 5 Ihre (jej, die Tochter), 6 Unsere (liczba mnoga), 7 euer (ihr, der Onkel), 8 meinen (kogo? der Onkel), 9 meine (die Cousine), 10 deinen (kogo? der Bruder)."},
+
+ {section:"mich, dich, ihn, sie",sectionNote:"Po <b>lieben, mögen, finden, verstehen, besuchen, nerven, für</b>: ja → <b>mich</b>, ty → <b>dich</b>, on → <b>ihn</b>, ona → <b>sie</b>.",
+  q:"Wähle das richtige Pronomen.",type:"fill",mode:"each",max:8,
+  html:"1. Das ist mein Opa. Ich besuche {{0}} oft.<br>2. Das ist meine Oma. Ich liebe {{1}}.<br>3. Mein Cousin ist lustig. Ich finde {{2}} super.<br>4. Meine Tante ist nett. Ich mag {{3}}.<br>5. Mama, ich verstehe {{4}} nicht!<br>6. Mein kleiner Bruder ist laut. Er nervt {{5}}.<br>7. Wo ist Papa? – {{6}} ist im Büro.<br>8. Wo ist Mama? – {{7}} ist im Garten.",
+  blanks:[{kind:"select",answer:"ihn",options:[{v:"er",t:"er"},{v:"ihn",t:"ihn"},{v:"sie",t:"sie"}]},
+          {kind:"select",answer:"sie",options:[{v:"ihr",t:"ihr"},{v:"ihn",t:"ihn"},{v:"sie",t:"sie"}]},
+          {kind:"select",answer:"ihn",options:[{v:"ihn",t:"ihn"},{v:"er",t:"er"},{v:"sein",t:"sein"}]},
+          {kind:"select",answer:"sie",options:[{v:"sie",t:"sie"},{v:"ihr",t:"ihr"},{v:"ihre",t:"ihre"}]},
+          {kind:"select",answer:"dich",options:[{v:"du",t:"du"},{v:"dich",t:"dich"},{v:"dein",t:"dein"}]},
+          {kind:"select",answer:"mich",options:[{v:"ich",t:"ich"},{v:"mich",t:"mich"},{v:"mein",t:"mein"}]},
+          {kind:"select",answer:"Er",options:[{v:"Er",t:"Er"},{v:"Ihn",t:"Ihn"},{v:"Sie",t:"Sie"}]},
+          {kind:"select",answer:"Sie",options:[{v:"Ihr",t:"Ihr"},{v:"Ihn",t:"Ihn"},{v:"Sie",t:"Sie"}]}],
+  msg:"Prawidłowo: ihn, sie, ihn, sie, dich, mich, Er, Sie. Uwaga na 7 i 8: tu Papa/Mama robią coś sami (są w biurze) → er / sie, a nie ihn."},
+
+ {section:"kein czy nicht?",sectionNote:"Przed rzeczownikiem bez rodzajnika → <b>kein / keine / keinen</b>. Przy czasowniku i przymiotniku → <b>nicht</b>.",
+  q:"Kein, keine, keinen oder nicht?",type:"fill",mode:"each",max:6,
+  html:"1. Ich habe {{0}} Geschwister.<br>2. Meine Schwester hat {{1}} Zeit für mich.<br>3. Mein Onkel ist {{2}} nett.<br>4. Ich habe {{3}} Bruder.<br>5. Er ist {{4}} Arzt, er ist Lehrer.<br>6. Ich mag Tom {{5}}.",
+  blanks:[{kind:"select",answer:"keine",options:[{v:"nicht",t:"nicht"},{v:"kein",t:"kein"},{v:"keine",t:"keine"}]},
+          {kind:"select",answer:"keine",options:[{v:"keine",t:"keine"},{v:"nicht",t:"nicht"},{v:"keinen",t:"keinen"}]},
+          {kind:"select",answer:"nicht",options:[{v:"kein",t:"kein"},{v:"nicht",t:"nicht"},{v:"keine",t:"keine"}]},
+          {kind:"select",answer:"keinen",options:[{v:"kein",t:"kein"},{v:"nicht",t:"nicht"},{v:"keinen",t:"keinen"}]},
+          {kind:"select",answer:"kein",options:[{v:"kein",t:"kein"},{v:"keine",t:"keine"},{v:"nicht",t:"nicht"}]},
+          {kind:"select",answer:"nicht",options:[{v:"keinen",t:"keinen"},{v:"nicht",t:"nicht"},{v:"kein",t:"kein"}]}],
+  msg:"Prawidłowo: keine Geschwister, keine Zeit, nicht nett, keinen Bruder (kogo? der Bruder → -en), kein Arzt, mag … nicht."},
+
+ {section:"Przegłos",sectionNote:"fahren, schlafen, waschen: przegłos <b>tylko przy du i er/sie/es</b>. mögen: ich/er <b>mag</b>, du <b>magst</b>, wir/sie <b>mögen</b>.",
+  q:"Wähle die richtige Form.",type:"fill",mode:"each",max:8,
+  html:"1. Du {{0}} mit dem Bus zur Schule.<br>2. Papa {{1}} am Sonntag lange.<br>3. Mama {{2}} das Auto.<br>4. Ihr {{3}} nach Berlin.<br>5. Wir {{4}} im Sommer im Zelt.<br>6. {{5}} du Tiere?<br>7. Meine Eltern {{6}} Musik.<br>8. Lena {{7}} ihren Bruder nicht.",
+  blanks:[{kind:"select",answer:"fährst",options:[{v:"fahrst",t:"fahrst"},{v:"fährst",t:"fährst"},{v:"fährt",t:"fährt"}]},
+          {kind:"select",answer:"schläft",options:[{v:"schläft",t:"schläft"},{v:"schlaft",t:"schlaft"},{v:"schläfst",t:"schläfst"}]},
+          {kind:"select",answer:"wäscht",options:[{v:"wascht",t:"wascht"},{v:"wäschst",t:"wäschst"},{v:"wäscht",t:"wäscht"}]},
+          {kind:"select",answer:"fahrt",options:[{v:"fahrt",t:"fahrt"},{v:"fährt",t:"fährt"},{v:"fahren",t:"fahren"}]},
+          {kind:"select",answer:"schlafen",options:[{v:"schläfen",t:"schläfen"},{v:"schlafen",t:"schlafen"},{v:"schlaft",t:"schlaft"}]},
+          {kind:"select",answer:"Magst",options:[{v:"Magst",t:"Magst"},{v:"Mögst",t:"Mögst"},{v:"Mag",t:"Mag"}]},
+          {kind:"select",answer:"mögen",options:[{v:"magen",t:"magen"},{v:"mag",t:"mag"},{v:"mögen",t:"mögen"}]},
+          {kind:"select",answer:"mag",options:[{v:"mag",t:"mag"},{v:"magt",t:"magt"},{v:"mögt",t:"mögt"}]}],
+  msg:"Prawidłowo: fährst, schläft, wäscht, fahrt (ihr – bez przegłosu!), schlafen, Magst, mögen, mag."},
+
+ {q:"Wähle den Plural.",type:"fill",mode:"each",max:6,
+  html:"1. der Vater – zwei {{0}}<br>2. der Bruder – drei {{1}}<br>3. die Tante – zwei {{2}}<br>4. das Kind – drei {{3}}<br>5. die Großmutter – zwei {{4}}<br>6. die Cousine – vier {{5}}",
+  blanks:[{kind:"select",answer:"Väter",options:[{v:"Vater",t:"Vater"},{v:"Vätern",t:"Vätern"},{v:"Väter",t:"Väter"}]},
+          {kind:"select",answer:"Brüder",options:[{v:"Brüder",t:"Brüder"},{v:"Bruder",t:"Bruder"},{v:"Brudern",t:"Brudern"}]},
+          {kind:"select",answer:"Tanten",options:[{v:"Tante",t:"Tante"},{v:"Tanten",t:"Tanten"},{v:"Tänte",t:"Tänte"}]},
+          {kind:"select",answer:"Kinder",options:[{v:"Kinds",t:"Kinds"},{v:"Kinden",t:"Kinden"},{v:"Kinder",t:"Kinder"}]},
+          {kind:"select",answer:"Großmütter",options:[{v:"Großmütter",t:"Großmütter"},{v:"Großmuttern",t:"Großmuttern"},{v:"Großmutter",t:"Großmutter"}]},
+          {kind:"select",answer:"Cousinen",options:[{v:"Cousine",t:"Cousine"},{v:"Cousinen",t:"Cousinen"},{v:"Cousins",t:"Cousins"}]}],
+  msg:"Prawidłowo: Väter, Brüder, Tanten, Kinder, Großmütter, Cousinen."},
+
+ {section:"Rodzina i zawody",q:"Wer ist das?",type:"choice",mode:"each",max:6,options:[],
+  rows:[{label:"1. Der Bruder von meiner Mutter ist mein …",answer:"c",options:OPT("Cousin","Schwager","Onkel")},
+        {label:"2. Die Tochter von meiner Tante ist meine …",answer:"a",options:OPT("Cousine","Schwester","Nichte")},
+        {label:"3. Die Eltern von meinem Vater sind meine …",answer:"b",options:OPT("Eltern","Großeltern","Schwiegereltern")},
+        {label:"4. Die Frau von meinem Bruder ist meine …",answer:"b",options:OPT("Schwiegertochter","Schwägerin","Tante")},
+        {label:"5. Der Vater von meinem Mann ist mein …",answer:"a",options:OPT("Schwiegervater","Stiefvater","Großvater")},
+        {label:"6. Mein Bruder und meine Schwester sind meine …",answer:"c",options:OPT("Eltern","Cousins","Geschwister")}],
+  msg:"Prawidłowo: 1 Onkel, 2 Cousine, 3 Großeltern, 4 Schwägerin, 5 Schwiegervater, 6 Geschwister."},
+
+ {q:"Wie heißt der Beruf auf Deutsch?",type:"select",
+  options:["der Arzt","die Ärztin","der Koch","die Köchin","der Bauer","die Bäuerin","der Lehrer","die Lehrerin","die Verkäuferin","der Polizist","die Kellnerin","der Mechaniker"],
+  scale:[[8,6],[7,5],[6,4],[4,3],[3,2],[2,1]],max:6,
+  rows:[{label:"lekarka",answer:"die Ärztin"},{label:"kucharz",answer:"der Koch"},{label:"rolniczka",answer:"die Bäuerin"},{label:"nauczyciel",answer:"der Lehrer"},
+        {label:"sprzedawczyni",answer:"die Verkäuferin"},{label:"policjant",answer:"der Polizist"},{label:"kelnerka",answer:"die Kellnerin"},{label:"mechanik",answer:"der Mechaniker"}],
+  msg:"Prawidłowo: lekarka – die Ärztin, kucharz – der Koch, rolniczka – die Bäuerin, nauczyciel – der Lehrer, sprzedawczyni – die Verkäuferin, policjant – der Polizist, kelnerka – die Kellnerin, mechanik – der Mechaniker. Punktacja: 8 – 6 p., 7 – 5 p., 6 – 4 p., 4–5 – 3 p., 3 – 2 p., 2 – 1 p."},
+
+ {section:"Pytania i czas przeszły",q:"Welcher Satz ist richtig?",type:"choice",mode:"each",max:5,options:[],
+  rows:[{label:"1.",answer:"b",options:OPT("Was deine Mutter ist von Beruf?","Was ist deine Mutter von Beruf?","Was ist von Beruf deine Mutter ist?")},
+        {label:"2.",answer:"a",options:OPT("Wie heißt dein Bruder?","Wie dein Bruder heißt?","Heißt wie dein Bruder?")},
+        {label:"3.",answer:"c",options:OPT("Du hast Geschwister?","Geschwister hast du?","Hast du Geschwister?")},
+        {label:"4.",answer:"b",options:OPT("Mein Opa waren Bauer.","Mein Opa war Bauer.","Mein Opa warst Bauer.")},
+        {label:"5.",answer:"a",options:OPT("Wo wart ihr gestern?","Wo waren ihr gestern?","Wo war ihr gestern?")}],
+  msg:"Prawidłowo: 1b, 2a, 3c (pytanie tak/nie: czasownik na początku), 4b, 5a."},
+
+ {section:"Czytanie",q:"Lies den Text. Richtig (P) oder falsch (F)?",type:"pf",mode:"each",max:6,
+  pre:`<div class="source de">Hallo, ich bin Zofia und komme aus Polen. Meine Familie ist nicht groß. Ich habe keine Schwester, aber ich habe einen Bruder, Kuba. Er ist acht Jahre alt. Manchmal nervt er mich, aber ich mag ihn. Mein Vater ist Koch von Beruf. Er arbeitet in einem Restaurant und kocht super! Meine Mutter ist Verkäuferin. Sie arbeitet am Samstag, aber am Sonntag hat sie frei. Meine Oma Helena war früher Lehrerin. Jetzt ist sie Rentnerin und wohnt bei uns. Ich finde sie toll! Und ich? Ich möchte Ärztin werden.</div>`,
+  rows:[{t:"Zofia hat eine Schwester.",answer:"F"},{t:"Kuba ist Zofias Bruder.",answer:"P"},{t:"Zofia mag ihren Bruder nicht.",answer:"F"},
+        {t:"Zofias Vater arbeitet in einem Restaurant.",answer:"P"},{t:"Oma Helena ist jetzt Lehrerin.",answer:"F"},{t:"Zofia möchte Ärztin werden.",answer:"P"}],
+  msg:"Prawidłowo: 1F (keine Schwester), 2P, 3F (manchmal nervt er sie, ale ich mag ihn), 4P, 5F (była nauczycielką, teraz jest emerytką), 6P."},
+
+ {section:"Pisanie",q:"Antworte in ganzen Sätzen. (Odpowiedz pełnym zdaniem.)",type:"open",
+  parts:[{label:"Wie heißt deine Mutter? Was ist sie von Beruf?",max:2,minWords:6,model:"Meine Mutter heißt Anna. Sie ist Beamtin von Beruf."},
+         {label:"Hast du Geschwister? Wie findest du sie / ihn?",max:2,minWords:5,model:"Ja, ich habe einen Bruder. Ich finde ihn lustig. / Nein, ich habe keine Geschwister."},
+         {label:"Was war dein Opa von Beruf?",max:2,minWords:4,model:"Mein Opa war Elektriker von Beruf."}]},
+
+ {section:"Krótki tekst: Meine Familie",sectionNote:"To zadanie jak na sprawdzianie w szkole. Piszesz <b>o swojej prawdziwej rodzinie</b> – 4 do 6 prostych zdań. Wystarczą zdania jak w zadaniu wyżej. <b>Nie potrzebujesz „weil”.</b>",
+  q:"Napisz krótki tekst „Meine Familie” (25–40 słów): 1. Napisz, kto jest w Twojej rodzinie. 2. Napisz, kim z zawodu są dwie osoby z Twojej rodziny. 3. Napisz, kim chcesz zostać.",
+  type:"open",parts:[{label:"Tekst",max:6,minWords:25,model:"Meine Familie ist nicht groß. Das sind meine Mutter, mein Vater, mein Bruder und ich. Mein Vater ist Ingenieur von Beruf. Meine Mutter ist Beamtin. Mein Opa war Elektriker. Ich möchte Ingenieur werden. Ich mag Elektronik."},
+                     {label:"Sprawdź się (0 p.): przy każdym punkcie przepisz pierwsze słowa swojego zdania, np. „1 – Das sind meine…”",max:0,minWords:6,model:"1 – Das sind meine Mutter · 2 – Mein Vater ist Ingenieur · 3 – Ich möchte Ingenieur werden"}]}
+ ]}
+);
+
+/* pokazuj tylko grupy tego wątku */
+if(typeof ONLY==="undefined"){var ONLY=["A2"];}
+GROUPS.splice(0,GROUPS.length,...GROUPS.filter(g=>ONLY.includes(g.key)));
+
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>(s||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+             del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const SKEY=id=>"testy_"+id, TKEY=id=>"testy_"+id+"_timer", AKEY=id=>"testy_"+id+"_attempts", HKEY=id=>"testy_"+id+"_hist";
+const isOpen=t=>t.type==="open";
+const taskMax=t=>isOpen(t)?t.parts.reduce((a,p)=>a+p.max,0):t.max;
+const sums=T=>{let c=0,o=0;T.tasks.forEach(t=>isOpen(t)?o+=taskMax(t):c+=taskMax(t));return{c,o,all:c+o};};
+const fmtDate=d=>{const [y,m,dd]=d.split("-");return `${+dd}.${m}.${y}`;};
+
+/* ---------------- ocena wg statutu szkoły (+/- w pasie 5 pp.) ---------------- */
+function gradeOf(p){if(p<=30)return"1";if(p<=35)return"2−";if(p<=45)return"2";if(p<=50)return"2+";if(p<=55)return"3−";if(p<=70)return"3";if(p<=75)return"3+";if(p<=80)return"4−";if(p<=84)return"4";if(p<=89)return"4+";if(p<=92)return"5−";if(p<=95)return"5+";return"6";}
+/* ---------------- hub ---------------- */
+function hub(){
+  document.title="Testy online";
+  const opened=store.get("testy_open")||{};
+  let h=`<header><h1>Testy online</h1><p>Kliknij nazwę, żeby rozwinąć listę testów. Najnowszy test jest na górze. Wynik wysyłasz tacie na WhatsApp po zakończeniu testu.</p></header>`;
+  GROUPS.forEach(g=>{
+    const list=TESTS.filter(t=>t.subject===g.key);
+    const mats=(typeof MATERIALS!=="undefined"?MATERIALS:[]).filter(m=>m.subject===g.key);
+    if(!list.length&&!mats.length)return;
+    const fresh=list.filter(t=>!t.grade&&!store.get(SKEY(t.id))&&!store.get(TKEY(t.id))).length;
+    h+=`<details class="grp${g.cert?" cert":""}" data-key="${g.key}"${opened[g.key]?" open":""}><summary><span class="gname">${esc(g.label)}</span>
+      <span class="gmeta">${fresh?`<span class="new">${fresh} do zrobienia</span>`:""}<span class="gcount">${list.length?`${list.length} ${list.length===1?"test":(list.length<5?"testy":"testów")}${mats.length?` + ${mats.length} do pobrania`:""}`:`${mats.length} ${mats.length===1?"karta":"karty"}`}</span><span class="chev" aria-hidden="true">▾</span></span></summary>
+      ${g.desc?`<p class="gdesc">${g.desc}</p>`:""}<div class="cards">${mats.map(m=>`<a class="card mat${m.grade?" isdone":""}" href="#${m.id}">${m.grade?`<span class="grade${"123".includes(m.grade.o[0])?" low":""}"><small>ocena</small>${esc(m.grade.o)}</span>`:""}<div class="ctop"><span class="new mat${m.kind==="lekcja"?" lesson":""}">${m.kind||"zadanie do pobrania"}</span><span class="date">${fmtDate(m.added)}</span></div><b>${esc(m.title)}</b><span class="csub">${esc(m.sub)}</span></a>`).join("")}${g.plan?`<a class="card plan" href="#${g.plan}"><b>📋 Plan nauki do A2</b><span class="csub">Diagnoza, priorytety i fazy nauki do 31 marca 2027</span></a>`:""}`;
+    list.forEach(t=>{
+      const st=store.get(SKEY(t.id)),tm=store.get(TKEY(t.id)),s=sums(t);
+      let status="Nie rozpoczęty",cls="",gr="";
+      const school=!g.cert;
+      if(t.grade){const G=t.grade;status=`Zakończony · ${G.pts} p. (${G.pct}%)`;cls="done";
+        gr=school?`<span class="grade${"123".includes(G.o[0])?" low":""}"><small>ocena</small>${esc(G.o)}</span>`:`<span class="grade pct"><small>wynik</small>${G.pct}%</span>`;}
+      else if(st&&st.checked){cls="done";
+        if(s.o===0){const pct=Math.round(st.closedScore/s.c*100);status=`Zakończony · ${st.closedScore}/${s.c} p. (${pct}%)`;
+          gr=school?`<span class="grade${"123".includes(gradeOf(pct)[0])?" low":""}"><small>ocena</small>${gradeOf(pct)}</span>`:`<span class="grade pct"><small>wynik</small>${pct}%</span>`;}
+        else{status=`Zakończony · zamknięte ${st.closedScore}/${s.c} p. · otwarte sprawdzi Claude`;gr=`<span class="grade wait"><small>ocena</small>czeka</span>`;}}
+      else if(tm||st){status="W trakcie";cls="prog";}
+      h+=`<a class="card${cls==="done"?" isdone":""}" href="#${t.id}">${gr}
+        <div class="ctop">${!st&&!tm&&!t.grade?'<span class="new">nowy</span>':""}<span class="date">${fmtDate(t.added)}</span></div>
+        <b>${esc(t.title)}</b><span class="csub">${esc(t.sub)}</span>
+        <div class="cmeta"><span>${t.tasks.length} zadań · ${s.all} p. · ${t.minutes} min</span><span class="st ${cls}">${status}</span></div></a>`;
+    });
+    h+=`</div></details>`;
+  });
+  $("app").innerHTML=h;
+  $("bar").hidden=true;
+  document.querySelectorAll("details.grp").forEach(d=>d.addEventListener("toggle",()=>{const o=store.get("testy_open")||{};o[d.dataset.key]=d.open;store.set("testy_open",o);}));
+}
+
+/* ---------------- test ---------------- */
+function runTest(T){
+  document.title=T.title;
+  const S=sums(T);
+  let st=store.get(SKEY(T.id))||{v:{},checked:false,finishedAt:null,timedOut:false};
+  let h=`<a class="back" href="#">← Wszystkie testy</a>
+  <header><h1>${esc(T.title)}</h1><p>${esc(T.sub)}</p>
+   <div class="meta"><span class="chip">${T.subject}</span><span class="chip">${T.tasks.length} zadań</span><span class="chip">${S.all} punktów</span><span class="chip">${T.minutes} minut</span></div>
+   <div class="name"><label for="who">Imię</label><input type="text" id="who" autocomplete="given-name"></div>
+   <p class="note" style="margin-top:10px">Na rozwiązanie masz <b>${T.minutes} minut</b>. Zegar na dole ruszy 5 sekund po otwarciu testu; gdy czas się skończy, test sprawdzi się sam. Zadania zamknięte sprawdzają się automatycznie. Zadania otwarte (${S.o} p.) oceni Claude po wysłaniu wyniku tacie. Po sprawdzeniu nie można już zmieniać odpowiedzi. Odpowiedzi zapisują się w tej przeglądarce na bieżąco.</p>
+  </header>`;
+  if(T.requireOpen)h+=`<div class="must"><b>Uwaga: odpowiedź w każdym zadaniu jest obowiązkowa.</b> Testu nie da się zakończyć, dopóki wszystkie pola nie zostaną wypełnione (przy pisaniu – co najmniej minimalną liczbą słów). Pisz sam, bez tłumacza i bez kopiowania – ten test pokazuje, czego trzeba się jeszcze nauczyć.</div>`;
+  if(T.feedback)h+=T.feedback;
+  T.tasks.forEach((t,i)=>{h+=renderTask(t,i);});
+  h+=`<div class="banner" id="timeup">Czas minął. Test został sprawdzony automatycznie. Wyślij wynik tacie – zadania otwarte oceni Claude.</div>
+  <section class="task" id="summary" hidden>
+    <div class="th"><span class="num">✓</span><h2>Wynik</h2></div>
+    <p id="sumtext"></p>
+    <p class="note">Kliknij zielony przycisk: otworzy się WhatsApp z gotową wiadomością. Wybierz tatę i kliknij „Wyślij”.</p>
+    <div class="row"><a class="wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Wyślij wynik tacie na WhatsApp</a><button id="copy2" type="button">Kopiuj wynik</button><span class="copied" id="copied2"></span></div>
+    <textarea id="report" readonly hidden></textarea>
+  </section>`;
+  $("app").innerHTML=h;
+  $("bar").hidden=false;
+
+  const fields=()=>Array.from(document.querySelectorAll("#app input, #app select, #app textarea")).filter(e=>e.id&&e.id!=="report");
+  // restore
+  fields().forEach(f=>{if(f.id in st.v){if(f.type==="checkbox")f.checked=!!st.v[f.id];else if(f.type!=="radio")f.value=st.v[f.id];}});
+  Object.keys(st.v).filter(k=>k.startsWith("radio:")).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(6)}"][value="${st.v[k]}"]`);if(r)r.checked=true;});
+  function save(){st.v={};fields().forEach(f=>{if(f.type==="radio")return;st.v[f.id]=f.type==="checkbox"?(f.checked?1:0):f.value;});
+    document.querySelectorAll("#app input[type=radio]:checked").forEach(r=>st.v["radio:"+r.name]=r.value);store.set(SKEY(T.id),st);}
+  $("app").addEventListener("input",save);$("app").addEventListener("change",save);
+
+  // listening tasks read aloud by the browser's German voice
+  st.plays=st.plays||{};
+  const synth=window.speechSynthesis;let deVoices=[];
+  const loadVoices=()=>{try{deVoices=(synth?synth.getVoices():[]).filter(v=>/^de(-|_|$)/i.test(v.lang));}catch(e){deVoices=[];}};
+  loadVoices();if(synth&&"onvoiceschanged" in synth)synth.onvoiceschanged=loadVoices;
+  let speaking=false;
+  T.tasks.forEach((t,i)=>{if(!t.audio)return;const btn=$(`t${i+1}_play`),lab=$(`t${i+1}_plays`);
+    const upd=()=>{const n=st.plays[i]||0;lab.textContent=`Odsłuchania: ${n} / ${t.audio.plays}`;btn.disabled=n>=t.audio.plays||st.checked||speaking;};
+    upd();btn._upd=upd;
+    const tr=$(`t${i+1}_tr`),tx=$(`t${i+1}_text`);st.trans=st.trans||{};
+    if(st.trans[i]){tx.hidden=false;tr.hidden=true;}
+    tr.addEventListener("click",()=>{tx.hidden=false;tr.hidden=true;st.trans[i]=true;save();});
+    btn.addEventListener("click",()=>{
+      if(!synth){lab.textContent="Ta przeglądarka nie umie czytać tekstu na głos. Otwórz test w Chrome lub Edge.";return;}
+      loadVoices();
+      if(!deVoices.length){lab.textContent="Brak niemieckiego głosu w tej przeglądarce. Otwórz test w Chrome lub Edge.";return;}
+      if(speaking)return;speaking=true;st.plays[i]=(st.plays[i]||0)+1;save();
+      document.querySelectorAll(".play").forEach(b=>b.disabled=true);btn.textContent="🔊 Słuchaj…";
+      synth.cancel();
+      t.audio.lines.forEach(([who,text],k)=>{const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";
+        const vi=(who==="B"&&deVoices.length>1)?1:0;u.voice=deVoices[vi];u.rate=0.92;u.pitch=(who==="B"&&deVoices.length<2)?1.35:1;
+        if(k===t.audio.lines.length-1)u.onend=u.onerror=()=>{speaking=false;btn.textContent="▶ Odtwórz nagranie";document.querySelectorAll(".play").forEach(b=>b._upd&&b._upd());};
+        synth.speak(u);});
+    });
+  });
+
+  const radio=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value;
+  const mark=(el,ok)=>{if(!el)return;el.classList.remove("right","wrong");if(st.checked)el.classList.add(ok?"right":"wrong");};
+  const pts=(t,c,n)=>{if(t.scale){for(const [th,p] of t.scale)if(c>=th)return p;return 0;}if(t.mode==="all")return c===n?t.max:0;return Math.min(c,t.max);};
+  const okText=(v,acc)=>{v=norm(v);if(!v)return false;return acc.some(a=>Array.isArray(a)?a.every(x=>v.includes(norm(x))):(String(a).startsWith("=")?v.replace(/ /g,"")===norm(String(a).slice(1)).replace(/ /g,""):v.includes(norm(a))));};
+
+  function score(t,i){
+    const id="t"+(i+1);let c=0,n=0;
+    if(t.type==="choice"){t.rows.forEach((r,k)=>{n++;const ok=radio(`${id}_${k}`)===r.answer;if(ok)c++;mark(document.getElementById(`${id}_r${k}`),ok);});}
+    else if(t.type==="select"){t.rows.forEach((r,k)=>{n++;const s=$(`${id}_${k}`);const ok=s.value===r.answer;if(ok)c++;mark(s,ok);});}
+    else if(t.type==="pf"){t.rows.forEach((r,k)=>{n++;const ok=radio(`${id}_${k}`)===r.answer;if(ok)c++;mark(document.getElementById(`${id}_r${k}`),ok);});}
+    else if(t.type==="multi"){let all=true;t.items.forEach((it,k)=>{const ok=$(`${id}_${k}`).checked===!!it.c;all=all&&ok;mark($(`${id}_${k}`).parentElement,ok);});n=1;c=all?1:0;}
+    else if(t.type==="fill"){t.blanks.forEach((b,k)=>{n++;const e=$(`${id}_${k}`);const ok=b.kind==="select"?e.value===b.answer:okText(e.value,b.accept);if(ok)c++;mark(e,ok);});}
+    else if(t.type==="places"){t.groups.forEach((g,gi)=>{const seen=new Set();[0,1].forEach(k=>{n++;const e=$(`${id}_${gi}_${k}`);const v=norm(e.value);
+      const hit=v&&g.accept.find(a=>v.includes(norm(a)));const ok=!!hit&&!seen.has(hit);if(ok){seen.add(hit);c++;}mark(e,ok);});});}
+    return pts(t,c,n);
+  }
+
+  function render(){
+    let closedScore=0;
+    T.tasks.forEach((t,i)=>{
+      const sec=$("t"+(i+1));sec.classList.toggle("checked",st.checked);sec.classList.remove("done-ok","done-bad","done-part");
+      if(isOpen(t))return;
+      const p=score(t,i);const fb=sec.querySelector(".feedback");
+      if(st.checked){closedScore+=p;const s=p===t.max?"ok":(p===0?"bad":"part");sec.classList.add("done-"+s);fb.className="feedback fb-"+s;fb.innerHTML=`<b>${p} / ${t.max} p.</b> ${t.msg||""}`;}
+    });
+    fields().forEach(f=>{if(f.id!=="who")f.disabled=st.checked;});
+    document.querySelectorAll(".play").forEach(b=>b._upd&&b._upd());
+    if(st.checked){
+      st.closedScore=closedScore;store.set(SKEY(T.id),st);
+      $("score").innerHTML=!S.c?`Wysłane do oceny <small>wszystkie zadania (${S.o} p.) oceni Claude</small>`:`${closedScore} / ${S.c} p. <small>${S.o?`zamknięte · otwarte (${S.o} p.) oceni Claude`:Math.round(closedScore/S.c*100)+"%"}</small>`;
+      $("summary").hidden=false;
+      $("sumtext").innerHTML=(S.c?`Zadania zamknięte: <b>${closedScore} / ${S.c} p.</b>`:`Wszystkie zadania są otwarte.`)+(S.o?`<br>Zadania otwarte (razem ${S.o} p.): <b>do sprawdzenia przez Claude</b>.`:"")+` Wyślij wynik tacie, a dostaniesz ocenę i uwagi.`;
+      $("check").textContent="Test zakończony";$("check").disabled=true;
+      report(closedScore);
+    }
+  }
+
+  function report(c){
+    const who=$("who").value.trim()||"(bez imienia)";
+    const tm=store.get(TKEY(T.id));const used=(tm&&st.finishedAt)?Math.max(0,Math.round((st.finishedAt-tm)/1000)):null;
+    const lines=[`Test: ${T.title}`,`Uczeń: ${who}`];if(S.c)lines.push(`Zamknięte: ${c}/${S.c} p.`);if(S.o)lines.push(`Otwarte (${S.o} p.): do sprawdzenia przez Claude`);
+    if(used!=null)lines.push(`Czas: ${Math.floor(used/60)} min ${used%60} s z ${T.minutes} min${st.timedOut?" (czas minął)":""}`);
+    const att=store.get(AKEY(T.id))||1;lines.push(`Podejście: ${att}`);
+    const hist=store.get(HKEY(T.id))||[];
+    if(hist.length)lines.push("Wcześniejsze podejścia: "+hist.map(x=>`#${x.a}: ${x.done?x.s+"/"+S.c+" p.":"nieukończone"}${x.t!=null?`, ${Math.floor(x.t/60)} min ${x.t%60} s`:""}`).join(" · "));
+    lines.push("");
+    const per={},open={};
+    const secs={};let cur="";
+    T.tasks.forEach((t,i)=>{if(t.section)cur=t.section.split(" – ")[0];if(!isOpen(t)){const p=score(t,i);per[i+1]=p;lines.push(`Zad. ${i+1}: ${p}/${t.max}`);
+      if(cur){secs[cur]=secs[cur]||[0,0];secs[cur][0]+=p;secs[cur][1]+=t.max;}}});
+    if(Object.keys(secs).length)lines.push("","Części: "+Object.entries(secs).map(([k,v])=>`${k} ${v[0]}/${v[1]}`).join(" · "));
+    if(S.o)lines.push("","Odpowiedzi otwarte:");
+    T.tasks.forEach((t,i)=>{if(isOpen(t))t.parts.forEach((p,k)=>{const key=`${i+1}${t.parts.length>1?String.fromCharCode(97+k):""}`;const v=$(`t${i+1}_o${k}`).value.trim();open[key]=v;
+      lines.push(`[${key}] (max ${p.max} p.) ${v||"(brak odpowiedzi)"}`);});});
+    const raw={};fields().forEach(f=>{if(f.tagName==="TEXTAREA"||f.id==="who"||f.type==="radio")return;raw[f.id]=f.type==="checkbox"?(f.checked?1:0):f.value;});
+    document.querySelectorAll("#app input[type=radio]:checked").forEach(r=>raw[r.name]=r.value);
+    const data={test:T.id,v:3,who,closedScore:c,closedMax:S.c,openMax:S.o,closed:per,attempt:store.get(AKEY(T.id))||1,history:store.get(HKEY(T.id))||[],sections:secs,plays:st.plays,transcript:st.trans||{},tts:deVoices.length,open,raw,
+      start:tm?new Date(tm).toISOString():null,end:st.finishedAt?new Date(st.finishedAt).toISOString():null,usedSec:used,timedOut:!!st.timedOut};
+    {let h=2166136261;const str=JSON.stringify(data)+"|tw8";for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}data.sig=h.toString(16);}
+    lines.push("","---- DANE DLA CLAUDE (nie zmieniaj) ----",JSON.stringify(data));
+    $("report").value=lines.join("\n");
+    $("wa").href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));
+  }
+
+  $("copy2").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("report").value);$("copied2").textContent="Skopiowano.";}
+    catch(e){$("report").hidden=false;$("report").select();$("copied2").textContent="Zaznacz tekst poniżej i skopiuj ręcznie (Ctrl+C).";}});
+
+  const ABBR=new Set(["zsrs","zsrr","nkwd","pkwn","ss","krn","pzpr","rp","prl","nsdap","pc","sms","www","html","css"]);const words=v=>{const seen={};let n=0;(v||"").toLowerCase().split(/[\s.,;:!?…()\[\]"„”'\-–—]+/).forEach(w=>{const L=(w.match(/\p{L}/gu)||[]).length;if(!(/\d/.test(w)||(L>=2&&(/[aeiouyąęó]/.test(w)||ABBR.has(w)))))return;if(/^(.)\1+$/.test(w))return;seen[w]=(seen[w]||0)+1;if(seen[w]<=3)n++;});return n;};
+  document.querySelectorAll("#app textarea[data-min]").forEach(ta=>{const wc=$(ta.id+"_wc");if(!wc)return;const min=+ta.dataset.min;
+    const u=()=>{const n=words(ta.value);wc.textContent=`${n} ${n===1?"słowo":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"słowa":"słów")} (minimum ${min})`;wc.classList.toggle("short",n<min);};u();ta.addEventListener("input",u);});
+  // buttons
+  const chk=$("check");chk.disabled=false;chk.textContent="Zakończ i sprawdź";
+  chk.onclick=()=>{if(st.checked)return;
+    if(T.requireOpen){const miss=Array.from(document.querySelectorAll("#app textarea[data-min]")).find(ta=>words(ta.value)<+ta.dataset.min);
+      if(miss){const n=$("need");n.textContent="Nie możesz jeszcze zakończyć – każde zadanie wymaga odpowiedzi. Uzupełnij zaznaczone pole (sprawdź też minimalną liczbę słów).";n.hidden=false;
+        miss.classList.add("wrong");miss.scrollIntoView({block:"center"});miss.focus();setTimeout(()=>{n.hidden=true;miss.classList.remove("wrong");},6000);return;}}st.checked=true;if(!st.finishedAt)st.finishedAt=Date.now();save();render();timerStep();
+    const first=document.querySelector(".task.done-bad,.task.done-part");(first||$("summary")).scrollIntoView({block:"start"});};
+  const rs=$("reset");rs.textContent="Zacznij od nowa";
+  const sha=async t=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");};
+  const doReset=()=>{const tm=store.get(TKEY(T.id));const used=(tm&&st.finishedAt)?Math.max(0,Math.round((st.finishedAt-tm)/1000)):null;
+    const hist=store.get(HKEY(T.id))||[];hist.push({a:store.get(AKEY(T.id))||1,done:!!st.checked,s:st.checked?st.closedScore:null,t:used,end:st.finishedAt?new Date(st.finishedAt).toISOString():null});
+    store.set(HKEY(T.id),hist);store.del(SKEY(T.id));store.del(TKEY(T.id));location.reload();};
+  rs.onclick=()=>{const box=$("pinbox");box.hidden=false;$("pin").value="";$("pinmsg").textContent="";$("pin").focus();};
+  $("pincancel").onclick=()=>{$("pinbox").hidden=true;};
+  $("pinok").onclick=async()=>{const v=$("pin").value.trim();const h=RESET_HASH[T.id];
+    if(!h){doReset();return;}
+    let ok=false;try{ok=(await sha(T.id+":"+v))===h;}catch(e){ok=false;}
+    if(ok)doReset();else{$("pinmsg").textContent="Zły kod. Kod do ponownego rozwiązania testu ma tata.";}};
+  $("pin").onkeydown=e=>{if(e.key==="Enter")$("pinok").click();};
+
+  // timer
+  const DELAY=5*1000,LIMIT=T.minutes*60*1000;
+  let startAt=store.get(TKEY(T.id));
+  if(!startAt&&!st.checked){startAt=Date.now()+DELAY;store.set(TKEY(T.id),startAt);store.set(AKEY(T.id),(store.get(AKEY(T.id))||0)+1);}
+  const endAt=(startAt||Date.now())+LIMIT;
+  const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  clearInterval(window.__tick);
+  function timerStep(){
+    const now=Date.now(),t=$("timer");t.classList.remove("wait","soon","over");
+    if(st.checked&&!st.timedOut){$("tlabel").textContent="Zakończono";$("tval").textContent=startAt?fmt(endAt-Math.min(now,st.finishedAt||now)):"–";clearInterval(window.__tick);return;}
+    if(now<startAt){t.classList.add("wait");$("tlabel").textContent="Start za";$("tval").textContent=fmt(startAt-now);return;}
+    if(now<endAt){const left=endAt-now;$("tlabel").textContent="Pozostało";$("tval").textContent=fmt(left);if(left<=5*60*1000)t.classList.add("soon");return;}
+    t.classList.add("over");$("tlabel").textContent="Czas minął";$("tval").textContent="0:00";clearInterval(window.__tick);$("timeup").classList.add("show");
+    if(!st.checked){st.checked=true;st.timedOut=true;st.finishedAt=endAt;save();render();$("timeup").scrollIntoView({block:"start"});}
+  }
+  render();timerStep();
+  window.__tick=setInterval(timerStep,250);
+}
+
+function renderTask(t,i){
+  const id="t"+(i+1);
+  let b="";
+  if(t.type==="choice"){
+    const long=!!(t.options&&t.options[0]&&typeof t.options[0]==="object");
+    if(long||t.rows.some(r=>r.options)){t.rows.forEach((r,k)=>{const opts=r.options||t.options;b+=`<div class="sub" id="${id}_r${k}">${r.label?`<b>${esc(r.label)}</b>`:""}`+opts.map(o=>`<label class="row" for="${id}_${k}_${o.v}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o.v}" value="${o.v}"> ${o.v}) ${esc(o.t)}</label>`).join("")+`</div>`;});}
+    else{b+=`<table class="choice">`+t.rows.map((r,k)=>`<tr id="${id}_r${k}"><td>${esc(r.label)}</td>`+t.options.map(o=>`<td class="opt"><label for="${id}_${k}_${o}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o}" value="${o}">${o}</label></td>`).join("")+`</tr>`).join("")+`</table>`;}
+  }else if(t.type==="select"){
+    b+=`<div class="match">`+t.rows.map((r,k)=>`<select id="${id}_${k}" aria-label="${esc(r.label)}"><option value="">–</option>${t.options.map(o=>`<option value="${o}">${o}</option>`).join("")}</select><span>${esc(r.label)}</span>`).join("")+`</div>`;
+  }else if(t.type==="pf"){
+    b+=`<table class="choice">`+t.rows.map((r,k)=>`<tr id="${id}_r${k}"><td>${k+1}. ${esc(r.t)}</td>`+["P","F"].map(o=>`<td class="opt"><label for="${id}_${k}_${o}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o}" value="${o}">${o}</label></td>`).join("")+`</tr>`).join("")+`</table>`;
+  }else if(t.type==="multi"){
+    b+=`<div class="sub">`+t.items.map((it,k)=>`<label class="row" for="${id}_${k}"><input type="checkbox" id="${id}_${k}"> ${esc(it.t)}</label>`).join("")+`</div>`;
+  }else if(t.type==="fill"){
+    b+=`<p class="fill">`+t.html.replace(/\{\{(\d+)\}\}/g,(m,k)=>{const bl=t.blanks[+k];
+      if(bl.kind==="select")return `<select id="${id}_${k}" aria-label="Luka ${+k+1}"><option value="">…</option>${bl.options.map(o=>`<option value="${o.v}">${esc(o.t)}</option>`).join("")}</select>`;
+      return `<input type="text" id="${id}_${k}" aria-label="Luka ${+k+1}" style="width:min(${bl.w||160}px,100%)" autocomplete="off">`;})+`</p>`;
+  }else if(t.type==="places"){
+    b+=`<div class="cols">`+t.groups.map((g,gi)=>`<div><b>${esc(g.label)}</b>${[0,1].map(k=>`<input type="text" id="${id}_${gi}_${k}" aria-label="${esc(g.label)} ${k+1}" autocomplete="off">`).join("")}</div>`).join("")+`</div>`;
+  }else if(t.type==="open"){
+    b+=t.parts.map((p,k)=>`<div class="sub"><label for="${id}_o${k}">${p.label?`<b>${esc(p.label)}</b> `:""}<span class="pts">(${p.max} p.)</span></label><textarea id="${id}_o${k}" data-min="${p.minWords||1}"></textarea>
+      ${p.minWords?`<span class="wc" id="${id}_o${k}_wc">0 słów (minimum ${p.minWords})</span>`:""}
+      <div class="model">Tę odpowiedź oceni Claude. Omówienie z przykładową odpowiedzią pojawi się nad testem po sprawdzeniu.</div></div>`).join("");
+  }
+  const head=t.section?`<div class="secthead"><h2>${esc(t.section)}</h2>${t.sectionNote?`<p>${t.sectionNote}</p>`:""}</div>`:"";
+  const audio=t.audio?`<div class="player" data-task="${i}"><button type="button" class="play" id="${id}_play">▶ Odtwórz nagranie</button><span class="plays" id="${id}_plays">Odsłuchania: 0 / ${t.audio.plays}</span><button type="button" class="linkbtn" id="${id}_tr">Nie słyszę nagrania – pokaż tekst</button></div><div class="transcript" id="${id}_text" hidden>${t.audio.lines.map(([w,x])=>`<p>${t.audio.lines.length>1?`<b>${w==="A"?"–":"–"}</b> `:""}${esc(x)}</p>`).join("")}</div>`:"";
+  return `${head}<section class="task" id="${id}"><div class="th"><span class="num">${t.num||i+1}</span><h2>${esc(t.q)}</h2><span class="pts">0–${taskMax(t)} p.</span></div>
+    ${audio}${t.pre||""}${b}${isOpen(t)?"":'<div class="feedback"></div>'}</section>`;
+}
+
+function showMaterial(M){
+  document.title=M.title;$("bar").hidden=true;
+  $("app").innerHTML=`<a class="back" href="#">← Wszystkie testy</a><header><h1>${esc(M.title)}</h1><p>${esc(M.sub)}</p></header>
+   ${M.feedback||""}<section class="task lessonbody">${M.html}<div class="dl">${(M.files||[]).map((f,i)=>`<div class="dlrow"><button type="button" class="primary" data-i="${i}">⬇ ${esc(f.label)}</button><span class="note">${esc(f.note||"")}</span></div>`).join("")}</div>
+   <p class="note" id="dlmsg"></p></section>
+   ${M.answers?`<section class="task" id="ans"><div class="th"><h2>Odpowiedzi „na kartkę”</h2></div>
+     <p class="note">Wpisz tu wyniki, które w poleceniu mają być w miejscu kropek. Wyślą się tacie razem z czasem. Po kliknięciu „Skończyłem” nie można ich już zmienić.</p>
+     <div class="anslist">${M.answers.map((a,i)=>`<label for="ans_${i}"><span>${esc(a)}</span><input type="text" id="ans_${i}" autocomplete="off"></label>`).join("")}</div></section>`:""}
+   ${M.minutes?`<section class="task sw" id="sw"><div class="th"><h2>Stoper zadania</h2></div>
+     <p class="note">Kliknij „Zaczynam”, gdy masz otwarty plik i polecenie. Kliknij „Skończyłem”, gdy zapiszesz plik. Czas zobaczy tata i Claude.</p>
+     <div class="swrow"><div class="timer" id="swt"><span id="swl">Gotowy?</span><b id="swv">${M.minutes}:00</b></div>
+     <button type="button" class="primary" id="swstart">▶ Zaczynam</button><button type="button" id="swstop" hidden>■ Skończyłem</button></div>
+     <div id="swdone" hidden><p id="swsum"></p><div class="row"><a class="wa" id="swwa" href="https://wa.me/" target="_blank" rel="noopener">Wyślij czas tacie na WhatsApp</a><button type="button" id="swreset">Zacznij od nowa</button></div></div>
+   </section>`:""}`;
+  let dl=null;
+  const msg=t=>{$("dlmsg").textContent=t;};
+  document.querySelectorAll(".dl button").forEach(b=>b.addEventListener("click",async()=>{
+    const f=M.files[+b.dataset.i];
+    try{if(!dl&&window.claude&&claude.use)dl=await claude.use("downloads");}catch(e){dl=null;}
+    if(!dl){msg("Pobieranie nie działa w tym widoku. Otwórz stronę w przeglądarce na komputerze albo poproś tatę o pliki.");return;}
+    b.disabled=true;msg("Przygotowuję plik…");
+    try{const r=await fetch(f.path);if(!r.ok)throw {code:"fetch"};let blob=await r.blob();
+      if(f.b64){const t=(await blob.text()).trim();const bin=atob(t);const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);blob=new Blob([u]);}
+      await dl.save({filename:f.name,data:blob});msg("Zapisano: "+f.name+". Sprawdź folder Pobrane.");}
+    catch(e){const c=e&&e.code;msg(c==="declined"?"Anulowano pobieranie.":c==="rate_limited"?"Chwilę poczekaj i kliknij jeszcze raz.":"Nie udało się pobrać pliku. Poproś tatę o pliki.");}
+    finally{b.disabled=false;}
+  }));
+  stopwatch(M);
+}
+function stopwatch(M){
+  if(!M.minutes)return;
+  const K="mat_"+M.id,HK="mat_"+M.id+"_hist";
+  let st=store.get(K)||{};
+  const L=M.minutes*60000;
+  const fmt=ms=>{const s=Math.floor(Math.abs(ms)/1000);return (ms<0?"+":"")+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  const hm=t=>new Date(t).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
+  const day=t=>new Date(t).toLocaleDateString("pl-PL");
+  let tick=null;
+  const AK="mat_"+M.id+"_ans";const av=store.get(AK)||{};
+  (M.answers||[]).forEach((a,i)=>{const el=$("ans_"+i);el.value=av[i]||"";el.addEventListener("input",()=>{av[i]=el.value;store.set(AK,av);});});
+  function draw(){
+    (M.answers||[]).forEach((a,i)=>{$("ans_"+i).disabled=!!st.end;});
+    const t=$("swt");t.classList.remove("soon","over","wait");
+    const now=st.end||Date.now();
+    if(!st.start){$("swl").textContent="Gotowy?";$("swv").textContent=M.minutes+":00";$("swstart").hidden=false;$("swstop").hidden=true;$("swdone").hidden=true;return;}
+    const left=st.start+L-now;
+    $("swstart").hidden=true;$("swstop").hidden=!!st.end;
+    if(left>=0){$("swl").textContent=st.end?"Zostało":"Pozostało";$("swv").textContent=fmt(left);if(left<5*60000)t.classList.add("soon");}
+    else{$("swl").textContent="Ponad czas";$("swv").textContent=fmt(left);t.classList.add("over");}
+    if(st.end){clearInterval(tick);const used=Math.round((st.end-st.start)/1000);const mm=Math.floor(used/60),ss=used%60;
+      const hist=store.get(HK)||[];
+      $("swsum").innerHTML=`Zadanie zrobione w <b>${mm} min ${ss} s</b> (limit ${M.minutes} min). Start ${hm(st.start)}, koniec ${hm(st.end)}.`;
+      const lines=[`Zadanie: ${M.title}`,`Data: ${day(st.start)}`,`Start: ${hm(st.start)} · Koniec: ${hm(st.end)}`,`Czas pracy: ${mm} min ${ss} s (limit ${M.minutes} min)${used>M.minutes*60?" – PRZEKROCZONY":""}`,`Podejście: ${hist.length+1}`];
+      if(hist.length)lines.push("Wcześniejsze podejścia: "+hist.map((h,i)=>`#${i+1}: ${h.end?Math.round((h.end-h.start)/60000)+" min":"nieukończone"}`).join(" · "));
+      if(M.answers){lines.push("","Odpowiedzi na kartkę:");M.answers.forEach((a,i)=>lines.push(`${a}: ${(av[i]||"").trim()||"(brak)"}`));}
+      lines.push("","---- DANE DLA CLAUDE (nie zmieniaj) ----",JSON.stringify({task:M.id,answers:av,start:new Date(st.start).toISOString(),end:new Date(st.end).toISOString(),usedSec:used,limitMin:M.minutes,attempt:hist.length+1,history:hist}));
+      $("swwa").href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));$("swdone").hidden=false;}
+  }
+  $("swstart").onclick=()=>{st={start:Date.now()};store.set(K,st);draw();tick=setInterval(draw,500);};
+  let armed=false;
+  $("swstop").onclick=()=>{if(!armed){armed=true;$("swstop").textContent="Na pewno? Kliknij jeszcze raz";setTimeout(()=>{armed=false;$("swstop").textContent="■ Skończyłem";},4000);return;}
+    st.end=Date.now();store.set(K,st);draw();};
+  $("swreset").onclick=()=>{const box=$("pinbox");box.hidden=false;$("pin").value="";$("pinmsg").textContent="";$("pin").focus();
+    $("pincancel").onclick=()=>{box.hidden=true;};
+    $("pinok").onclick=async()=>{const v=$("pin").value.trim();let ok=false;
+      try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(M.id+":"+v));ok=Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")===RESET_HASH[M.id];}catch(e){}
+      if(ok){const h=store.get(HK)||[];h.push(Object.assign({},st,{answers:av}));store.set(HK,h);store.del(K);store.del(AK);location.reload();}else $("pinmsg").textContent="Zły kod. Kod ma tata.";};
+    $("pin").onkeydown=e=>{if(e.key==="Enter")$("pinok").click();};};
+  draw();if(st.start&&!st.end)tick=setInterval(draw,500);
+}
+function route(){
+  const h=location.hash.slice(1);const T=TESTS.find(t=>t.id===h);
+  window.scrollTo(0,0);
+  const M=(typeof MATERIALS!=="undefined"?MATERIALS:[]).find(m=>m.id===h);
+  if(M){clearInterval(window.__tick);showMaterial(M);return;}
+  if(T)runTest(T);else if(h==="plan-a2"&&typeof PLAN_HTML!=="undefined"){clearInterval(window.__tick);document.title="Plan nauki A2";$("app").innerHTML=PLAN_HTML;$("bar").hidden=true;}
+  else{clearInterval(window.__tick);hub();}
+}
+window.addEventListener("hashchange",()=>location.reload());
+route();
+})();
+
+</script>
+</body>
+</html>

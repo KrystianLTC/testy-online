@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Testy online</title>
+<meta name="claude:search" content="Strona z lekcjami i testami do nauki biologii w klasie 8. Uczeń czyta powtórkę w tabelach, a potem rozwiązuje test na czas z zadaniami zamkniętymi i otwartymi. Wygląda jak arkusz sprawdzianu z kartami zadań. Inne nazwy: testy online, quiz, sprawdzian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* exam sheet: one centered column, task cards ruled like a school test, slate-blue accent */
+  --paper:#f6f7f9; --card:#ffffff; --ink:#1b2230; --muted:#5b6475; --line:#d8dce4;
+  --accent:#2f5d8a; --accent-soft:#e6eef7;
+  --ok:#1f7a4a; --ok-soft:#e3f3ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --display:"Source Serif 4", Georgia, serif; --body:"IBM Plex Sans", system-ui, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12161d; --card:#1a2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542;
+    --accent:#86b3e0; --accent-soft:#1f2c3b;
+    --ok:#6cc999; --ok-soft:#15291f; --bad:#f08a80; --bad-soft:#341a18; --warn:#e2b55a; --warn-soft:#30260f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12161d; --card:#1a2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542;
+  --accent:#86b3e0; --accent-soft:#1f2c3b;
+  --ok:#6cc999; --ok-soft:#15291f; --bad:#f08a80; --bad-soft:#341a18; --warn:#e2b55a; --warn-soft:#30260f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 120px;display:grid;gap:18px}
+header h1{font:700 1.75rem/1.2 var(--display);margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:500}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.name label{font-weight:500}
+input[type=text],textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+input[type=text]:focus,textarea:focus,select:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.name input{flex:1;min-width:200px}
+textarea{width:100%;min-height:92px;resize:vertical;line-height:1.5}
+.task{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px;display:grid;gap:12px;border-left:4px solid var(--line)}
+.task.done-ok{border-left-color:var(--ok)} .task.done-bad{border-left-color:var(--bad)} .task.done-part{border-left-color:var(--warn)}
+.th{display:flex;gap:12px;align-items:flex-start}
+.num{font:700 1.15rem/1 var(--display);color:var(--accent);min-width:1.6em;padding-top:3px}
+.th h2{font:600 1rem/1.45 var(--body);margin:0;flex:1}
+.pts{font-size:.85rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.list{margin:0;padding-left:0;list-style:none;display:grid;gap:4px}
+.source{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 6px 6px 0;font-style:italic}
+.source cite{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:6px}
+.sub{display:grid;gap:6px}
+.sub b{font-weight:600}
+table.choice{border-collapse:collapse;width:100%}
+table.choice td{border:1px solid var(--line);padding:8px 10px}
+table.choice td.opt{width:64px;text-align:center}
+.opt label{display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row select{min-width:70px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figure img{max-width:100%;border-radius:4px;border:1px solid var(--line)}
+figcaption{font-size:.88rem;color:var(--muted);text-align:center}
+.fill{line-height:2.3}
+.fill select{margin:0 4px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;padding-bottom:14px}
+.timeline::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--accent);border-radius:2px}
+.timeline div{display:grid;gap:4px;justify-items:center;font-size:.8rem;color:var(--muted)}
+.match{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols div{display:grid;gap:6px}
+@media (max-width:480px){.cols{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}}
+.feedback{display:none;border-radius:6px;padding:10px 12px;font-size:.93rem}
+.checked .feedback{display:block}
+.fb-ok{background:var(--ok-soft);color:var(--ok)} .fb-bad{background:var(--bad-soft);color:var(--bad)} .fb-part{background:var(--warn-soft);color:var(--warn)}
+.model{display:none;background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-size:.93rem}
+.checked .model{display:block}
+.model strong{color:var(--accent)}
+.self{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.self button{min-width:38px}
+.self button.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button{font:500 .95rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+.bar .in{max-width:780px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.score{font:700 1.2rem var(--display);font-variant-numeric:tabular-nums;margin-right:auto}
+.score small{font:400 .85rem var(--body);color:var(--muted);display:block}
+.wrong{outline:2px solid var(--bad);outline-offset:1px}
+.right{outline:2px solid var(--ok);outline-offset:1px}
+.note{font-size:.85rem;color:var(--muted)}
+.copied{font-size:.85rem;color:var(--ok)}
+.timer{display:grid;line-height:1.05;padding:4px 16px;border:2px solid var(--line);border-radius:8px;min-width:150px;text-align:center}
+.timer span{font-size:.85rem;color:var(--muted);font-weight:500}
+.timer b{font:700 2.4rem var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer.soon{border-color:var(--warn);background:var(--warn-soft)} .timer.soon b{color:var(--warn)}
+.timer.over{border-color:var(--bad);background:var(--bad-soft)} .timer.over b{color:var(--bad)}
+.timer.wait b{color:var(--accent)}
+.banner{display:none;background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:12px 14px;font-weight:600}
+.banner.show{display:block}
+.fb{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:18px;display:grid;gap:12px}
+.fb h2{font:700 1.3rem/1.25 var(--display);margin:0;text-wrap:balance}
+.fb h3{font:600 1rem var(--body);margin:6px 0 0}
+.fb p{margin:0}
+.fb .big{display:flex;gap:10px;flex-wrap:wrap}
+.fb .big div{border:1px solid var(--line);border-radius:6px;padding:8px 12px;display:grid;line-height:1.2}
+.fb .big b{font:700 1.4rem var(--display);font-variant-numeric:tabular-nums}
+.fb .big span{font-size:.8rem;color:var(--muted)}
+.fb ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.fb .ok{color:var(--ok);font-weight:600}.fb .bad{color:var(--bad);font-weight:600}
+.fb .tip{background:var(--accent-soft);border-radius:6px;padding:10px 12px}
+
+.wa{display:inline-flex;align-items:center;gap:8px;background:#1f8f4e;color:#fff;font-weight:600;text-decoration:none;border-radius:6px;padding:10px 16px}
+.wa:hover{background:#18763f}
+.wa:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.back{color:var(--accent);text-decoration:none;font-weight:500;justify-self:start}
+.back:hover{text-decoration:underline}
+.subject{display:grid;gap:10px}
+.subject h2{font:700 1.25rem var(--display);margin:8px 0 0;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.cards{display:grid;gap:10px}
+.card{display:grid;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--ink);text-decoration:none;border-left:4px solid var(--accent)}
+.card:hover{border-color:var(--accent)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card b{font:600 1.05rem/1.35 var(--body)}
+.csub{color:var(--muted);font-size:.9rem}
+.ctop{display:flex;gap:8px;align-items:center}
+.new{background:var(--accent);color:var(--card);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:1px 7px}
+.date{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.85rem;color:var(--muted);margin-top:4px}
+.st{font-weight:500}.st.done{color:var(--ok)}.st.prog{color:var(--warn)}
+.match select{min-width:64px}
+.fill input[type=text]{margin:0 4px}
+#app{display:grid;gap:18px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*EXTRA2*/
+.grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.gname{font:700 1.2rem var(--display)}
+.gmeta{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.chev{transition:transform .15s;font-size:1rem}
+.grp[open] .chev{transform:rotate(180deg)}
+.grp .cards{padding:0 12px 12px}
+.gdesc{margin:0;padding:0 16px 12px;color:var(--muted);font-size:.9rem}
+.grp.cert{border:2px solid var(--accent);background:var(--accent-soft)}
+.grp.cert .card{background:var(--card)}
+.secthead{border-bottom:2px solid var(--accent);padding:8px 2px 6px;display:grid;gap:4px}
+.secthead h2{font:700 1.3rem var(--display);margin:0;color:var(--accent)}
+.secthead p{margin:0;color:var(--muted);font-size:.9rem}
+.player{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.play{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:600}
+.play:disabled{opacity:.5;cursor:not-allowed}
+.plays{font-size:.88rem;color:var(--muted)}
+.source.de{font-style:normal}
+.ads p{margin:0 0 6px}
+.cards4{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0}
+.cards4 span{border:2px solid var(--accent);border-radius:8px;padding:10px 16px;font-weight:600;background:var(--card)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px;font-size:.85rem}
+.transcript{border:1px dashed var(--line);border-radius:6px;padding:10px 12px;font-size:.95rem}
+.transcript p{margin:0 0 6px}
+.wc{font-size:.82rem;color:var(--ok)}.wc.short{color:var(--warn)}
+.must{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:12px 14px}
+.must b{display:block;margin-bottom:4px}
+.card.plan{border-left-color:var(--ok)}
+.card.mat{border-left-color:var(--warn)}
+.new.mat{background:var(--warn)}
+.steps{margin:0;padding-left:22px;display:grid;gap:6px}
+.dl{display:grid;gap:10px}
+.dlrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.swrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sw .timer{min-width:140px}
+#swdone{display:grid;gap:8px}#swdone[hidden]{display:none}
+.lessonbody h2{font:700 1.15rem var(--display);margin:10px 0 0;color:var(--accent)}
+.lessonbody p,.lessonbody ul{margin:0}
+.lessonbody ul{padding-left:20px;display:grid;gap:5px}
+.rule{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 12px}
+.tblwrap{overflow-x:auto}
+.conj td,.conj th{text-align:center;padding:5px 6px;font-size:.92rem}
+.choice th{background:var(--accent-soft);padding:6px 8px;text-align:left;border:1px solid var(--line)}
+.new.lesson{background:var(--ok)}
+.anslist{display:grid;gap:8px}
+.anslist label{display:grid;grid-template-columns:1fr minmax(140px,220px);gap:10px;align-items:center}
+@media (max-width:520px){.anslist label{grid-template-columns:1fr}}
+code{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.9em}
+#pinbox{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:9;padding:16px}
+#pinbox[hidden]{display:none}
+.pinin{background:var(--card);border-radius:10px;padding:18px;max-width:360px;width:100%;display:grid;gap:8px}
+.pinin p{margin:0}
+#pin{width:90px;font-size:1.3rem;letter-spacing:.3em;text-align:center}
+.pinmsg{color:var(--bad);font-size:.9rem}
+.phase{border-top:1px solid var(--line);padding-top:8px}
+.phase h3{font:600 1.02rem var(--body);margin:4px 0}
+.phase ul{margin:0;padding-left:20px;display:grid;gap:4px}
+#need{position:fixed;left:16px;right:16px;bottom:92px;max-width:748px;margin:0 auto;background:var(--bad);color:#fff;border-radius:8px;padding:12px 14px;font-weight:600;z-index:5}
+:root{--dn-bg:#e9f3ec;--dn-line:#c3dccb;--dn-left:#6aa57f;--dn-ink:#22392b;--dn-mut:#4d6656;--dn-ok:#2f6b44;--gr-bg:#fbfaf6;--gr-line:#6aa57f;--gr-ink:#22392b;--lo-bg:#fdf1ef;--lo-ink:#b8382b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dn-bg:#26332c;--dn-line:#3c5246;--dn-left:#7fb894;--dn-ink:#e3eee7;--dn-mut:#b4c8bb;--dn-ok:#9fd8b2;--gr-bg:#1d2722;--gr-line:#7fb894;--gr-ink:#e3eee7;--lo-bg:#3a2826;--lo-ink:#ff9a8f}}
+:root[data-theme="dark"]{--dn-bg:#26332c;--dn-line:#3c5246;--dn-left:#7fb894;--dn-ink:#e3eee7;--dn-mut:#b4c8bb;--dn-ok:#9fd8b2;--gr-bg:#1d2722;--gr-line:#7fb894;--gr-ink:#e3eee7;--lo-bg:#3a2826;--lo-ink:#ff9a8f}
+.card{position:relative}
+.card.isdone{background:var(--dn-bg) !important;border-color:var(--dn-line);border-left-color:var(--dn-left);padding-right:104px;color:var(--dn-ink)}
+.card.isdone b{color:var(--dn-ink)}
+.card.isdone .csub,.card.isdone .date,.card.isdone .cmeta,.card.isdone .st{color:var(--dn-mut)}
+.card.isdone .st.done{color:var(--dn-ok);font-weight:700}
+.grade{position:absolute;top:12px;right:12px;min-width:76px;display:grid;justify-items:center;background:var(--gr-bg);border:2px solid var(--gr-line);border-radius:10px;padding:4px 8px 6px;font:700 2.1rem/1 var(--display);color:var(--gr-ink)}
+.grade small{font:600 .7rem var(--body);text-transform:uppercase;letter-spacing:.04em;color:var(--dn-mut);margin-bottom:3px}
+.grade.low{color:var(--lo-ink);border-color:var(--lo-ink);background:var(--lo-bg)}
+.grade.low small{color:var(--lo-ink)}
+.grade.pct{font-size:1.5rem}
+.grade.wait{font-size:1rem;color:#b07a10;border-color:#d8a23a}
+@media (max-width:520px){.card.isdone{padding-right:92px}.grade{min-width:66px;font-size:1.8rem}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div id="need" role="alert" hidden></div>
+<div id="pinbox" hidden><div class="pinin"><b>Ponowne rozwiązanie testu</b><p>Żeby zacząć od nowa, wpisz kod od taty.</p>
+<div class="row"><input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Kod od taty"><button type="button" class="primary" id="pinok">Zacznij od nowa</button><button type="button" id="pincancel">Anuluj</button></div><p id="pinmsg" class="pinmsg"></p></div></div>
+<div class="bar" id="bar" hidden><div class="in">
+  <div class="timer" id="timer" role="timer" aria-live="off"><span id="tlabel">Start za</span><b id="tval">0:05</b></div>
+  <div class="score" id="score">Rozwiązuj zadania<small>wynik pojawi się po sprawdzeniu</small></div>
+  <button id="reset" type="button">Zacznij od nowa</button>
+  <button class="primary" id="check" type="button">Zakończ i sprawdź</button>
+</div></div>
+<script>
+const RESET_HASH={"bio-gen-t1": "f742f7dfd57c006c25fbaef43eb06a468022e3ff20e96fdce82a7cdf6da56120", "bio-gen-t2": "84ebf7fca112a405d08179751b4535301f2a67a00a1bfe94b87f2fa107ceb7b0", "bio-gen-wzor-a": "6448807489b36796748e10a871312c13b84881e06ca3dd91bebb969ef7f3ace3", "bio-gen-wzor-b": "8d32cc637b04517df170e97fdbb0384b0731e3ee4c2a726bb12837a43d0a64c6"};
+const GROUPS=[];
+const TESTS=[];
+const MATERIALS=[];
+const OPT=(...a)=>a.map((t,i)=>({v:"abcdefgh"[i],t}));
+/* Biologia – dział I Genetyka (Puls życia 8) – powtórka + test przed sprawdzianem 8.12.2026 */
+
+const BIO_SVG_NUKLEOTYD=`<figure style="margin:6px 0"><svg viewBox="0 0 320 130" width="320" style="max-width:100%;color:var(--ink,currentColor)" role="img" aria-label="Schemat nukleotydu z elementami X, Y, Z">
+<line x1="58" y1="52" x2="110" y2="62" stroke="currentColor" stroke-width="3"/>
+<line x1="170" y1="68" x2="222" y2="68" stroke="currentColor" stroke-width="3"/>
+<circle cx="45" cy="48" r="17" fill="none" stroke="currentColor" stroke-width="3"/>
+<polygon points="140,38 172,60 160,98 120,98 108,60" fill="none" stroke="currentColor" stroke-width="3"/>
+<rect x="222" y="54" width="70" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="3"/>
+<text x="38" y="122" font-size="22" font-weight="700" fill="currentColor">X</text>
+<text x="132" y="122" font-size="22" font-weight="700" fill="currentColor">Y</text>
+<text x="250" y="122" font-size="22" font-weight="700" fill="currentColor">Z</text>
+</svg><figcaption>Schemat jednego nukleotydu DNA</figcaption></figure>`;
+
+const BIO_SVG_CHROMOSOM=`<figure style="margin:6px 0"><svg viewBox="0 0 300 220" width="300" style="max-width:100%;color:var(--ink,currentColor)" role="img" aria-label="Chromosom z elementami A, B, C">
+<path d="M70 20 Q100 90 128 108 Q100 128 70 200" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>
+<path d="M170 20 Q140 90 112 108 Q140 128 170 200" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" opacity=".55"/>
+<circle cx="120" cy="108" r="9" fill="var(--card,#fff)" stroke="currentColor" stroke-width="3"/>
+<line x1="129" y1="108" x2="235" y2="108" stroke="currentColor" stroke-width="1.5"/>
+<text x="240" y="115" font-size="22" font-weight="700" fill="currentColor">B</text>
+<line x1="72" y1="40" x2="20" y2="40" stroke="currentColor" stroke-width="1.5"/>
+<text x="2" y="47" font-size="22" font-weight="700" fill="currentColor">A</text>
+<path d="M190 22 L205 22 L205 198 L190 198" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="205" y1="160" x2="235" y2="160" stroke="currentColor" stroke-width="1.5"/>
+<text x="240" y="167" font-size="22" font-weight="700" fill="currentColor">C</text>
+</svg><figcaption>Chromosom w dzielącej się komórce (po replikacji)</figcaption></figure>`;
+
+const BIO_KRZ_HEMO=`<p>W każdej tabeli: gamety ojca u góry, gamety matki z boku.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><table class="choice conj" style="width:auto"><tr><th>A</th><th>Xʰ</th><th>Yᴴ</th></tr><tr><th>Xʰ</th><td>XʰXʰ</td><td>XʰYᴴ</td></tr><tr><th>Xᴴ</th><td>XᴴXʰ</td><td>XᴴYᴴ</td></tr></table><table class="choice conj" style="width:auto"><tr><th>B</th><th>Xᴴ</th><th>Y</th></tr><tr><th>Xᴴ</th><td>XᴴXᴴ</td><td>XᴴY</td></tr><tr><th>Xʰ</th><td>XᴴXʰ</td><td>XʰY</td></tr></table><table class="choice conj" style="width:auto"><tr><th>C</th><th>B</th><th>b</th></tr><tr><th>B</th><td>BB</td><td>Bb</td></tr><tr><th>b</th><td>Bb</td><td>bb</td></tr></table><table class="choice conj" style="width:auto"><tr><th>D</th><th>Xᴴ</th><th>Yʰ</th></tr><tr><th>Xᴴ</th><td>XᴴXᴴ</td><td>XᴴYʰ</td></tr><tr><th>Xʰ</th><td>XᴴXʰ</td><td>XʰYʰ</td></tr></table></div>`;
+
+const BIO_DOWN=`<div class="tblwrap"><table class="choice" style="max-width:320px"><tr><th>Wiek matki (lata)</th><th>Ryzyko urodzenia dziecka z zespołem Downa</th></tr>
+<tr><td>20</td><td>1 na 1925</td></tr><tr><td>30</td><td>1 na 885</td></tr><tr><td>35</td><td>1 na 365</td></tr><tr><td>40</td><td>1 na 110</td></tr><tr><td>45</td><td>1 na 32</td></tr><tr><td>50</td><td>1 na 12</td></tr></table></div>`;
+
+/* ---------------- LEKCJA-POWTÓRKA ---------------- */
+MATERIALS.unshift({id:"bio-gen-lekcja",subject:"Biologia",kind:"lekcja",added:"2026-12-07",
+ title:"Genetyka – powtórka przed sprawdzianem (8.12)",
+ sub:"Cały dział I z podręcznika: DNA, podziały, krzyżówki, płeć, grupy krwi, mutacje · ok. 20 minut czytania",
+ html:`
+<div class="must"><b>Jak się uczyć z tej strony</b>Przeczytaj każdą tabelę. Po każdej części zakryj prawą kolumnę i powiedz na głos, co tam jest. Potem zrób test „Genetyka – test jak sprawdzian”.</div>
+
+<h2>1. Najważniejsze pojęcia (to będzie na pewno)</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th>Pojęcie</th><th>Co to jest</th></tr>
+<tr><td><b>Genetyka</b></td><td>nauka o dziedziczeniu cech i zmienności organizmów</td></tr>
+<tr><td><b>Zmienność</b></td><td>różnice między osobnikami tego samego gatunku (przyczyny: rozmnażanie płciowe i środowisko)</td></tr>
+<tr><td><b>Cechy dziedziczne</b></td><td>odziedziczone po rodzicach, przekazywane potomstwu: kolor oczu, rysy twarzy, grupa krwi, zwijanie języka</td></tr>
+<tr><td><b>Cechy niedziedziczne</b></td><td>nabyte w życiu pod wpływem środowiska, NIE przechodzą na dzieci: blizny, umiejętność czytania, opalenizna</td></tr>
+<tr><td><b>DNA</b> (kwas deoksyrybonukleinowy)</td><td>nośnik informacji genetycznej, jest w jądrze komórkowym</td></tr>
+<tr><td><b>Gen</b></td><td>odcinek DNA, który zawiera informację o budowie białka (o danej cesze)</td></tr>
+<tr><td><b>Genom</b></td><td>kompletny zapis informacji genetycznej danego organizmu</td></tr>
+<tr><td><b>Nukleotyd</b></td><td>podstawowa jednostka budująca DNA</td></tr>
+<tr><td><b>Chromatyna</b></td><td>nici DNA nawinięte na białka</td></tr>
+<tr><td><b>Chromosom</b></td><td>najbardziej upakowana postać chromatyny; widać go, gdy komórka się dzieli</td></tr>
+<tr><td><b>Kariotyp</b></td><td>kompletny zestaw chromosomów charakterystyczny dla gatunku (człowiek 46, pies 78)</td></tr>
+<tr><td><b>Replikacja</b></td><td>tworzenie kopii DNA; zachodzi PRZED podziałem komórki</td></tr>
+<tr><td><b>Allel</b></td><td>jedna z wersji genu</td></tr>
+<tr><td><b>Allel dominujący</b> (A)</td><td>cecha ujawnia się u homozygoty AA i heterozygoty Aa</td></tr>
+<tr><td><b>Allel recesywny</b> (a)</td><td>cecha ujawnia się tylko u homozygoty aa</td></tr>
+<tr><td><b>Homozygota</b></td><td>dwa identyczne allele: AA (dominująca) albo aa (recesywna)</td></tr>
+<tr><td><b>Heterozygota</b></td><td>dwa różne allele: Aa</td></tr>
+<tr><td><b>Genotyp</b></td><td>zapis alleli, np. Aa (informacja w genach)</td></tr>
+<tr><td><b>Fenotyp</b></td><td>cechy, które widać / da się zaobserwować (np. czerwone kwiaty); zależy od genotypu i środowiska</td></tr>
+<tr><td><b>Mutacja</b></td><td>nagła, trwała zmiana w materiale genetycznym komórki</td></tr>
+</table></div>
+
+<h2>2. Gdzie wykorzystuje się genetykę</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th>Dziedzina</th><th>Przykład</th></tr>
+<tr><td><b>Medycyna</b></td><td>wykrywanie chorób genetycznych, ryzyko nowotworów</td></tr>
+<tr><td><b>Kryminalistyka</b></td><td>ustalanie sprawcy przestępstwa z włosa, śliny, krwi</td></tr>
+<tr><td><b>Archeologia</b></td><td>badanie DNA ludzi i zwierząt żyjących przed wiekami</td></tr>
+<tr><td><b>Hodowla zwierząt i uprawa roślin</b></td><td>krzyżowanie (np. pszenżyto = pszenica × żyto), nowe odmiany</td></tr>
+</table></div>
+<p><b>Uwaga:</b> „astrologia” to nie jest nauka i nie ma nic wspólnego z genetyką – to podpucha w teście.</p>
+
+<h2>3. Budowa DNA</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th>Element</th><th>Zapamiętaj</th></tr>
+<tr><td><b>Nukleotyd</b> = 3 części</td><td>cukier <b>deoksyryboza</b> (pięciokąt) + <b>reszta kwasu fosforowego</b> (kółko) + jedna <b>zasada azotowa</b> (prostokąt)</td></tr>
+<tr><td><b>4 zasady azotowe</b></td><td><b>A</b> – adenina, <b>T</b> – tymina, <b>C</b> – cytozyna, <b>G</b> – guanina</td></tr>
+<tr><td><b>Podwójna helisa</b></td><td>dwie nici skręcone spiralnie wokół wspólnej osi</td></tr>
+<tr><td><b>Komplementarność zasad</b></td><td><b>A łączy się zawsze z T</b>, <b>C łączy się zawsze z G</b></td></tr>
+<tr><td><b>Sekwencja DNA</b></td><td>kolejność nukleotydów w nici – od niej zależą cechy</td></tr>
+</table></div>
+${BIO_SVG_NUKLEOTYD}
+<div class="rule"><b>Druga nić – jak wpisać:</b> pod każdą literą wpisz jej parę.<br>Nić 1: A T G C C A T<br>Nić 2: <b>T A C G G T A</b></div>
+<p><b>Uwaga:</b> „reszta kwasu <b>azotowego</b>” – takiej części nie ma (jest reszta kwasu <b>fosforowego</b> i zasada <b>azotowa</b>).</p>
+
+<h2>4. Chromosom i replikacja</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th>Element</th><th>Co to jest</th></tr>
+<tr><td><b>Chromatyda</b></td><td>połówka chromosomu; zawiera jedną cząsteczkę DNA</td></tr>
+<tr><td><b>Centromer</b></td><td>miejsce połączenia dwóch chromatyd</td></tr>
+<tr><td><b>Ramiona chromosomu</b></td><td>odcinki chromatyd nad i pod centromerem</td></tr>
+</table></div>
+<p><b>Replikacja krok po kroku:</b> helisa się rozplata → do każdej starej nici dołączają się wolne nukleotydy według reguły A–T, C–G → powstają dwie identyczne cząsteczki DNA (każda ma jedną nić starą i jedną nową) → po replikacji chromosom ma <b>dwie chromatydy = dwie cząsteczki DNA</b>.</p>
+<p><b>Po co?</b> Żeby komórki potomne miały <b>tyle samo</b> materiału genetycznego co komórka macierzysta.</p>
+
+<h2>5. Liczby, które trzeba znać</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th>Co</th><th>Ile</th></tr>
+<tr><td>chromosomy w komórce ciała człowieka (somatycznej)</td><td><b>46</b> = 23 pary = <b>2n</b> (diploidalna)</td></tr>
+<tr><td>chromosomy w gamecie (plemnik, komórka jajowa)</td><td><b>23</b> = <b>n</b> (haploidalna)</td></tr>
+<tr><td>pary autosomów (chromosomów niezwiązanych z płcią)</td><td><b>22</b></td></tr>
+<tr><td>para chromosomów płci</td><td><b>1</b>: kobieta <b>XX</b>, mężczyzna <b>XY</b></td></tr>
+<tr><td>zespół Downa</td><td><b>47</b> chromosomów (trzy chromosomy 21)</td></tr>
+</table></div>
+<div class="rule"><b>Pułapka:</b> gameta ma <b>połowę</b> chromosomów. Jeśli 2n = 18, to gameta ma <b>9</b> (nie 18).<br><b>Chromosomy homologiczne</b> = para (jeden od mamy, drugi od taty), ta sama wielkość, kształt i geny o tych samych cechach. W gamecie <b>nie ma</b> chromosomów homologicznych – jest tylko po jednym z każdej pary.</div>
+
+<h2>6. Mitoza i mejoza</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th></th><th>Mitoza</th><th>Mejoza (podział redukcyjny)</th></tr>
+<tr><td>replikacja przed podziałem</td><td>tak</td><td>tak</td></tr>
+<tr><td>ile podziałów</td><td>1</td><td>2</td></tr>
+<tr><td>ile komórek potomnych</td><td><b>2</b></td><td><b>4</b></td></tr>
+<tr><td>liczba chromosomów w komórkach potomnych</td><td><b>taka sama</b> jak w macierzystej (2n → 2n)</td><td><b>o połowę mniejsza</b> (2n → n)</td></tr>
+<tr><td>komórki potomne</td><td>identyczne genetycznie</td><td>każda inna (rekombinacja, losowy rozdział chromosomów)</td></tr>
+<tr><td>do czego służy</td><td>komórki ciała: <b>wzrost</b>, <b>gojenie ran</b>, wytwarzanie krwinek, odrastanie ogona jaszczurki, <b>rozmnażanie bezpłciowe jednokomórkowców (ameba)</b></td><td><b>wytwarzanie gamet</b>; zapobiega podwajaniu chromosomów w zygocie; daje nowe kombinacje cech</td></tr>
+</table></div>
+<p>Podział komórki = <b>podział jądra</b> + <b>podział cytoplazmy</b>.</p>
+
+<h2>7. Krzyżówka genetyczna – zawsze tak samo</h2>
+<ol class="steps">
+<li>Oznacz allele: duża litera = dominujący (A), mała = recesywny (a).</li>
+<li>Wypisz genotypy rodziców i ich gamety (każda gameta ma <b>jeden</b> allel – <b>prawo czystości gamet, I prawo Mendla</b>).</li>
+<li>Narysuj tabelę: gamety ojca (♂) u góry, gamety matki (♀) z boku.</li>
+<li>Wpisz genotypy dzieci, policz: 1 kratka z 4 = <b>25%</b>, 2 kratki = <b>50%</b>, 3 kratki = <b>75%</b>.</li>
+</ol>
+<div class="tblwrap"><table class="choice conj" style="max-width:260px"><tr><th>♀ \\ ♂</th><th>A</th><th>a</th></tr><tr><th>A</th><td>AA</td><td>Aa</td></tr><tr><th>a</th><td>Aa</td><td><b>aa</b></td></tr></table></div>
+<div class="tblwrap"><table class="choice">
+<tr><th>Rodzice</th><th>Dzieci</th><th>Szansa na cechę recesywną (aa)</th></tr>
+<tr><td>AA × aa</td><td>wszystkie Aa (cecha dominująca)</td><td><b>0%</b></td></tr>
+<tr><td>Aa × Aa</td><td>AA, Aa, Aa, aa (3 : 1)</td><td><b>25%</b></td></tr>
+<tr><td>Aa × aa</td><td>Aa, Aa, aa, aa</td><td><b>50%</b></td></tr>
+<tr><td>aa × aa</td><td>same aa</td><td><b>100%</b></td></tr>
+<tr><td>AA × cokolwiek</td><td>każde dziecko ma A</td><td><b>0%</b></td></tr>
+</table></div>
+<p><b>Ważne:</b> dziecko z cechą recesywną (aa) → <b>każdy</b> z rodziców musiał mieć allel a. Rodzic z cechą recesywną to zawsze aa. Mendel badał <b>groch zwyczajny</b> – czerwony kolor kwiatów dominuje nad białym.</p>
+
+<h2>8. Cechy człowieka</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th>Dominujące</th><th>Recesywne</th></tr>
+<tr><td>ciemne włosy, kręcone włosy, ciemne oczy</td><td>jasne włosy, proste włosy, jasne oczy</td></tr>
+<tr><td>odstające uszy</td><td>przylegające uszy</td></tr>
+<tr><td>umiejętność zwijania języka w rurkę</td><td>brak tej umiejętności</td></tr>
+<tr><td>dołki w policzkach, piegi</td><td>brak dołków, brak piegów</td></tr>
+</table></div>
+<p>Mało cech zależy od jednego genu. Wzrost, masa ciała, kolor skóry zależą od <b>wielu genów i od środowiska</b>.</p>
+
+<h2>9. Płeć i cechy sprzężone z płcią</h2>
+<div class="tblwrap"><table class="choice conj" style="max-width:260px"><tr><th>♀ \\ ♂</th><th>X</th><th>Y</th></tr><tr><th>X</th><td>XX</td><td>XY</td></tr><tr><th>X</th><td>XX</td><td>XY</td></tr></table></div>
+<p>Komórka jajowa ma zawsze <b>X</b>, plemnik ma <b>X albo Y</b>. O płci dziecka <b>decyduje plemnik</b>. Chłopiec = jajo X + plemnik <b>Y</b>. Szansa na chłopca = <b>50%</b>.</p>
+<div class="tblwrap"><table class="choice">
+<tr><th>Pojęcie</th><th>Zapamiętaj</th></tr>
+<tr><td><b>Cechy sprzężone z płcią</b></td><td>geny leżą na chromosomie <b>X</b>; przykłady: <b>hemofilia</b> (krew słabo krzepnie) i <b>daltonizm</b> (nie rozróżnia czerwonego i zielonego)</td></tr>
+<tr><td>Dlaczego chorują głównie mężczyźni?</td><td>mężczyzna ma <b>tylko jeden X</b> – jeden wadliwy allel wystarczy (XʰY). Kobieta choruje tylko przy <b>dwóch</b> wadliwych allelach (XʰXʰ).</td></tr>
+<tr><td><b>Nosicielka</b></td><td>kobieta XᴴXʰ – sama zdrowa, ale może przekazać wadliwy allel dzieciom</td></tr>
+<tr><td>Zapis</td><td>na <b>Y nie piszemy allelu</b>: zdrowy mężczyzna XᴴY, chory XʰY</td></tr>
+</table></div>
+<div class="tblwrap"><table class="choice conj" style="max-width:300px"><tr><th>♀ XᴴXʰ \\ ♂ XᴴY</th><th>Xᴴ</th><th>Y</th></tr><tr><th>Xᴴ</th><td>XᴴXᴴ zdrowa</td><td>XᴴY zdrowy</td></tr><tr><th>Xʰ</th><td>XᴴXʰ nosicielka</td><td><b>XʰY chory</b></td></tr></table></div>
+<p>Matka nosicielka + zdrowy ojciec: chory może być <b>tylko syn</b>, szansa na chore dziecko <b>25%</b>.</p>
+
+<h2>10. Grupy krwi</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th>Genotyp</th><th>Antygen na krwinkach</th><th>Grupa krwi</th></tr>
+<tr><td>IᴬIᴬ lub Iᴬi</td><td>A</td><td><b>A</b></td></tr>
+<tr><td>IᴮIᴮ lub Iᴮi</td><td>B</td><td><b>B</b></td></tr>
+<tr><td>IᴬIᴮ</td><td>A i B</td><td><b>AB</b></td></tr>
+<tr><td>ii</td><td>brak</td><td><b>0</b></td></tr>
+</table></div>
+<p>Są <b>trzy allele</b> (Iᴬ, Iᴮ, i), ale każdy człowiek ma <b>tylko dwa</b>. Iᴬ i Iᴮ dominują nad i.</p>
+<div class="rule"><b>Typowe zadanie:</b> Czy ojciec z grupą AB może mieć dziecko z grupą 0? <b>Nie.</b> Grupa 0 = ii, więc dziecko musi dostać allel i od każdego rodzica, a ojciec z AB (IᴬIᴮ) nie ma allelu i.</div>
+<div class="tblwrap"><table class="choice">
+<tr><th>Czynnik Rh</th><th>Zapamiętaj</th></tr>
+<tr><td><b>Rh+</b></td><td>na krwinkach jest <b>antygen D</b>; genotyp RR lub Rr (R dominuje)</td></tr>
+<tr><td><b>Rh−</b></td><td>brak antygenu D; genotyp <b>rr</b></td></tr>
+<tr><td><b>Konflikt serologiczny</b></td><td>matka <b>Rh− (rr)</b>, dziecko <b>Rh+</b> (po ojcu RR lub Rr). Przy porodzie krew dziecka trafia do matki → matka wytwarza przeciwciała → w <b>kolejnej</b> ciąży przeciwciała niszczą krwinki dziecka Rh+.</td></tr>
+</table></div>
+
+<h2>11. Mutacje i choroby</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th>Rodzaj mutacji</th><th>Na czym polega</th></tr>
+<tr><td><b>Genowa</b> (punktowa)</td><td>zmiana kolejności (sekwencji) nukleotydów – zamiana, wypadnięcie lub dodanie nukleotydu; zwykle podczas replikacji</td></tr>
+<tr><td><b>Chromosomowa</b></td><td>zmiana budowy lub liczby chromosomów; najczęściej błąd w mitozie lub mejozie</td></tr>
+</table></div>
+<p><b>Czynniki mutagenne:</b> promieniowanie UV, promieniowanie X (rentgenowskie), dym tytoniowy, spaliny, przypalone potrawy, niektóre konserwanty i barwniki, toksyny grzybów pleśniowych, niektóre wirusy (HPV). Mutacje mogą też powstać <b>spontanicznie</b>. Skutek: m.in. <b>nowotwory</b> (komórki dzielą się w niekontrolowany sposób).</p>
+<div class="tblwrap"><table class="choice">
+<tr><th>Choroba</th><th>Objawy</th><th>Dziedziczenie</th></tr>
+<tr><td><b>Fenyloketonuria</b></td><td>brak enzymu przerabiającego jeden aminokwas → uszkodzenie układu <b>nerwowego</b>; leczenie: dieta bez określonych <b>białek</b>; test u noworodków</td><td>recesywna (jednogenowa)</td></tr>
+<tr><td><b>Mukowiscydoza</b></td><td>gęsty śluz zatyka drogi oddechowe i przewody trzustki; kaszel, infekcje, kłopoty z trawieniem; inhalacje</td><td>recesywna (jednogenowa)</td></tr>
+<tr><td><b>Albinizm</b></td><td>brak melaniny, wrażliwość na słońce</td><td>recesywna (jednogenowa)</td></tr>
+<tr><td><b>Choroba Huntingtona</b></td><td>obumieranie komórek nerwowych mózgu, objawy zwykle po 30. roku życia</td><td><b>dominująca</b></td></tr>
+<tr><td><b>Hemofilia</b></td><td>zaburzenia krzepnięcia krwi, wylewy</td><td>recesywna <b>sprzężona z płcią</b> (X)</td></tr>
+<tr><td><b>Daltonizm</b></td><td>nie rozróżnia czerwonego i zielonego</td><td>recesywna <b>sprzężona z płcią</b> (X)</td></tr>
+<tr><td><b>Zespół Downa</b></td><td>niepełnosprawność intelektualna, niski wzrost, wady serca</td><td><b>zaburzenie chromosomowe</b>: trzy chromosomy 21 (47 chromosomów); ryzyko rośnie z <b>wiekiem matki</b></td></tr>
+</table></div>
+<p><b>Mukowiscydoza w krzyżówce:</b> oboje rodzice nosiciele (Mm × Mm) → chore dziecko (mm) <b>25%</b>. Tylko jeden rodzic nosiciel (Mm × MM) → <b>0%</b> chorych.</p>
+<p><b>Krwinki czerwone</b> człowieka nie mają jądra, więc nie mają chromosomów – nie nadają się do badania chromosomów.</p>
+<p><b>Badania prenatalne</b> (przed urodzeniem): badanie krwi matki, <b>USG</b>, <b>amniopunkcja</b> (pobranie płynu owodniowego – najdokładniejsza, ale niesie ryzyko poronienia). Osoby, które podejrzewają u siebie chorobę genetyczną, idą do <b>poradni genetycznej</b>.</p>
+
+<h2>12. Na sprawdzianie</h2>
+<ul>
+<li><b>Czytaj polecenie dwa razy.</b> Podkreśl, co masz zrobić: „podaj nazwę”, „wybierz dwie”, „uzasadnij”.</li>
+<li>Pytają o <b>nazwę</b>? Pisz nazwę. Pytają o <b>procent</b>? Podaj liczbę z %.</li>
+<li>„Uzasadnij” = pełne zdanie z „ponieważ”: przyczyna → skutek.</li>
+<li>Przy krzyżówce zawsze rysuj tabelę – nawet jak wynik znasz na pamięć.</li>
+<li><b>Wypełnij każde pole</b>, a na końcu przejrzyj cały test jeszcze raz.</li>
+</ul>`});
+
+/* ---------------- TEST ---------------- */
+TESTS.unshift({id:"bio-gen-t1",grade:{o:"4+",pct:89,pts:"66/74"},feedback:"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do testu z genetyki (7 grudnia)</h2>\n  <div class=\"big\">\n    <div><b>4+</b><span>ocena według statutu</span></div>\n    <div><b>66 / 74 p.</b><span>wynik (89%)</span></div>\n    <div><b>62 / 66 p.</b><span>zadania zamknięte – bardzo dobrze</span></div>\n    <div><b>4 / 8 p.</b><span>zadania otwarte – tu uciekły punkty</span></div>\n  </div>\n  <p><b>Zadania zamknięte umiesz prawie bezbłędnie.</b> Bez błędu zrobiłeś podziały komórkowe, wszystkie pojęcia (gen, genom, allel, genotyp, fenotyp, homo- i heterozygota, kariotyp), krzyżówki, dziedziczenie płci, hemofilię i daltonizm, grupy krwi i czynnik Rh. To jest najważniejsza część działu.</p>\n\n  <h3>1. Zadania otwarte: wpisywanie „asd sad sdf”, żeby było więcej słów, nie działa</h3>\n  <div class=\"must\"><b>Za śmieciowe litery jest zero punktów, a nauczyciel na sprawdzianie od razu to widzi.</b>Test skończyłeś w 19 minut z 40. Zostało Ci 20 minut, żeby spokojnie napisać pełne zdania. Na sprawdzianie wykorzystaj ten czas. Wypełnij każde pole prawdziwą odpowiedzią i przejrzyj test jeszcze raz.</div>\n  <ul>\n    <li><span class=\"ok\">20a – 2/2.</span> Dobrze: ojciec ma IᴬIᴮ, a dziecko z grupą 0 musi mieć ii. Na sprawdzianie dopisz jeszcze: „dziecko dostaje jeden allel od każdego rodzica, a ojciec nie ma allelu i”.</li>\n    <li><span class=\"bad\">20b – 0/2.</span> „Zawarte w genach” to za mało. <b>Wzór:</b> Gen hemofilii leży na chromosomie X. Mężczyzna ma tylko jeden chromosom X, więc jeden wadliwy allel wystarczy, żeby chorował (XʰY). Kobieta ma dwa X, więc choruje tylko wtedy, gdy oba są wadliwe. Z jednym wadliwym jest nosicielką.</li>\n    <li><span class=\"bad\">20c – 1/2.</span> Rodzice <b>Mm i Mm</b> – dobrze. Ale chore dziecko to <b>mm</b> (nie MM – MM jest zdrowe), a szansa na chore dziecko to <b>25%</b> (nie 50%). Narysuj tabelę: MM, Mm, Mm, <b>mm</b> – tylko 1 kratka z 4.</li>\n    <li><span class=\"bad\">20d – 0/1.</span> <b>Krwinki czerwone człowieka nie mają jądra komórkowego</b>, a chromosomy są w jądrze. To było w „Sposobie na zadania” na str. 50.</li>\n    <li><span class=\"ok\">20e – 1/1.</span> Dobrze: im starsza matka, tym większe ryzyko.</li>\n  </ul>\n\n  <h3>2. Gdzie uciekły punkty w zadaniach zamkniętych</h3>\n  <ul>\n    <li><span class=\"bad\">Zad. 4:</span> wpisałeś „T A C G G T” – <b>zgubiłeś ostatnią literę</b> (powinno być T A C G G T <b>A</b>). Druga nić musi mieć tyle samo liter co pierwsza – policz je.</li>\n    <li><span class=\"bad\">Zad. 5:</span> B to <b>centromer</b> (miejsce połączenia dwóch chromatyd), nie nukleotyd. Nukleotydu na chromosomie nie widać – jest za mały.</li>\n    <li><span class=\"bad\">Zad. 18:</span> fenyloketonuria to choroba <b>recesywna</b>, nie sprzężona z płcią. Sprzężone z płcią (z chromosomem X) są tylko <b>hemofilia i daltonizm</b>.</li>\n    <li><span class=\"bad\">Zad. 19:</span> jeden podpunkt został <b>pusty</b> (0 p.). Odpowiedź: czynnikiem mutagennym <b>nie jest</b> dieta bogata w błonnik i świeże produkty – ona pomaga zapobiegać nowotworom.</li>\n  </ul>\n\n  <h3>3. Do powtórki dziś wieczorem (10 minut)</h3>\n  <div class=\"rule\"><b>Sprzężone z płcią = tylko hemofilia i daltonizm.</b> Mukowiscydoza, fenyloketonuria, albinizm – recesywne zwykłe. Huntington – dominująca. Zespół Downa – zaburzenie chromosomowe (47 chromosomów).</div>\n  <div class=\"rule\"><b>Chromosom:</b> chromatyda = połówka (jedna cząsteczka DNA), centromer = miejsce połączenia chromatyd, ramiona = odcinki nad i pod centromerem.</div>\n  <div class=\"rule\"><b>Mukowiscydoza:</b> zdrowi rodzice nosiciele Mm × Mm → chore dziecko <b>mm</b>, szansa <b>25%</b>. Jeden nosiciel Mm × MM → <b>0%</b>.</div>\n  <div class=\"rule\"><b>Dlaczego chorują mężczyźni:</b> jeden X → jeden wadliwy allel wystarczy. Kobieta: dwa X → musi mieć dwa wadliwe; z jednym jest nosicielką.</div>\n  <p><b>Na sprawdzianie:</b> każda odpowiedź otwarta to pełne zdanie z „ponieważ”. Wypełnij każde pole, a na końcu przejrzyj cały test jeszcze raz – masz na to dużo czasu.</p>\n</section>",subject:"Biologia",added:"2026-12-07",minutes:40,requireOpen:true,
+ title:"Genetyka – test jak sprawdzian",
+ sub:"Dział I z podręcznika (rozdziały 1–8) · 40 minut · zadania zamknięte i krótkie otwarte",
+ tasks:[
+ {section:"Genetyka, DNA, chromosomy",q:"Dopasuj do opisów zastosowań genetyki nazwy dziedzin.",type:"select",max:4,
+  options:["medycyna","kryminalistyka","astrologia","archeologia","hodowla i uprawa roślin"],
+  rows:[{label:"Badanie DNA ludzi żyjących przed wiekami.",answer:"archeologia"},
+        {label:"Ustalanie tożsamości sprawców przestępstw.",answer:"kryminalistyka"},
+        {label:"Diagnozowanie chorób uwarunkowanych genetycznie.",answer:"medycyna"},
+        {label:"Otrzymanie pszenżyta przez skrzyżowanie pszenicy i żyta.",answer:"hodowla i uprawa roślin"}],
+  msg:"Archeologia – DNA sprzed wieków, kryminalistyka – sprawcy, medycyna – choroby, hodowla – krzyżowanie roślin i zwierząt. <b>Astrologia</b> nie jest nauką."},
+ {q:"Określ, czy podana cecha człowieka jest dziedziczna, czy niedziedziczna.",type:"select",max:4,
+  options:["dziedziczna","niedziedziczna"],
+  rows:[{label:"blizna po skaleczeniu",answer:"niedziedziczna"},{label:"kolor oczu",answer:"dziedziczna"},
+        {label:"umiejętność czytania",answer:"niedziedziczna"},{label:"umiejętność zwijania języka w rurkę",answer:"dziedziczna"}],
+  msg:"Cechy <b>niedziedziczne</b> nabywamy w życiu pod wpływem środowiska i nie przekazujemy ich dzieciom."},
+ {q:"Na rysunku przedstawiono nukleotyd DNA. Podaj, co oznaczono literami X, Y i Z.",type:"choice",mode:"each",max:3,
+  pre:BIO_SVG_NUKLEOTYD,
+  options:OPT("reszta kwasu fosforowego","deoksyryboza","zasada azotowa","reszta kwasu azotowego"),
+  rows:[{label:"X (kółko)",answer:"a"},{label:"Y (pięciokąt)",answer:"b"},{label:"Z (prostokąt)",answer:"c"}],
+  msg:"Nukleotyd = <b>reszta kwasu fosforowego</b> (kółko) + cukier <b>deoksyryboza</b> (pięciokąt) + <b>zasada azotowa</b> (prostokąt)."},
+ {q:"Zgodnie z regułą komplementarności zasad wpisz sekwencję drugiej nici DNA (same litery).",type:"fill",mode:"each",max:2,
+  html:"Nić 1: A T G C C A T → nić 2: {{0}}<br>Nić 1: G G A T C → nić 2: {{1}}",
+  blanks:[{accept:["=TACGGTA"],w:160},{accept:["=CCTAG"],w:140}],
+  msg:"A łączy się z <b>T</b>, C łączy się z <b>G</b>. Odpowiedzi: TACGGTA oraz CCTAG."},
+ {q:"Na rysunku przedstawiono chromosom. Podaj nazwy elementów oznaczonych literami A, B i C.",type:"select",max:3,
+  pre:BIO_SVG_CHROMOSOM,
+  options:["ramię chromosomu","centromer","chromatyda","nukleotyd"],
+  rows:[{label:"A",answer:"ramię chromosomu"},{label:"B",answer:"centromer"},{label:"C",answer:"chromatyda"}],
+  msg:"<b>Centromer</b> – miejsce połączenia chromatyd. <b>Chromatyda</b> – połówka chromosomu (jedna cząsteczka DNA). <b>Ramiona</b> – odcinki nad i pod centromerem."},
+ {q:"Oceń prawdziwość zdań o DNA, chromosomach i podziałach. Zaznacz P lub F.",type:"pf",mode:"each",max:8,
+  rows:[{t:"Gen to odcinek DNA, który zawiera informację o budowie białka.",answer:"P"},
+        {t:"Replikacja DNA zachodzi po zakończeniu podziału komórki.",answer:"F"},
+        {t:"Po replikacji chromosom zawiera dwie cząsteczki DNA.",answer:"P"},
+        {t:"Chromatyna to nici DNA nawinięte na białka.",answer:"P"},
+        {t:"W gamecie znajdują się chromosomy homologiczne.",answer:"F"},
+        {t:"U gatunku, którego diploidalna liczba chromosomów wynosi 18, gamety mają również 18 chromosomów.",answer:"F"},
+        {t:"Rozdział chromosomów homologicznych do komórek potomnych podczas mejozy jest losowy.",answer:"P"},
+        {t:"Dla niektórych organizmów mitoza jest sposobem rozmnażania.",answer:"P"}],
+  msg:"Replikacja jest <b>przed</b> podziałem. Gameta ma po jednym chromosomie z każdej pary, czyli <b>nie ma</b> par homologicznych, i ma <b>połowę</b> chromosomów (18 → 9). Ameba rozmnaża się przez mitozę."},
+ {q:"Uzupełnij liczby dotyczące człowieka (wpisz same liczby).",type:"fill",mode:"each",max:3,
+  html:"Komórka skóry (somatyczna) ma {{0}} chromosomów. Plemnik ma {{1}} chromosomy. Kariotyp człowieka obejmuje {{2}} pary chromosomów autosomalnych i jedną parę chromosomów płci.",
+  blanks:[{accept:["=46"],w:70},{accept:["=23"],w:70},{accept:["=22"],w:70}],
+  msg:"46 (2n) w komórkach ciała, 23 (n) w gametach, 22 pary autosomów + 1 para chromosomów płci."},
+ {section:"Podziały komórkowe",q:"Przyporządkuj każdą informację do właściwego podziału: mitoza, mejoza albo oba.",type:"select",max:6,
+  options:["mitoza","mejoza","oba podziały"],
+  rows:[{label:"Powstają dwie komórki potomne.",answer:"mitoza"},
+        {label:"Powstają cztery komórki potomne.",answer:"mejoza"},
+        {label:"Komórki potomne mają o połowę mniej chromosomów niż komórka macierzysta.",answer:"mejoza"},
+        {label:"Służy do wytwarzania gamet.",answer:"mejoza"},
+        {label:"Umożliwia gojenie się ran i wzrost organizmu.",answer:"mitoza"},
+        {label:"Przed podziałem następuje replikacja DNA.",answer:"oba podziały"}],
+  msg:"Mitoza: 2 komórki, ta sama liczba chromosomów, komórki ciała (wzrost, gojenie ran). Mejoza: 2 podziały, 4 komórki, połowa chromosomów, gamety. Replikacja jest przed <b>obydwoma</b>."},
+ {section:"Dziedziczenie cech",q:"Przyporządkuj pojęciom odpowiednie definicje.",type:"select",max:5,scale:[[9,5],[8,4],[7,3],[5,2],[3,1]],
+  options:["gen","genom","nukleotyd","allel","genotyp","fenotyp","homozygota","heterozygota","kariotyp"],
+  rows:[{label:"Odcinek DNA zawierający informację o danej cesze organizmu.",answer:"gen"},
+        {label:"Kompletny zapis informacji genetycznej danego organizmu.",answer:"genom"},
+        {label:"Podstawowa jednostka budująca DNA.",answer:"nukleotyd"},
+        {label:"Jedna z wersji genu.",answer:"allel"},
+        {label:"Zapis alleli danego genu, np. Aa.",answer:"genotyp"},
+        {label:"Możliwe do zaobserwowania cechy organizmu.",answer:"fenotyp"},
+        {label:"Organizm, który ma dwa identyczne allele danego genu.",answer:"homozygota"},
+        {label:"Organizm, który ma dwa różne allele danego genu.",answer:"heterozygota"},
+        {label:"Kompletny zestaw chromosomów charakterystyczny dla gatunku.",answer:"kariotyp"}],
+  msg:"9 dobrze = 5 p., 8 = 4 p., 7 = 3 p., 5–6 = 2 p., 3–4 = 1 p. Najczęściej mylone: <b>genotyp</b> (zapis liter) i <b>fenotyp</b> (to, co widać), <b>genom</b> (cała informacja) i <b>kariotyp</b> (zestaw chromosomów)."},
+ {q:"Wybierz zapis genotypu opisanego organizmu.",type:"choice",mode:"each",max:3,options:["AA","Aa","aa"],
+  rows:[{label:"Organizm z dwoma allelami dominującymi danego genu",answer:"AA"},
+        {label:"Organizm z jednym allelem dominującym i jednym recesywnym",answer:"Aa"},
+        {label:"Organizm z dwoma allelami recesywnymi danego genu",answer:"aa"}],
+  msg:"Homozygota dominująca AA, heterozygota Aa, homozygota recesywna aa."},
+ {q:"Zaznacz wszystkie genotypy heterozygot (i tylko je).",type:"multi",max:1,
+  items:[{t:"BB"},{t:"XᴴXʰ",c:1},{t:"cc"},{t:"Iᴬi",c:1},{t:"Aa",c:1},{t:"IᴮIᴮ"},{t:"Mm",c:1}],
+  msg:"Heterozygota ma <b>dwa różne</b> allele: XᴴXʰ, Iᴬi, Aa, Mm. Punkt tylko za komplet."},
+ {q:"Odstające uszy są cechą dominującą (U), a przylegające – recesywną (u). Mama ma przylegające uszy, tata odstające, a ich dziecko – przylegające. Wybierz poprawne genotypy.",type:"choice",mode:"each",max:1,
+  rows:[{label:"",answer:"d",options:OPT("mama UU, tata uu, dziecko UU","mama Uu, tata Uu, dziecko uu","mama Uu, tata uu, dziecko Uu","mama uu, tata Uu, dziecko uu")}],
+  msg:"Mama z cechą recesywną = <b>uu</b>. Dziecko z przylegającymi uszami = <b>uu</b>, więc tata też musiał dać allel u: tata <b>Uu</b>."},
+ {q:"Oblicz prawdopodobieństwo (wpisz liczbę w procentach, np. 75). Piegi to cecha dominująca (A), brak piegów – recesywna (a).",type:"fill",mode:"each",max:3,
+  html:"a) Oboje rodzice mają piegi i są heterozygotami (Aa × Aa). Dziecko bez piegów: {{0}} %<br>b) Matka Aa, ojciec bez piegów (aa). Dziecko bez piegów: {{1}} %<br>c) Matka AA, ojciec aa. Dziecko bez piegów: {{2}} %",
+  blanks:[{accept:["=25"],w:60},{accept:["=50"],w:60},{accept:["=0"],w:60}],
+  msg:"a) AA, Aa, Aa, <b>aa</b> → 1 z 4 = 25%. b) Aa, Aa, aa, aa → 50%. c) wszystkie dzieci Aa → 0%."},
+ {section:"Płeć, cechy sprzężone z płcią, grupy krwi",q:"Dziedziczenie płci – wybierz poprawne odpowiedzi.",type:"choice",mode:"each",max:2,
+  rows:[{label:"Urodził się chłopiec. Jakie chromosomy płci miały gamety rodziców?",answer:"d",options:OPT("plemnik Y, komórka jajowa Y","plemnik X, komórka jajowa Y","plemnik X, komórka jajowa X","plemnik Y, komórka jajowa X")},
+        {label:"O płci dziecka decyduje:",answer:"b",options:OPT("komórka jajowa","plemnik","wiek matki","obie gamety po równo")}],
+  msg:"Komórka jajowa ma zawsze <b>X</b>. Plemnik z <b>Y</b> → chłopiec (XY), plemnik z X → dziewczynka (XX). Dlatego decyduje <b>plemnik</b>."},
+ {q:"Hemofilia i daltonizm – wybierz poprawne odpowiedzi.",type:"choice",mode:"each",max:3,pre:BIO_KRZ_HEMO,
+  rows:[{label:"Która krzyżówka (A–D) przedstawia w prawidłowy sposób dziedziczenie hemofilii?",answer:"b",options:OPT("A","B","C","D")},
+        {label:"Matka XᴰXᵈ i ojciec XᵈY. Wszystkie możliwe genotypy dzieci to:",answer:"b",options:OPT("XᴰXᴰ, XᵈXᵈ, XᴰY, XᵈY","XᴰXᵈ, XᵈXᵈ, XᴰY, XᵈY","XᵈXᵈ, XᴰY, XᵈY","XᴰXᴰ, XᵈXᵈ, XᴰY")},
+        {label:"Matka jest nosicielką daltonizmu (XᴰXᵈ), ojciec widzi barwy prawidłowo (XᴰY). Daltonistą może być:",answer:"b",options:OPT("tylko córka","tylko syn","córka i syn","żadne dziecko")}],
+  msg:"Na chromosomie <b>Y nie zapisuje się allelu</b> – dlatego tylko krzyżówka B jest poprawna. Matka XᴰXᵈ daje Xᴰ lub Xᵈ, ojciec XᵈY daje Xᵈ lub Y. Przy matce nosicielce i zdrowym ojcu chory może być tylko syn (XᵈY)."},
+ {q:"Wybierz grupę krwi dla podanego genotypu.",type:"select",max:4,options:["A","B","AB","0"],
+  rows:[{label:"IᴬIᴮ",answer:"AB"},{label:"IᴬIᴬ",answer:"A"},{label:"Iᴮi",answer:"B"},{label:"ii",answer:"0"}],
+  msg:"Iᴬ i Iᴮ dominują nad i. IᴬIᴮ = AB, ii = 0."},
+ {q:"Czynnik Rh – wybierz poprawne odpowiedzi.",type:"choice",mode:"each",max:2,
+  rows:[{label:"Które genotypy rodziców mogą być przyczyną konfliktu serologicznego?",answer:"b",options:OPT("matka Rr, ojciec Rr","matka rr, ojciec RR","matka Rr, ojciec rr","matka RR, ojciec Rr")},
+        {label:"Osoba z grupą krwi Rh− ma genotyp:",answer:"c",options:OPT("RR","Rr","rr","RR lub Rr")}],
+  msg:"Konflikt: matka <b>Rh− (rr)</b>, dziecko Rh+ po ojcu (RR lub Rr). Rh− to zawsze <b>rr</b> (brak antygenu D)."},
+ {section:"Mutacje i choroby genetyczne",q:"Przyporządkuj chorobom sposób ich dziedziczenia.",type:"select",max:5,
+  options:["choroba recesywna","choroba dominująca","choroba recesywna sprzężona z płcią","choroba dominująca sprzężona z płcią","zaburzenie chromosomowe"],
+  rows:[{label:"Mukowiscydoza",answer:"choroba recesywna"},{label:"Hemofilia",answer:"choroba recesywna sprzężona z płcią"},
+        {label:"Choroba Huntingtona",answer:"choroba dominująca"},{label:"Fenyloketonuria",answer:"choroba recesywna"},
+        {label:"Zespół Downa",answer:"zaburzenie chromosomowe"}],
+  msg:"Mukowiscydoza i fenyloketonuria – recesywne; hemofilia (i daltonizm) – recesywne sprzężone z płcią; Huntington – dominująca; zespół Downa – dodatkowy chromosom 21."},
+ {q:"Mutacje – wybierz poprawne odpowiedzi.",type:"choice",mode:"each",max:4,
+  rows:[{label:"Mutacja to:",answer:"c",options:OPT("każda cecha nabyta w czasie życia","podział komórki na cztery komórki potomne","nagła, trwała zmiana w materiale genetycznym komórki","połączenie plemnika z komórką jajową")},
+        {label:"Który czynnik NIE jest czynnikiem mutagennym?",answer:"c",options:OPT("promieniowanie UV","toksyny grzybów pleśniowych","dieta bogata w błonnik i świeże produkty","wirus HPV")},
+        {label:"Mutacja genowa (punktowa) polega na:",answer:"a",options:OPT("zmianie kolejności nukleotydów w genie","utracie całego chromosomu","podwojeniu liczby chromosomów","zmianie grupy krwi pod wpływem diety")},
+        {label:"U dzieci chorych na fenyloketonurię stosuje się dietę pozbawioną wybranych:",answer:"a",options:OPT("białek","cukrów","tłuszczów","witamin")}],
+  msg:"Czynniki mutagenne: UV, promieniowanie X, dym tytoniowy, toksyny pleśni, wirusy (HPV). Dieta z błonnikiem i ruch pomagają <b>zapobiegać</b> nowotworom. Fenyloketonuria: dieta bez określonych <b>białek</b> chroni układ nerwowy."},
+ {section:"Zadania otwarte",sectionNote:"Pisz pełnymi zdaniami: przyczyna → skutek. Użyj słowa „ponieważ”.",q:"Odpowiedz na pytania.",type:"open",parts:[
+  {label:"a) Rozstrzygnij, czy mężczyzna z grupą krwi AB może być ojcem dziecka z grupą krwi 0. Uzasadnij odpowiedź.",max:2,minWords:10,
+   model:"Nie może. Grupa 0 to genotyp ii – dziecko musi dostać allel i od każdego z rodziców. Mężczyzna z grupą AB ma genotyp IᴬIᴮ i nie ma allelu i."},
+  {label:"b) Wyjaśnij, dlaczego na hemofilię chorują głównie mężczyźni.",max:2,minWords:10,
+   model:"Allel hemofilii leży na chromosomie X. Mężczyzna ma tylko jeden chromosom X, więc jeden wadliwy allel wystarczy, żeby chorował (XʰY). Kobieta ma dwa chromosomy X – choruje tylko wtedy, gdy oba mają wadliwy allel; z jednym jest nosicielką."},
+  {label:"c) Zdrowi rodzice mają dziecko chore na mukowiscydozę (choroba recesywna, allele M i m). Podaj genotypy obojga rodziców i chorego dziecka oraz prawdopodobieństwo, że ich kolejne dziecko będzie chore.",max:2,minWords:8,
+   model:"Matka Mm, ojciec Mm (oboje nosiciele), chore dziecko mm. Krzyżówka Mm × Mm: MM, Mm, Mm, mm → prawdopodobieństwo chorego dziecka 25%."},
+  {label:"d) Wyjaśnij, dlaczego do badania chromosomów nie można pobrać od pacjenta krwinek czerwonych.",max:1,minWords:6,
+   model:"Krwinki czerwone człowieka nie mają jądra komórkowego, a chromosomy znajdują się w jądrze."},
+  {label:"e) Ryzyko urodzenia dziecka z zespołem Downa w zależności od wieku matki podano w tabeli powyżej zadania. Sformułuj wniosek na podstawie tych danych.",max:1,minWords:6,
+   model:"Im starsza matka, tym większe ryzyko urodzenia dziecka z zespołem Downa (od 1/1925 w wieku 20 lat do 1/12 w wieku 50 lat)."}
+ ],pre:BIO_DOWN}
+ ]});
+
+/* Biologia – mini-test powtórkowy z błędów testu bio-gen-t1 (7.12.2026) */
+TESTS.unshift({id:"bio-gen-t2",grade:{o:"5−",pct:91,pts:"20/22"},feedback:"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do mini-testu (7 grudnia wieczorem)</h2>\n  <div class=\"big\">\n    <div><b>5−</b><span>ocena według statutu</span></div>\n    <div><b>20 / 22 p.</b><span>wynik (91%)</span></div>\n    <div><b>18 / 19 p.</b><span>zadania zamknięte</span></div>\n    <div><b>2 / 3 p.</b><span>zadania otwarte</span></div>\n  </div>\n  <p><b>Duża poprawa.</b> Chromatyda i centromer, druga nić DNA (wszystkie 8 liter), cała mukowiscydoza (Mm × Mm, chore dziecko mm, 25%, przy jednym nosicielu 0%) i krwinki czerwone są już dobrze.</p>\n\n  <h3>1. Jeszcze raz: przypadkowe litery na końcu odpowiedzi</h3>\n  <div class=\"must\"><b>W obu odpowiedziach otwartych znowu są przypadkowe litery („dsd sad sadd…”).</b>Na sprawdzianie nauczyciel tego nie przepuści. Zamiast tego dopisz jedno zdanie z „ponieważ”. Mini-test zrobiłeś w niecałe 5 minut z 12, więc czas na to był.</div>\n  <ul>\n    <li><span class=\"bad\">6a – 1/2.</span> Dobrze: mężczyzna ma jeden X, a kobieta dwa. Brakuje drugiej części, czyli <b>co z tego wynika</b>. <b>Wzór:</b> Allel daltonizmu leży na chromosomie X. Mężczyzna ma tylko jeden X, więc <b>jeden wadliwy allel wystarczy</b>, żeby był daltonistą. Kobieta musi mieć wadliwy allel na <b>obu</b> chromosomach X, a z jednym jest tylko nosicielką.</li>\n    <li><span class=\"ok\">6b – 1/1.</span> Dobrze: krwinka czerwona nie ma jądra. Pełne zdanie: „…a chromosomy znajdują się w jądrze komórkowym”.</li>\n  </ul>\n\n  <h3>2. Jedyny błąd w zadaniach zamkniętych</h3>\n  <p><span class=\"bad\">Zad. 1:</span> mukowiscydozę zaznaczyłeś jako sprzężoną z płcią. W poprzednim teście tak samo pomyliła się fenyloketonuria. To ten sam błąd: za dużo chorób uznajesz za sprzężone z płcią.</p>\n  <div class=\"rule\"><b>Sprzężone z płcią są tylko dwie: hemofilia i daltonizm</b> (obie „h” i „d” – coś z <b>krwią</b> i z <b>oczami</b>). Wszystkie inne (mukowiscydoza, fenyloketonuria, albinizm) to zwykłe recesywne. Huntington – dominująca. Zespół Downa – zaburzenie chromosomowe.</div>\n</section>",subject:"Biologia",added:"2026-12-07",minutes:12,requireOpen:true,
+ title:"Genetyka – mini-test z błędów (przed sprawdzianem)",
+ sub:"Tylko to, co nie wyszło w teście: choroby, chromosom, mukowiscydoza, hemofilia i daltonizm, krwinki czerwone · 12 minut",
+ tasks:[
+ {q:"Przyporządkuj chorobom sposób dziedziczenia.",type:"select",max:6,
+  options:["choroba recesywna","choroba dominująca","choroba recesywna sprzężona z płcią","zaburzenie chromosomowe"],
+  rows:[{label:"Daltonizm",answer:"choroba recesywna sprzężona z płcią"},{label:"Fenyloketonuria",answer:"choroba recesywna"},
+        {label:"Hemofilia",answer:"choroba recesywna sprzężona z płcią"},{label:"Albinizm",answer:"choroba recesywna"},
+        {label:"Mukowiscydoza",answer:"choroba recesywna"},{label:"Zespół Downa",answer:"zaburzenie chromosomowe"}],
+  msg:"Sprzężone z płcią są <b>tylko hemofilia i daltonizm</b>. Fenyloketonuria, mukowiscydoza i albinizm to zwykłe choroby recesywne. Zespół Downa to zaburzenie chromosomowe."},
+ {q:"Uzupełnij zdania nazwami elementów chromosomu.",type:"fill",mode:"each",max:2,
+  html:"Połówka chromosomu, która zawiera jedną cząsteczkę DNA, to {{0}}. Miejsce połączenia dwóch chromatyd to {{1}}.",
+  blanks:[{accept:["chromatyd"],w:140},{accept:["centromer"],w:140}],
+  msg:"Chromatyda to połówka chromosomu. Centromer to miejsce, w którym chromatydy są połączone."},
+ {q:"Wpisz sekwencję drugiej nici DNA. Policz litery – musi być ich tyle samo co w pierwszej nici (8).",type:"fill",mode:"each",max:1,
+  html:"Nić 1: G C A T T A C G → nić 2: {{0}}",blanks:[{accept:["=CGTAATGC"],w:180}],
+  msg:"A–T, C–G. Odpowiedź: C G T A A T G C (8 liter)."},
+ {q:"Mukowiscydoza jest chorobą recesywną (M – allel prawidłowy, m – allel choroby). Uzupełnij.",type:"fill",mode:"each",max:5,
+  html:"Zdrowi rodzice mają dziecko chore na mukowiscydozę. Genotyp matki: {{0}}, genotyp ojca: {{1}}, genotyp chorego dziecka: {{2}}. Szansa, że ich kolejne dziecko będzie chore: {{3}}.<br>Gdyby tylko jeden rodzic był nosicielem (Mm × MM), szansa na chore dziecko wynosi: {{4}}.",
+  blanks:[{kind:"select",answer:"Mm",options:[{v:"MM",t:"MM"},{v:"Mm",t:"Mm"},{v:"mm",t:"mm"}]},
+          {kind:"select",answer:"Mm",options:[{v:"MM",t:"MM"},{v:"Mm",t:"Mm"},{v:"mm",t:"mm"}]},
+          {kind:"select",answer:"mm",options:[{v:"MM",t:"MM"},{v:"Mm",t:"Mm"},{v:"mm",t:"mm"}]},
+          {kind:"select",answer:"25",options:[{v:"0",t:"0%"},{v:"25",t:"25%"},{v:"50",t:"50%"},{v:"75",t:"75%"},{v:"100",t:"100%"}]},
+          {kind:"select",answer:"0",options:[{v:"0",t:"0%"},{v:"25",t:"25%"},{v:"50",t:"50%"},{v:"75",t:"75%"},{v:"100",t:"100%"}]}],
+  msg:"Zdrowi rodzice z chorym dzieckiem to nosiciele <b>Mm × Mm</b>. Krzyżówka: MM, Mm, Mm, <b>mm</b>, czyli chore jest 1 z 4 = <b>25%</b>. MM jest zdrowe! Mm × MM: każde dziecko dostaje M od rodzica MM, więc chorych jest <b>0%</b>."},
+ {q:"Oceń prawdziwość zdań. Zaznacz P lub F.",type:"pf",mode:"each",max:5,
+  rows:[{t:"Krwinki czerwone człowieka nie mają jądra komórkowego.",answer:"P"},
+        {t:"Do badania chromosomów najlepiej pobrać od pacjenta krwinki czerwone.",answer:"F"},
+        {t:"Chromosomy znajdują się w jądrze komórkowym.",answer:"P"},
+        {t:"Kobieta o genotypie XᴴXʰ choruje na hemofilię.",answer:"F"},
+        {t:"Mężczyzna o genotypie XʰY choruje na hemofilię.",answer:"P"}],
+  msg:"Krwinki czerwone nie mają jądra, więc nie mają chromosomów. XᴴXʰ to <b>nosicielka</b> – zdrowa. Mężczyźnie wystarczy jeden wadliwy allel, bo ma tylko jeden X."},
+ {section:"Zadania otwarte",sectionNote:"Pełne zdania z „ponieważ”. Za przypadkowe litery jest 0 p. – nauczyciel też tak policzy.",q:"Odpowiedz pełnymi zdaniami.",type:"open",parts:[
+  {label:"a) Wyjaśnij, dlaczego daltonistami częściej są mężczyźni niż kobiety.",max:2,minWords:15,
+   model:"Allel daltonizmu leży na chromosomie X. Mężczyzna ma tylko jeden chromosom X, więc jeden wadliwy allel wystarczy, żeby był daltonistą. Kobieta ma dwa chromosomy X i jest daltonistką tylko wtedy, gdy oba mają wadliwy allel; z jednym jest nosicielką."},
+  {label:"b) Wyjaśnij, dlaczego krwinka czerwona człowieka nie nadaje się do badania chromosomów.",max:1,minWords:8,
+   model:"Krwinka czerwona człowieka nie ma jądra komórkowego, a chromosomy znajdują się w jądrze."}
+ ]}
+ ]});
+
+/* Biologia – kopia przykładowego testu z działu Genetyka (Nowa Era, grupy A i B, po 21 p.) */
+const BOPT=(...a)=>a.map((t,i)=>({v:"ABCD"[i],t}));
+const BIO_DEF_A=`<ul class="list"><li>A. Odcinek DNA zawierający informację o danej cesze organizmu.</li><li>B. Podstawowa jednostka budująca DNA.</li><li>C. Kompletny zapis informacji genetycznej danego organizmu.</li><li>D. Struktura, która w niedzielącej się komórce zawiera jedną cząsteczkę DNA.</li></ul>`;
+const BIO_DEF_B=`<ul class="list"><li>A. Kompletny zapis informacji genetycznej danego organizmu.</li><li>B. Odcinek DNA zawierający informację o danej cesze organizmu.</li><li>C. Struktura, która w niedzielącej się komórce zawiera jedną cząsteczkę DNA.</li><li>D. Podstawowa jednostka budująca DNA.</li></ul>`;
+const BIO_DZ=`<ul class="list"><li>1. Choroba recesywna.</li><li>2. Choroba dominująca.</li><li>3. Choroba recesywna sprzężona z płcią.</li><li>4. Choroba dominująca sprzężona z płcią.</li></ul>`;
+const BIO_KARIO="Kariotyp kobiety obejmuje 22 pary chromosomów autosomalnych i jedną parę chromosomów płci XX, natomiast kariotyp mężczyzny – 22 pary chromosomów autosomalnych i jedną parę chromosomów płci XY. Komórka jajowa i plemnik w wyniku mejozy otrzymują 22 chromosomy autosomalne i jeden chromosom płci.";
+const GT=["AA","Aa","aa"];
+const GRUPY=["A","B","AB","0"];
+
+TESTS.unshift({id:"bio-gen-wzor-b",subject:"Biologia",added:"2026-12-07",minutes:20,
+ title:"Genetyka – przykładowy sprawdzian, grupa B",
+ sub:"Kopia testu od autorów podręcznika (grupa B) · 8 zadań · 21 p. · 20 minut",
+ tasks:[
+ {q:"Dopasuj do opisów zastosowań genetyki nazwy odpowiednich dziedzin naukowych.",type:"select",max:3,options:["medycyna","kryminalistyka","astrologia","archeologia"],
+  rows:[{label:"A. Diagnozowanie chorób uwarunkowanych genetycznie.",answer:"medycyna"},{label:"B. Badanie DNA ludzi żyjących przed wiekami.",answer:"archeologia"},{label:"C. Ustalanie tożsamości sprawców przestępstw.",answer:"kryminalistyka"}],
+  msg:"A – medycyna, B – archeologia, C – kryminalistyka. Astrologia nie jest nauką."},
+ {q:"Określ prawdziwość informacji. Zaznacz P, jeśli zdanie jest prawdziwe, lub F, jeśli jest fałszywe.",type:"pf",mode:"each",max:4,
+  rows:[{t:"Rozdział chromosomów homologicznych do komórek potomnych podczas mejozy jest losowy.",answer:"P"},{t:"Dla niektórych organizmów mitoza jest sposobem rozmnażania.",answer:"P"},
+        {t:"Dzięki podziałom mitotycznym nowo powstające komórki naskórka są identyczne.",answer:"P"},{t:"W gamecie znajdują się chromosomy homologiczne.",answer:"F"}],
+  msg:"Gameta ma po jednym chromosomie z każdej pary, więc nie ma chromosomów homologicznych."},
+ {q:"Podaj zapis genotypów opisanych organizmów.",type:"select",max:3,options:GT,
+  rows:[{label:"1. Organizm zawierający dwa allele dominujące danego genu.",answer:"AA"},{label:"2. Organizm zawierający jeden allel dominujący i jeden allel recesywny danego genu.",answer:"Aa"},{label:"3. Organizm zawierający dwa allele recesywne danego genu.",answer:"aa"}],
+  msg:"AA – homozygota dominująca, Aa – heterozygota, aa – homozygota recesywna. Na kartce pisz wielką i małą literę wyraźnie."},
+ {q:"Przyporządkuj pojęciom (1–3) odpowiednie definicje (A–D).",type:"select",max:3,options:["A","B","C","D"],pre:BIO_DEF_B,
+  rows:[{label:"1. Nukleotyd.",answer:"D"},{label:"2. Genom.",answer:"A"},{label:"3. Gen.",answer:"B"}],
+  msg:"Nukleotyd – D, genom – A, gen – B. Definicja C (jedna cząsteczka DNA w niedzielącej się komórce) to chromosom – jest zbędna."},
+ {q:"Gen warunkujący odstające uszy jest dominujący (U). Gen warunkujący przylegające uszy jest recesywny (u). Mama o przylegających uszach i tata o odstających uszach mają dziecko o uszach przylegających. Zaznacz punkt, w którym poprawnie zapisano genotypy mamy, taty i dziecka.",type:"choice",mode:"each",max:1,
+  rows:[{label:"",answer:"A",options:BOPT("Mama – uu, tata – Uu, dziecko – uu.","Mama – Uu, tata – uu, dziecko – Uu.","Mama – Uu, tata – Uu, dziecko – uu.","Mama – UU, tata – uu, dziecko – UU.")}],
+  msg:"Mama z cechą recesywną to uu, dziecko też uu, więc tata musiał mieć allel u: Uu. Odpowiedź A."},
+ {q:"Przeczytaj tekst, a następnie odpowiedz na pytanie: Jaki był zestaw chromosomów płci komórki jajowej i plemnika, jeśli po ich połączeniu urodziła się dziewczynka?",type:"choice",mode:"each",max:1,pre:`<p>${BIO_KARIO}</p>`,
+  rows:[{label:"",answer:"C",options:BOPT("Plemnik – Y, komórka jajowa – Y.","Plemnik – X, komórka jajowa – Y.","Plemnik – X, komórka jajowa – X.","Plemnik – Y, komórka jajowa – X.")}],
+  msg:"Dziewczynka to XX: komórka jajowa X i plemnik X. Odpowiedź C."},
+ {q:"Wpisz przy genotypach odpowiednie grupy krwi (A, B, AB albo 0).",type:"fill",mode:"each",max:3,
+  html:"1. Iᴬi⁰ – grupa krwi {{0}}<br>2. Iᴮi⁰ – grupa krwi {{1}}<br>3. i⁰i⁰ – grupa krwi {{2}}",
+  blanks:[{accept:["=A"],w:60},{accept:["=B"],w:60},{accept:["=0","=O"],w:60}],
+  msg:"i⁰ to ten sam allel recesywny co „i” w podręczniku. Iᴬi⁰ – A, Iᴮi⁰ – B, i⁰i⁰ – 0."},
+ {q:"Przyporządkuj chorobom genetycznym (A–C) sposoby ich dziedziczenia (1–4).",type:"select",max:3,options:["1","2","3","4"],pre:BIO_DZ,
+  rows:[{label:"A. Choroba Huntingtona.",answer:"2"},{label:"B. Hemofilia.",answer:"3"},{label:"C. Mukowiscydoza.",answer:"1"}],
+  msg:"Huntington – dominująca (2), hemofilia – recesywna sprzężona z płcią (3), mukowiscydoza – recesywna (1)."}
+ ]});
+
+TESTS.unshift({id:"bio-gen-wzor-a",subject:"Biologia",added:"2026-12-07",minutes:20,
+ title:"Genetyka – przykładowy sprawdzian, grupa A",
+ sub:"Kopia testu od autorów podręcznika (grupa A) · 8 zadań · 21 p. · 20 minut",
+ tasks:[
+ {q:"Dopasuj do opisów zastosowań genetyki nazwy odpowiednich dziedzin naukowych.",type:"select",max:3,options:["medycyna","kryminalistyka","astrologia","archeologia"],
+  rows:[{label:"A. Badanie DNA ludzi żyjących przed wiekami.",answer:"archeologia"},{label:"B. Ustalanie tożsamości sprawców przestępstw.",answer:"kryminalistyka"},{label:"C. Diagnozowanie chorób uwarunkowanych genetycznie.",answer:"medycyna"}],
+  msg:"A – archeologia, B – kryminalistyka, C – medycyna. Astrologia nie jest nauką."},
+ {q:"Określ prawdziwość informacji. Zaznacz P, jeśli zdanie jest prawdziwe, lub F, jeśli jest fałszywe.",type:"pf",mode:"each",max:4,
+  rows:[{t:"Dla niektórych organizmów mitoza jest sposobem rozmnażania.",answer:"P"},{t:"W gamecie znajdują się chromosomy homologiczne.",answer:"F"},
+        {t:"Dzięki podziałom mitotycznym nowo powstające komórki naskórka są identyczne.",answer:"P"},{t:"Rozdział chromosomów homologicznych do komórek potomnych podczas mejozy jest losowy.",answer:"P"}],
+  msg:"Gameta ma po jednym chromosomie z każdej pary, więc nie ma chromosomów homologicznych."},
+ {q:"Podaj zapis genotypów opisanych organizmów.",type:"select",max:3,options:GT,
+  rows:[{label:"1. Organizm zawierający dwa allele dominujące danego genu.",answer:"AA"},{label:"2. Organizm zawierający dwa allele recesywne danego genu.",answer:"aa"},{label:"3. Organizm zawierający jeden allel dominujący i jeden allel recesywny danego genu.",answer:"Aa"}],
+  msg:"AA – homozygota dominująca, aa – homozygota recesywna, Aa – heterozygota. Na kartce pisz wielką i małą literę wyraźnie."},
+ {q:"Przyporządkuj pojęciom (1–3) odpowiednie definicje (A–D).",type:"select",max:3,options:["A","B","C","D"],pre:BIO_DEF_A,
+  rows:[{label:"1. Gen.",answer:"A"},{label:"2. Genom.",answer:"C"},{label:"3. Nukleotyd.",answer:"B"}],
+  msg:"Gen – A, genom – C, nukleotyd – B. Definicja D (jedna cząsteczka DNA w niedzielącej się komórce) to chromosom – jest zbędna."},
+ {q:"Gen warunkujący odstające uszy jest dominujący (U). Gen warunkujący przylegające uszy jest recesywny (u). Mama o przylegających uszach i tata o odstających uszach mają dziecko o uszach przylegających. Zaznacz punkt, w którym poprawnie zapisano genotypy mamy, taty i dziecka.",type:"choice",mode:"each",max:1,
+  rows:[{label:"",answer:"D",options:BOPT("Mama – UU, tata – uu, dziecko – UU.","Mama – Uu, tata – Uu, dziecko – uu.","Mama – Uu, tata – uu, dziecko – Uu.","Mama – uu, tata – Uu, dziecko – uu.")}],
+  msg:"Mama z cechą recesywną to uu, dziecko też uu, więc tata musiał mieć allel u: Uu. Odpowiedź D."},
+ {q:"Przeczytaj tekst, a następnie odpowiedz na pytanie: Jaki był zestaw chromosomów płci komórki jajowej i plemnika, jeśli po ich połączeniu urodził się chłopiec?",type:"choice",mode:"each",max:1,pre:`<p>${BIO_KARIO}</p>`,
+  rows:[{label:"",answer:"D",options:BOPT("Plemnik – Y, komórka jajowa – Y.","Plemnik – X, komórka jajowa – Y.","Plemnik – X, komórka jajowa – X.","Plemnik – Y, komórka jajowa – X.")}],
+  msg:"Chłopiec to XY: komórka jajowa zawsze daje X, plemnik daje Y. Odpowiedź D."},
+ {q:"Wpisz przy genotypach odpowiednie grupy krwi (A, B, AB albo 0).",type:"fill",mode:"each",max:3,
+  html:"1. IᴬIᴮ – grupa krwi {{0}}<br>2. IᴬIᴬ – grupa krwi {{1}}<br>3. IᴮIᴮ – grupa krwi {{2}}",
+  blanks:[{accept:["=AB"],w:60},{accept:["=A"],w:60},{accept:["=B"],w:60}],
+  msg:"IᴬIᴮ – AB, IᴬIᴬ – A, IᴮIᴮ – B."},
+ {q:"Przyporządkuj chorobom genetycznym (A–C) sposoby ich dziedziczenia (1–4).",type:"select",max:3,options:["1","2","3","4"],pre:BIO_DZ,
+  rows:[{label:"A. Mukowiscydoza.",answer:"1"},{label:"B. Hemofilia.",answer:"3"},{label:"C. Choroba Huntingtona.",answer:"2"}],
+  msg:"Mukowiscydoza – recesywna (1), hemofilia – recesywna sprzężona z płcią (3), Huntington – dominująca (2)."}
+ ]});
+
+/* pokazuj tylko grupy tego wątku */
+if(!GROUPS.some(g=>g.key==="Biologia")) GROUPS.push({key:"Biologia",label:"Biologia",desc:"Przygotowanie do sprawdzianów z biologii (klasa 8)."});
+if(typeof ONLY==="undefined"){var ONLY=["Biologia"];}
+GROUPS.splice(0,GROUPS.length,...GROUPS.filter(g=>ONLY.includes(g.key)));
+
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>(s||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+             del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const SKEY=id=>"testy_"+id, TKEY=id=>"testy_"+id+"_timer", AKEY=id=>"testy_"+id+"_attempts", HKEY=id=>"testy_"+id+"_hist";
+const isOpen=t=>t.type==="open";
+const taskMax=t=>isOpen(t)?t.parts.reduce((a,p)=>a+p.max,0):t.max;
+const sums=T=>{let c=0,o=0;T.tasks.forEach(t=>isOpen(t)?o+=taskMax(t):c+=taskMax(t));return{c,o,all:c+o};};
+const fmtDate=d=>{const [y,m,dd]=d.split("-");return `${+dd}.${m}.${y}`;};
+
+/* ---------------- ocena wg statutu szkoły (+/- w pasie 5 pp.) ---------------- */
+function gradeOf(p){if(p<=30)return"1";if(p<=35)return"2−";if(p<=45)return"2";if(p<=50)return"2+";if(p<=55)return"3−";if(p<=70)return"3";if(p<=75)return"3+";if(p<=80)return"4−";if(p<=84)return"4";if(p<=89)return"4+";if(p<=92)return"5−";if(p<=95)return"5+";return"6";}
+/* ---------------- hub ---------------- */
+function hub(){
+  document.title="Testy online";
+  const opened=store.get("testy_open")||{};
+  let h=`<header><h1>Testy online</h1><p>Kliknij nazwę, żeby rozwinąć listę testów. Najnowszy test jest na górze. Wynik wysyłasz tacie na WhatsApp po zakończeniu testu.</p></header>`;
+  GROUPS.forEach(g=>{
+    const list=TESTS.filter(t=>t.subject===g.key);
+    const mats=(typeof MATERIALS!=="undefined"?MATERIALS:[]).filter(m=>m.subject===g.key);
+    if(!list.length&&!mats.length)return;
+    const fresh=list.filter(t=>!t.grade&&!store.get(SKEY(t.id))&&!store.get(TKEY(t.id))).length;
+    h+=`<details class="grp${g.cert?" cert":""}" data-key="${g.key}"${opened[g.key]?" open":""}><summary><span class="gname">${esc(g.label)}</span>
+      <span class="gmeta">${fresh?`<span class="new">${fresh} do zrobienia</span>`:""}<span class="gcount">${list.length} ${list.length===1?"test":(list.length<5?"testy":"testów")}${mats.length?` + ${mats.length} do pobrania`:""}</span><span class="chev" aria-hidden="true">▾</span></span></summary>
+      ${g.desc?`<p class="gdesc">${g.desc}</p>`:""}<div class="cards">${mats.map(m=>`<a class="card mat${m.grade?" isdone":""}" href="#${m.id}">${m.grade?`<span class="grade${"123".includes(m.grade.o[0])?" low":""}"><small>ocena</small>${esc(m.grade.o)}</span>`:""}<div class="ctop"><span class="new mat${m.kind==="lekcja"?" lesson":""}">${m.kind||"zadanie do pobrania"}</span><span class="date">${fmtDate(m.added)}</span></div><b>${esc(m.title)}</b><span class="csub">${esc(m.sub)}</span></a>`).join("")}${g.plan?`<a class="card plan" href="#${g.plan}"><b>📋 Plan nauki do A2</b><span class="csub">Diagnoza, priorytety i fazy nauki do 31 marca 2027</span></a>`:""}`;
+    list.forEach(t=>{
+      const st=store.get(SKEY(t.id)),tm=store.get(TKEY(t.id)),s=sums(t);
+      let status="Nie rozpoczęty",cls="",gr="";
+      const school=!g.cert;
+      if(t.grade){const G=t.grade;status=`Zakończony · ${G.pts} p. (${G.pct}%)`;cls="done";
+        gr=school?`<span class="grade${"123".includes(G.o[0])?" low":""}"><small>ocena</small>${esc(G.o)}</span>`:`<span class="grade pct"><small>wynik</small>${G.pct}%</span>`;}
+      else if(st&&st.checked){cls="done";
+        if(s.o===0){const pct=Math.round(st.closedScore/s.c*100);status=`Zakończony · ${st.closedScore}/${s.c} p. (${pct}%)`;
+          gr=school?`<span class="grade${"123".includes(gradeOf(pct)[0])?" low":""}"><small>ocena</small>${gradeOf(pct)}</span>`:`<span class="grade pct"><small>wynik</small>${pct}%</span>`;}
+        else{status=`Zakończony · zamknięte ${st.closedScore}/${s.c} p. · otwarte sprawdzi Claude`;gr=`<span class="grade wait"><small>ocena</small>czeka</span>`;}}
+      else if(tm||st){status="W trakcie";cls="prog";}
+      h+=`<a class="card${cls==="done"?" isdone":""}" href="#${t.id}">${gr}
+        <div class="ctop">${!st&&!tm&&!t.grade?'<span class="new">nowy</span>':""}<span class="date">${fmtDate(t.added)}</span></div>
+        <b>${esc(t.title)}</b><span class="csub">${esc(t.sub)}</span>
+        <div class="cmeta"><span>${t.tasks.length} zadań · ${s.all} p. · ${t.minutes} min</span><span class="st ${cls}">${status}</span></div></a>`;
+    });
+    h+=`</div></details>`;
+  });
+  $("app").innerHTML=h;
+  $("bar").hidden=true;
+  document.querySelectorAll("details.grp").forEach(d=>d.addEventListener("toggle",()=>{const o=store.get("testy_open")||{};o[d.dataset.key]=d.open;store.set("testy_open",o);}));
+}
+
+/* ---------------- test ---------------- */
+function runTest(T){
+  document.title=T.title;
+  const S=sums(T);
+  let st=store.get(SKEY(T.id))||{v:{},checked:false,finishedAt:null,timedOut:false};
+  let h=`<a class="back" href="#">← Wszystkie testy</a>
+  <header><h1>${esc(T.title)}</h1><p>${esc(T.sub)}</p>
+   <div class="meta"><span class="chip">${T.subject}</span><span class="chip">${T.tasks.length} zadań</span><span class="chip">${S.all} punktów</span><span class="chip">${T.minutes} minut</span></div>
+   <div class="name"><label for="who">Imię</label><input type="text" id="who" autocomplete="given-name"></div>
+   <p class="note" style="margin-top:10px">Na rozwiązanie masz <b>${T.minutes} minut</b>. Zegar na dole ruszy 5 sekund po otwarciu testu; gdy czas się skończy, test sprawdzi się sam. Zadania zamknięte sprawdzają się automatycznie. Zadania otwarte (${S.o} p.) oceni Claude po wysłaniu wyniku tacie. Po sprawdzeniu nie można już zmieniać odpowiedzi. Odpowiedzi zapisują się w tej przeglądarce na bieżąco.</p>
+  </header>`;
+  if(T.requireOpen)h+=`<div class="must"><b>Uwaga: odpowiedź w każdym zadaniu jest obowiązkowa.</b> Testu nie da się zakończyć, dopóki wszystkie pola nie zostaną wypełnione (przy pisaniu – co najmniej minimalną liczbą słów). Pisz sam, bez tłumacza i bez kopiowania – ten test pokazuje, czego trzeba się jeszcze nauczyć.</div>`;
+  if(T.feedback)h+=T.feedback;
+  T.tasks.forEach((t,i)=>{h+=renderTask(t,i);});
+  h+=`<div class="banner" id="timeup">Czas minął. Test został sprawdzony automatycznie. Wyślij wynik tacie – zadania otwarte oceni Claude.</div>
+  <section class="task" id="summary" hidden>
+    <div class="th"><span class="num">✓</span><h2>Wynik</h2></div>
+    <p id="sumtext"></p>
+    <p class="note">Kliknij zielony przycisk: otworzy się WhatsApp z gotową wiadomością. Wybierz tatę i kliknij „Wyślij”.</p>
+    <div class="row"><a class="wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Wyślij wynik tacie na WhatsApp</a><button id="copy2" type="button">Kopiuj wynik</button><span class="copied" id="copied2"></span></div>
+    <textarea id="report" readonly hidden></textarea>
+  </section>`;
+  $("app").innerHTML=h;
+  $("bar").hidden=false;
+
+  const fields=()=>Array.from(document.querySelectorAll("#app input, #app select, #app textarea")).filter(e=>e.id&&e.id!=="report");
+  // restore
+  fields().forEach(f=>{if(f.id in st.v){if(f.type==="checkbox")f.checked=!!st.v[f.id];else if(f.type!=="radio")f.value=st.v[f.id];}});
+  Object.keys(st.v).filter(k=>k.startsWith("radio:")).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(6)}"][value="${st.v[k]}"]`);if(r)r.checked=true;});
+  function save(){st.v={};fields().forEach(f=>{if(f.type==="radio")return;st.v[f.id]=f.type==="checkbox"?(f.checked?1:0):f.value;});
+    document.querySelectorAll("#app input[type=radio]:checked").forEach(r=>st.v["radio:"+r.name]=r.value);store.set(SKEY(T.id),st);}
+  $("app").addEventListener("input",save);$("app").addEventListener("change",save);
+
+  // listening tasks read aloud by the browser's German voice
+  st.plays=st.plays||{};
+  const synth=window.speechSynthesis;let deVoices=[];
+  const loadVoices=()=>{try{deVoices=(synth?synth.getVoices():[]).filter(v=>/^de(-|_|$)/i.test(v.lang));}catch(e){deVoices=[];}};
+  loadVoices();if(synth&&"onvoiceschanged" in synth)synth.onvoiceschanged=loadVoices;
+  let speaking=false;
+  T.tasks.forEach((t,i)=>{if(!t.audio)return;const btn=$(`t${i+1}_play`),lab=$(`t${i+1}_plays`);
+    const upd=()=>{const n=st.plays[i]||0;lab.textContent=`Odsłuchania: ${n} / ${t.audio.plays}`;btn.disabled=n>=t.audio.plays||st.checked||speaking;};
+    upd();btn._upd=upd;
+    const tr=$(`t${i+1}_tr`),tx=$(`t${i+1}_text`);st.trans=st.trans||{};
+    if(st.trans[i]){tx.hidden=false;tr.hidden=true;}
+    tr.addEventListener("click",()=>{tx.hidden=false;tr.hidden=true;st.trans[i]=true;save();});
+    btn.addEventListener("click",()=>{
+      if(!synth){lab.textContent="Ta przeglądarka nie umie czytać tekstu na głos. Otwórz test w Chrome lub Edge.";return;}
+      loadVoices();
+      if(!deVoices.length){lab.textContent="Brak niemieckiego głosu w tej przeglądarce. Otwórz test w Chrome lub Edge.";return;}
+      if(speaking)return;speaking=true;st.plays[i]=(st.plays[i]||0)+1;save();
+      document.querySelectorAll(".play").forEach(b=>b.disabled=true);btn.textContent="🔊 Słuchaj…";
+      synth.cancel();
+      t.audio.lines.forEach(([who,text],k)=>{const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";
+        const vi=(who==="B"&&deVoices.length>1)?1:0;u.voice=deVoices[vi];u.rate=0.92;u.pitch=(who==="B"&&deVoices.length<2)?1.35:1;
+        if(k===t.audio.lines.length-1)u.onend=u.onerror=()=>{speaking=false;btn.textContent="▶ Odtwórz nagranie";document.querySelectorAll(".play").forEach(b=>b._upd&&b._upd());};
+        synth.speak(u);});
+    });
+  });
+
+  const radio=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value;
+  const mark=(el,ok)=>{if(!el)return;el.classList.remove("right","wrong");if(st.checked)el.classList.add(ok?"right":"wrong");};
+  const pts=(t,c,n)=>{if(t.scale){for(const [th,p] of t.scale)if(c>=th)return p;return 0;}if(t.mode==="all")return c===n?t.max:0;return Math.min(c,t.max);};
+  const okText=(v,acc)=>{v=norm(v);if(!v)return false;return acc.some(a=>Array.isArray(a)?a.every(x=>v.includes(norm(x))):(String(a).startsWith("=")?v.replace(/ /g,"")===norm(String(a).slice(1)).replace(/ /g,""):v.includes(norm(a))));};
+
+  function score(t,i){
+    const id="t"+(i+1);let c=0,n=0;
+    if(t.type==="choice"){t.rows.forEach((r,k)=>{n++;const ok=radio(`${id}_${k}`)===r.answer;if(ok)c++;mark(document.getElementById(`${id}_r${k}`),ok);});}
+    else if(t.type==="select"){t.rows.forEach((r,k)=>{n++;const s=$(`${id}_${k}`);const ok=s.value===r.answer;if(ok)c++;mark(s,ok);});}
+    else if(t.type==="pf"){t.rows.forEach((r,k)=>{n++;const ok=radio(`${id}_${k}`)===r.answer;if(ok)c++;mark(document.getElementById(`${id}_r${k}`),ok);});}
+    else if(t.type==="multi"){let all=true;t.items.forEach((it,k)=>{const ok=$(`${id}_${k}`).checked===!!it.c;all=all&&ok;mark($(`${id}_${k}`).parentElement,ok);});n=1;c=all?1:0;}
+    else if(t.type==="fill"){t.blanks.forEach((b,k)=>{n++;const e=$(`${id}_${k}`);const ok=b.kind==="select"?e.value===b.answer:okText(e.value,b.accept);if(ok)c++;mark(e,ok);});}
+    else if(t.type==="places"){t.groups.forEach((g,gi)=>{const seen=new Set();[0,1].forEach(k=>{n++;const e=$(`${id}_${gi}_${k}`);const v=norm(e.value);
+      const hit=v&&g.accept.find(a=>v.includes(norm(a)));const ok=!!hit&&!seen.has(hit);if(ok){seen.add(hit);c++;}mark(e,ok);});});}
+    return pts(t,c,n);
+  }
+
+  function render(){
+    let closedScore=0;
+    T.tasks.forEach((t,i)=>{
+      const sec=$("t"+(i+1));sec.classList.toggle("checked",st.checked);sec.classList.remove("done-ok","done-bad","done-part");
+      if(isOpen(t))return;
+      const p=score(t,i);const fb=sec.querySelector(".feedback");
+      if(st.checked){closedScore+=p;const s=p===t.max?"ok":(p===0?"bad":"part");sec.classList.add("done-"+s);fb.className="feedback fb-"+s;fb.innerHTML=`<b>${p} / ${t.max} p.</b> ${t.msg||""}`;}
+    });
+    fields().forEach(f=>{if(f.id!=="who")f.disabled=st.checked;});
+    document.querySelectorAll(".play").forEach(b=>b._upd&&b._upd());
+    if(st.checked){
+      st.closedScore=closedScore;store.set(SKEY(T.id),st);
+      $("score").innerHTML=!S.c?`Wysłane do oceny <small>wszystkie zadania (${S.o} p.) oceni Claude</small>`:`${closedScore} / ${S.c} p. <small>${S.o?`zamknięte · otwarte (${S.o} p.) oceni Claude`:Math.round(closedScore/S.c*100)+"%"}</small>`;
+      $("summary").hidden=false;
+      $("sumtext").innerHTML=(S.c?`Zadania zamknięte: <b>${closedScore} / ${S.c} p.</b>`:`Wszystkie zadania są otwarte.`)+(S.o?`<br>Zadania otwarte (razem ${S.o} p.): <b>do sprawdzenia przez Claude</b>.`:"")+` Wyślij wynik tacie, a dostaniesz ocenę i uwagi.`;
+      $("check").textContent="Test zakończony";$("check").disabled=true;
+      report(closedScore);
+    }
+  }
+
+  function report(c){
+    const who=$("who").value.trim()||"(bez imienia)";
+    const tm=store.get(TKEY(T.id));const used=(tm&&st.finishedAt)?Math.max(0,Math.round((st.finishedAt-tm)/1000)):null;
+    const lines=[`Test: ${T.title}`,`Uczeń: ${who}`];if(S.c)lines.push(`Zamknięte: ${c}/${S.c} p.`);if(S.o)lines.push(`Otwarte (${S.o} p.): do sprawdzenia przez Claude`);
+    if(used!=null)lines.push(`Czas: ${Math.floor(used/60)} min ${used%60} s z ${T.minutes} min${st.timedOut?" (czas minął)":""}`);
+    const att=store.get(AKEY(T.id))||1;lines.push(`Podejście: ${att}`);
+    const hist=store.get(HKEY(T.id))||[];
+    if(hist.length)lines.push("Wcześniejsze podejścia: "+hist.map(x=>`#${x.a}: ${x.done?x.s+"/"+S.c+" p.":"nieukończone"}${x.t!=null?`, ${Math.floor(x.t/60)} min ${x.t%60} s`:""}`).join(" · "));
+    lines.push("");
+    const per={},open={};
+    const secs={};let cur="";
+    T.tasks.forEach((t,i)=>{if(t.section)cur=t.section.split(" – ")[0];if(!isOpen(t)){const p=score(t,i);per[i+1]=p;lines.push(`Zad. ${i+1}: ${p}/${t.max}`);
+      if(cur){secs[cur]=secs[cur]||[0,0];secs[cur][0]+=p;secs[cur][1]+=t.max;}}});
+    if(Object.keys(secs).length)lines.push("","Części: "+Object.entries(secs).map(([k,v])=>`${k} ${v[0]}/${v[1]}`).join(" · "));
+    if(S.o)lines.push("","Odpowiedzi otwarte:");
+    T.tasks.forEach((t,i)=>{if(isOpen(t))t.parts.forEach((p,k)=>{const key=`${i+1}${t.parts.length>1?String.fromCharCode(97+k):""}`;const v=$(`t${i+1}_o${k}`).value.trim();open[key]=v;
+      lines.push(`[${key}] (max ${p.max} p.) ${v||"(brak odpowiedzi)"}`);});});
+    const raw={};fields().forEach(f=>{if(f.tagName==="TEXTAREA"||f.id==="who"||f.type==="radio")return;raw[f.id]=f.type==="checkbox"?(f.checked?1:0):f.value;});
+    document.querySelectorAll("#app input[type=radio]:checked").forEach(r=>raw[r.name]=r.value);
+    const data={test:T.id,v:3,who,closedScore:c,closedMax:S.c,openMax:S.o,closed:per,attempt:store.get(AKEY(T.id))||1,history:store.get(HKEY(T.id))||[],sections:secs,plays:st.plays,transcript:st.trans||{},tts:deVoices.length,open,raw,
+      start:tm?new Date(tm).toISOString():null,end:st.finishedAt?new Date(st.finishedAt).toISOString():null,usedSec:used,timedOut:!!st.timedOut};
+    {let h=2166136261;const str=JSON.stringify(data)+"|tw8";for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}data.sig=h.toString(16);}
+    lines.push("","---- DANE DLA CLAUDE (nie zmieniaj) ----",JSON.stringify(data));
+    $("report").value=lines.join("\n");
+    $("wa").href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));
+  }
+
+  $("copy2").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("report").value);$("copied2").textContent="Skopiowano.";}
+    catch(e){$("report").hidden=false;$("report").select();$("copied2").textContent="Zaznacz tekst poniżej i skopiuj ręcznie (Ctrl+C).";}});
+
+  const ABBR=new Set(["zsrs","zsrr","nkwd","pkwn","ss","krn","pzpr","rp","prl","nsdap","pc","sms","www","html","css"]);const words=v=>{const seen={};let n=0;(v||"").toLowerCase().split(/[\s.,;:!?…()\[\]"„”'\-–—]+/).forEach(w=>{const L=(w.match(/\p{L}/gu)||[]).length;if(!(/\d/.test(w)||(L>=2&&(/[aeiouyąęó]/.test(w)||ABBR.has(w)))))return;if(/^(.)\1+$/.test(w))return;seen[w]=(seen[w]||0)+1;if(seen[w]<=3)n++;});return n;};
+  document.querySelectorAll("#app textarea[data-min]").forEach(ta=>{const wc=$(ta.id+"_wc");if(!wc)return;const min=+ta.dataset.min;
+    const u=()=>{const n=words(ta.value);wc.textContent=`${n} ${n===1?"słowo":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"słowa":"słów")} (minimum ${min})`;wc.classList.toggle("short",n<min);};u();ta.addEventListener("input",u);});
+  // buttons
+  const chk=$("check");chk.disabled=false;chk.textContent="Zakończ i sprawdź";
+  chk.onclick=()=>{if(st.checked)return;
+    if(T.requireOpen){const miss=Array.from(document.querySelectorAll("#app textarea[data-min]")).find(ta=>words(ta.value)<+ta.dataset.min);
+      if(miss){const n=$("need");n.textContent="Nie możesz jeszcze zakończyć – każde zadanie wymaga odpowiedzi. Uzupełnij zaznaczone pole (sprawdź też minimalną liczbę słów).";n.hidden=false;
+        miss.classList.add("wrong");miss.scrollIntoView({block:"center"});miss.focus();setTimeout(()=>{n.hidden=true;miss.classList.remove("wrong");},6000);return;}}st.checked=true;if(!st.finishedAt)st.finishedAt=Date.now();save();render();timerStep();
+    const first=document.querySelector(".task.done-bad,.task.done-part");(first||$("summary")).scrollIntoView({block:"start"});};
+  const rs=$("reset");rs.textContent="Zacznij od nowa";
+  const sha=async t=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");};
+  const doReset=()=>{const tm=store.get(TKEY(T.id));const used=(tm&&st.finishedAt)?Math.max(0,Math.round((st.finishedAt-tm)/1000)):null;
+    const hist=store.get(HKEY(T.id))||[];hist.push({a:store.get(AKEY(T.id))||1,done:!!st.checked,s:st.checked?st.closedScore:null,t:used,end:st.finishedAt?new Date(st.finishedAt).toISOString():null});
+    store.set(HKEY(T.id),hist);store.del(SKEY(T.id));store.del(TKEY(T.id));location.reload();};
+  rs.onclick=()=>{const box=$("pinbox");box.hidden=false;$("pin").value="";$("pinmsg").textContent="";$("pin").focus();};
+  $("pincancel").onclick=()=>{$("pinbox").hidden=true;};
+  $("pinok").onclick=async()=>{const v=$("pin").value.trim();const h=RESET_HASH[T.id];
+    if(!h){doReset();return;}
+    let ok=false;try{ok=(await sha(T.id+":"+v))===h;}catch(e){ok=false;}
+    if(ok)doReset();else{$("pinmsg").textContent="Zły kod. Kod do ponownego rozwiązania testu ma tata.";}};
+  $("pin").onkeydown=e=>{if(e.key==="Enter")$("pinok").click();};
+
+  // timer
+  const DELAY=5*1000,LIMIT=T.minutes*60*1000;
+  let startAt=store.get(TKEY(T.id));
+  if(!startAt&&!st.checked){startAt=Date.now()+DELAY;store.set(TKEY(T.id),startAt);store.set(AKEY(T.id),(store.get(AKEY(T.id))||0)+1);}
+  const endAt=(startAt||Date.now())+LIMIT;
+  const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  clearInterval(window.__tick);
+  function timerStep(){
+    const now=Date.now(),t=$("timer");t.classList.remove("wait","soon","over");
+    if(st.checked&&!st.timedOut){$("tlabel").textContent="Zakończono";$("tval").textContent=startAt?fmt(endAt-Math.min(now,st.finishedAt||now)):"–";clearInterval(window.__tick);return;}
+    if(now<startAt){t.classList.add("wait");$("tlabel").textContent="Start za";$("tval").textContent=fmt(startAt-now);return;}
+    if(now<endAt){const left=endAt-now;$("tlabel").textContent="Pozostało";$("tval").textContent=fmt(left);if(left<=5*60*1000)t.classList.add("soon");return;}
+    t.classList.add("over");$("tlabel").textContent="Czas minął";$("tval").textContent="0:00";clearInterval(window.__tick);$("timeup").classList.add("show");
+    if(!st.checked){st.checked=true;st.timedOut=true;st.finishedAt=endAt;save();render();$("timeup").scrollIntoView({block:"start"});}
+  }
+  render();timerStep();
+  window.__tick=setInterval(timerStep,250);
+}
+
+function renderTask(t,i){
+  const id="t"+(i+1);
+  let b="";
+  if(t.type==="choice"){
+    const long=!!(t.options&&t.options[0]&&typeof t.options[0]==="object");
+    if(long||t.rows.some(r=>r.options)){t.rows.forEach((r,k)=>{const opts=r.options||t.options;b+=`<div class="sub" id="${id}_r${k}">${r.label?`<b>${esc(r.label)}</b>`:""}`+opts.map(o=>`<label class="row" for="${id}_${k}_${o.v}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o.v}" value="${o.v}"> ${o.v}) ${esc(o.t)}</label>`).join("")+`</div>`;});}
+    else{b+=`<table class="choice">`+t.rows.map((r,k)=>`<tr id="${id}_r${k}"><td>${esc(r.label)}</td>`+t.options.map(o=>`<td class="opt"><label for="${id}_${k}_${o}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o}" value="${o}">${o}</label></td>`).join("")+`</tr>`).join("")+`</table>`;}
+  }else if(t.type==="select"){
+    b+=`<div class="match">`+t.rows.map((r,k)=>`<select id="${id}_${k}" aria-label="${esc(r.label)}"><option value="">–</option>${t.options.map(o=>`<option value="${o}">${o}</option>`).join("")}</select><span>${esc(r.label)}</span>`).join("")+`</div>`;
+  }else if(t.type==="pf"){
+    b+=`<table class="choice">`+t.rows.map((r,k)=>`<tr id="${id}_r${k}"><td>${k+1}. ${esc(r.t)}</td>`+["P","F"].map(o=>`<td class="opt"><label for="${id}_${k}_${o}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o}" value="${o}">${o}</label></td>`).join("")+`</tr>`).join("")+`</table>`;
+  }else if(t.type==="multi"){
+    b+=`<div class="sub">`+t.items.map((it,k)=>`<label class="row" for="${id}_${k}"><input type="checkbox" id="${id}_${k}"> ${esc(it.t)}</label>`).join("")+`</div>`;
+  }else if(t.type==="fill"){
+    b+=`<p class="fill">`+t.html.replace(/\{\{(\d+)\}\}/g,(m,k)=>{const bl=t.blanks[+k];
+      if(bl.kind==="select")return `<select id="${id}_${k}" aria-label="Luka ${+k+1}"><option value="">…</option>${bl.options.map(o=>`<option value="${o.v}">${esc(o.t)}</option>`).join("")}</select>`;
+      return `<input type="text" id="${id}_${k}" aria-label="Luka ${+k+1}" style="width:min(${bl.w||160}px,100%)" autocomplete="off">`;})+`</p>`;
+  }else if(t.type==="places"){
+    b+=`<div class="cols">`+t.groups.map((g,gi)=>`<div><b>${esc(g.label)}</b>${[0,1].map(k=>`<input type="text" id="${id}_${gi}_${k}" aria-label="${esc(g.label)} ${k+1}" autocomplete="off">`).join("")}</div>`).join("")+`</div>`;
+  }else if(t.type==="open"){
+    b+=t.parts.map((p,k)=>`<div class="sub"><label for="${id}_o${k}">${p.label?`<b>${esc(p.label)}</b> `:""}<span class="pts">(${p.max} p.)</span></label><textarea id="${id}_o${k}" data-min="${p.minWords||1}"></textarea>
+      ${p.minWords?`<span class="wc" id="${id}_o${k}_wc">0 słów (minimum ${p.minWords})</span>`:""}
+      <div class="model">Tę odpowiedź oceni Claude. Omówienie z przykładową odpowiedzią pojawi się nad testem po sprawdzeniu.</div></div>`).join("");
+  }
+  const head=t.section?`<div class="secthead"><h2>${esc(t.section)}</h2>${t.sectionNote?`<p>${t.sectionNote}</p>`:""}</div>`:"";
+  const audio=t.audio?`<div class="player" data-task="${i}"><button type="button" class="play" id="${id}_play">▶ Odtwórz nagranie</button><span class="plays" id="${id}_plays">Odsłuchania: 0 / ${t.audio.plays}</span><button type="button" class="linkbtn" id="${id}_tr">Nie słyszę nagrania – pokaż tekst</button></div><div class="transcript" id="${id}_text" hidden>${t.audio.lines.map(([w,x])=>`<p>${t.audio.lines.length>1?`<b>${w==="A"?"–":"–"}</b> `:""}${esc(x)}</p>`).join("")}</div>`:"";
+  return `${head}<section class="task" id="${id}"><div class="th"><span class="num">${t.num||i+1}</span><h2>${esc(t.q)}</h2><span class="pts">0–${taskMax(t)} p.</span></div>
+    ${audio}${t.pre||""}${b}${isOpen(t)?"":'<div class="feedback"></div>'}</section>`;
+}
+
+function showMaterial(M){
+  document.title=M.title;$("bar").hidden=true;
+  $("app").innerHTML=`<a class="back" href="#">← Wszystkie testy</a><header><h1>${esc(M.title)}</h1><p>${esc(M.sub)}</p></header>
+   ${M.feedback||""}<section class="task lessonbody">${M.html}<div class="dl">${(M.files||[]).map((f,i)=>`<div class="dlrow"><button type="button" class="primary" data-i="${i}">⬇ ${esc(f.label)}</button><span class="note">${esc(f.note||"")}</span></div>`).join("")}</div>
+   <p class="note" id="dlmsg"></p></section>
+   ${M.answers?`<section class="task" id="ans"><div class="th"><h2>Odpowiedzi „na kartkę”</h2></div>
+     <p class="note">Wpisz tu wyniki, które w poleceniu mają być w miejscu kropek. Wyślą się tacie razem z czasem. Po kliknięciu „Skończyłem” nie można ich już zmienić.</p>
+     <div class="anslist">${M.answers.map((a,i)=>`<label for="ans_${i}"><span>${esc(a)}</span><input type="text" id="ans_${i}" autocomplete="off"></label>`).join("")}</div></section>`:""}
+   ${M.minutes?`<section class="task sw" id="sw"><div class="th"><h2>Stoper zadania</h2></div>
+     <p class="note">Kliknij „Zaczynam”, gdy masz otwarty plik i polecenie. Kliknij „Skończyłem”, gdy zapiszesz plik. Czas zobaczy tata i Claude.</p>
+     <div class="swrow"><div class="timer" id="swt"><span id="swl">Gotowy?</span><b id="swv">${M.minutes}:00</b></div>
+     <button type="button" class="primary" id="swstart">▶ Zaczynam</button><button type="button" id="swstop" hidden>■ Skończyłem</button></div>
+     <div id="swdone" hidden><p id="swsum"></p><div class="row"><a class="wa" id="swwa" href="https://wa.me/" target="_blank" rel="noopener">Wyślij czas tacie na WhatsApp</a><button type="button" id="swreset">Zacznij od nowa</button></div></div>
+   </section>`:""}`;
+  let dl=null;
+  const msg=t=>{$("dlmsg").textContent=t;};
+  document.querySelectorAll(".dl button").forEach(b=>b.addEventListener("click",async()=>{
+    const f=M.files[+b.dataset.i];
+    try{if(!dl&&window.claude&&claude.use)dl=await claude.use("downloads");}catch(e){dl=null;}
+    if(!dl){msg("Pobieranie nie działa w tym widoku. Otwórz stronę w przeglądarce na komputerze albo poproś tatę o pliki.");return;}
+    b.disabled=true;msg("Przygotowuję plik…");
+    try{const r=await fetch(f.path);if(!r.ok)throw {code:"fetch"};let blob=await r.blob();
+      if(f.b64){const t=(await blob.text()).trim();const bin=atob(t);const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);blob=new Blob([u]);}
+      await dl.save({filename:f.name,data:blob});msg("Zapisano: "+f.name+". Sprawdź folder Pobrane.");}
+    catch(e){const c=e&&e.code;msg(c==="declined"?"Anulowano pobieranie.":c==="rate_limited"?"Chwilę poczekaj i kliknij jeszcze raz.":"Nie udało się pobrać pliku. Poproś tatę o pliki.");}
+    finally{b.disabled=false;}
+  }));
+  stopwatch(M);
+}
+function stopwatch(M){
+  if(!M.minutes)return;
+  const K="mat_"+M.id,HK="mat_"+M.id+"_hist";
+  let st=store.get(K)||{};
+  const L=M.minutes*60000;
+  const fmt=ms=>{const s=Math.floor(Math.abs(ms)/1000);return (ms<0?"+":"")+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  const hm=t=>new Date(t).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
+  const day=t=>new Date(t).toLocaleDateString("pl-PL");
+  let tick=null;
+  const AK="mat_"+M.id+"_ans";const av=store.get(AK)||{};
+  (M.answers||[]).forEach((a,i)=>{const el=$("ans_"+i);el.value=av[i]||"";el.addEventListener("input",()=>{av[i]=el.value;store.set(AK,av);});});
+  function draw(){
+    (M.answers||[]).forEach((a,i)=>{$("ans_"+i).disabled=!!st.end;});
+    const t=$("swt");t.classList.remove("soon","over","wait");
+    const now=st.end||Date.now();
+    if(!st.start){$("swl").textContent="Gotowy?";$("swv").textContent=M.minutes+":00";$("swstart").hidden=false;$("swstop").hidden=true;$("swdone").hidden=true;return;}
+    const left=st.start+L-now;
+    $("swstart").hidden=true;$("swstop").hidden=!!st.end;
+    if(left>=0){$("swl").textContent=st.end?"Zostało":"Pozostało";$("swv").textContent=fmt(left);if(left<5*60000)t.classList.add("soon");}
+    else{$("swl").textContent="Ponad czas";$("swv").textContent=fmt(left);t.classList.add("over");}
+    if(st.end){clearInterval(tick);const used=Math.round((st.end-st.start)/1000);const mm=Math.floor(used/60),ss=used%60;
+      const hist=store.get(HK)||[];
+      $("swsum").innerHTML=`Zadanie zrobione w <b>${mm} min ${ss} s</b> (limit ${M.minutes} min). Start ${hm(st.start)}, koniec ${hm(st.end)}.`;
+      const lines=[`Zadanie: ${M.title}`,`Data: ${day(st.start)}`,`Start: ${hm(st.start)} · Koniec: ${hm(st.end)}`,`Czas pracy: ${mm} min ${ss} s (limit ${M.minutes} min)${used>M.minutes*60?" – PRZEKROCZONY":""}`,`Podejście: ${hist.length+1}`];
+      if(hist.length)lines.push("Wcześniejsze podejścia: "+hist.map((h,i)=>`#${i+1}: ${h.end?Math.round((h.end-h.start)/60000)+" min":"nieukończone"}`).join(" · "));
+      if(M.answers){lines.push("","Odpowiedzi na kartkę:");M.answers.forEach((a,i)=>lines.push(`${a}: ${(av[i]||"").trim()||"(brak)"}`));}
+      lines.push("","---- DANE DLA CLAUDE (nie zmieniaj) ----",JSON.stringify({task:M.id,answers:av,start:new Date(st.start).toISOString(),end:new Date(st.end).toISOString(),usedSec:used,limitMin:M.minutes,attempt:hist.length+1,history:hist}));
+      $("swwa").href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));$("swdone").hidden=false;}
+  }
+  $("swstart").onclick=()=>{st={start:Date.now()};store.set(K,st);draw();tick=setInterval(draw,500);};
+  let armed=false;
+  $("swstop").onclick=()=>{if(!armed){armed=true;$("swstop").textContent="Na pewno? Kliknij jeszcze raz";setTimeout(()=>{armed=false;$("swstop").textContent="■ Skończyłem";},4000);return;}
+    st.end=Date.now();store.set(K,st);draw();};
+  $("swreset").onclick=()=>{const box=$("pinbox");box.hidden=false;$("pin").value="";$("pinmsg").textContent="";$("pin").focus();
+    $("pincancel").onclick=()=>{box.hidden=true;};
+    $("pinok").onclick=async()=>{const v=$("pin").value.trim();let ok=false;
+      try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(M.id+":"+v));ok=Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")===RESET_HASH[M.id];}catch(e){}
+      if(ok){const h=store.get(HK)||[];h.push(Object.assign({},st,{answers:av}));store.set(HK,h);store.del(K);store.del(AK);location.reload();}else $("pinmsg").textContent="Zły kod. Kod ma tata.";};
+    $("pin").onkeydown=e=>{if(e.key==="Enter")$("pinok").click();};};
+  draw();if(st.start&&!st.end)tick=setInterval(draw,500);
+}
+function route(){
+  const h=location.hash.slice(1);const T=TESTS.find(t=>t.id===h);
+  window.scrollTo(0,0);
+  const M=(typeof MATERIALS!=="undefined"?MATERIALS:[]).find(m=>m.id===h);
+  if(M){clearInterval(window.__tick);showMaterial(M);return;}
+  if(T)runTest(T);else if(h==="plan-a2"&&typeof PLAN_HTML!=="undefined"){clearInterval(window.__tick);document.title="Plan nauki A2";$("app").innerHTML=PLAN_HTML;$("bar").hidden=true;}
+  else{clearInterval(window.__tick);hub();}
+}
+window.addEventListener("hashchange",()=>location.reload());
+route();
+})();
+
+</script>
+</body>
+</html>

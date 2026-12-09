@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testy online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* exam sheet: one centered column, task cards ruled like a school test, slate-blue accent */
+  --paper:#f6f7f9; --card:#ffffff; --ink:#1b2230; --muted:#5b6475; --line:#d8dce4;
+  --accent:#2f5d8a; --accent-soft:#e6eef7;
+  --ok:#1f7a4a; --ok-soft:#e3f3ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --display:"Source Serif 4", Georgia, serif; --body:"IBM Plex Sans", system-ui, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12161d; --card:#1a2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542;
+    --accent:#86b3e0; --accent-soft:#1f2c3b;
+    --ok:#6cc999; --ok-soft:#15291f; --bad:#f08a80; --bad-soft:#341a18; --warn:#e2b55a; --warn-soft:#30260f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12161d; --card:#1a2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542;
+  --accent:#86b3e0; --accent-soft:#1f2c3b;
+  --ok:#6cc999; --ok-soft:#15291f; --bad:#f08a80; --bad-soft:#341a18; --warn:#e2b55a; --warn-soft:#30260f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 120px;display:grid;gap:18px}
+header h1{font:700 1.75rem/1.2 var(--display);margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:500}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.name label{font-weight:500}
+input[type=text],textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+input[type=text]:focus,textarea:focus,select:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.name input{flex:1;min-width:200px}
+textarea{width:100%;min-height:92px;resize:vertical;line-height:1.5}
+.task{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px;display:grid;gap:12px;border-left:4px solid var(--line)}
+.task.done-ok{border-left-color:var(--ok)} .task.done-bad{border-left-color:var(--bad)} .task.done-part{border-left-color:var(--warn)}
+.th{display:flex;gap:12px;align-items:flex-start}
+.num{font:700 1.15rem/1 var(--display);color:var(--accent);min-width:1.6em;padding-top:3px}
+.th h2{font:600 1rem/1.45 var(--body);margin:0;flex:1}
+.pts{font-size:.85rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.list{margin:0;padding-left:0;list-style:none;display:grid;gap:4px}
+.source{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 6px 6px 0;font-style:italic}
+.source cite{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:6px}
+.sub{display:grid;gap:6px}
+.sub b{font-weight:600}
+table.choice{border-collapse:collapse;width:100%}
+table.choice td{border:1px solid var(--line);padding:8px 10px}
+table.choice td.opt{width:64px;text-align:center}
+.opt label{display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row select{min-width:70px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figure img{max-width:100%;border-radius:4px;border:1px solid var(--line)}
+figcaption{font-size:.88rem;color:var(--muted);text-align:center}
+.fill{line-height:2.3}
+.fill select{margin:0 4px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;padding-bottom:14px}
+.timeline::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--accent);border-radius:2px}
+.timeline div{display:grid;gap:4px;justify-items:center;font-size:.8rem;color:var(--muted)}
+.match{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols div{display:grid;gap:6px}
+@media (max-width:480px){.cols{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}}
+.feedback{display:none;border-radius:6px;padding:10px 12px;font-size:.93rem}
+.checked .feedback{display:block}
+.fb-ok{background:var(--ok-soft);color:var(--ok)} .fb-bad{background:var(--bad-soft);color:var(--bad)} .fb-part{background:var(--warn-soft);color:var(--warn)}
+.model{display:none;background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-size:.93rem}
+.checked .model{display:block}
+.model strong{color:var(--accent)}
+.self{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.self button{min-width:38px}
+.self button.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button{font:500 .95rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+.bar .in{max-width:780px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.score{font:700 1.2rem var(--display);font-variant-numeric:tabular-nums;margin-right:auto}
+.score small{font:400 .85rem var(--body);color:var(--muted);display:block}
+.wrong{outline:2px solid var(--bad);outline-offset:1px}
+.right{outline:2px solid var(--ok);outline-offset:1px}
+.note{font-size:.85rem;color:var(--muted)}
+.copied{font-size:.85rem;color:var(--ok)}
+.timer{display:grid;line-height:1.05;padding:4px 16px;border:2px solid var(--line);border-radius:8px;min-width:150px;text-align:center}
+.timer span{font-size:.85rem;color:var(--muted);font-weight:500}
+.timer b{font:700 2.4rem var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer.soon{border-color:var(--warn);background:var(--warn-soft)} .timer.soon b{color:var(--warn)}
+.timer.over{border-color:var(--bad);background:var(--bad-soft)} .timer.over b{color:var(--bad)}
+.timer.wait b{color:var(--accent)}
+.banner{display:none;background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:12px 14px;font-weight:600}
+.banner.show{display:block}
+.fb{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:18px;display:grid;gap:12px}
+.fb h2{font:700 1.3rem/1.25 var(--display);margin:0;text-wrap:balance}
+.fb h3{font:600 1rem var(--body);margin:6px 0 0}
+.fb p{margin:0}
+.fb .big{display:flex;gap:10px;flex-wrap:wrap}
+.fb .big div{border:1px solid var(--line);border-radius:6px;padding:8px 12px;display:grid;line-height:1.2}
+.fb .big b{font:700 1.4rem var(--display);font-variant-numeric:tabular-nums}
+.fb .big span{font-size:.8rem;color:var(--muted)}
+.fb ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.fb .ok{color:var(--ok);font-weight:600}.fb .bad{color:var(--bad);font-weight:600}
+.fb .tip{background:var(--accent-soft);border-radius:6px;padding:10px 12px}
+
+.wa{display:inline-flex;align-items:center;gap:8px;background:#1f8f4e;color:#fff;font-weight:600;text-decoration:none;border-radius:6px;padding:10px 16px}
+.wa:hover{background:#18763f}
+.wa:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.back{color:var(--accent);text-decoration:none;font-weight:500;justify-self:start}
+.back:hover{text-decoration:underline}
+.subject{display:grid;gap:10px}
+.subject h2{font:700 1.25rem var(--display);margin:8px 0 0;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.cards{display:grid;gap:10px}
+.card{display:grid;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--ink);text-decoration:none;border-left:4px solid var(--accent)}
+.card:hover{border-color:var(--accent)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card b{font:600 1.05rem/1.35 var(--body)}
+.csub{color:var(--muted);font-size:.9rem}
+.ctop{display:flex;gap:8px;align-items:center}
+.new{background:var(--accent);color:var(--card);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:1px 7px}
+.date{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.85rem;color:var(--muted);margin-top:4px}
+.st{font-weight:500}.st.done{color:var(--ok)}.st.prog{color:var(--warn)}
+.match select{min-width:64px}
+.fill input[type=text]{margin:0 4px}
+#app{display:grid;gap:18px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*EXTRA2*/
+.grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.gname{font:700 1.2rem var(--display)}
+.gmeta{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.chev{transition:transform .15s;font-size:1rem}
+.grp[open] .chev{transform:rotate(180deg)}
+.grp .cards{padding:0 12px 12px}
+.gdesc{margin:0;padding:0 16px 12px;color:var(--muted);font-size:.9rem}
+.grp.cert{border:2px solid var(--accent);background:var(--accent-soft)}
+.grp.cert .card{background:var(--card)}
+.secthead{border-bottom:2px solid var(--accent);padding:8px 2px 6px;display:grid;gap:4px}
+.secthead h2{font:700 1.3rem var(--display);margin:0;color:var(--accent)}
+.secthead p{margin:0;color:var(--muted);font-size:.9rem}
+.player{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.play{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:600}
+.play:disabled{opacity:.5;cursor:not-allowed}
+.plays{font-size:.88rem;color:var(--muted)}
+.source.de{font-style:normal}
+.ads p{margin:0 0 6px}
+.cards4{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0}
+.cards4 span{border:2px solid var(--accent);border-radius:8px;padding:10px 16px;font-weight:600;background:var(--card)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px;font-size:.85rem}
+.transcript{border:1px dashed var(--line);border-radius:6px;padding:10px 12px;font-size:.95rem}
+.transcript p{margin:0 0 6px}
+.wc{font-size:.82rem;color:var(--ok)}.wc.short{color:var(--warn)}
+.must{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:12px 14px}
+.must b{display:block;margin-bottom:4px}
+.card.plan{border-left-color:var(--ok)}
+.card.mat{border-left-color:var(--warn)}
+.new.mat{background:var(--warn)}
+.steps{margin:0;padding-left:22px;display:grid;gap:6px}
+.dl{display:grid;gap:10px}
+.dlrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.swrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sw .timer{min-width:140px}
+#swdone{display:grid;gap:8px}#swdone[hidden]{display:none}
+.lessonbody h2{font:700 1.15rem var(--display);margin:10px 0 0;color:var(--accent)}
+.lessonbody p,.lessonbody ul{margin:0}
+.lessonbody ul{padding-left:20px;display:grid;gap:5px}
+.rule{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 12px}
+.tblwrap{overflow-x:auto}
+.conj td,.conj th{text-align:center;padding:5px 6px;font-size:.92rem}
+.choice th{background:var(--accent-soft);padding:6px 8px;text-align:left;border:1px solid var(--line)}
+.new.lesson{background:var(--ok)}
+.anslist{display:grid;gap:8px}
+.anslist label{display:grid;grid-template-columns:1fr minmax(140px,220px);gap:10px;align-items:center}
+@media (max-width:520px){.anslist label{grid-template-columns:1fr}}
+code{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.9em}
+#pinbox{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:9;padding:16px}
+#pinbox[hidden]{display:none}
+.pinin{background:var(--card);border-radius:10px;padding:18px;max-width:360px;width:100%;display:grid;gap:8px}
+.pinin p{margin:0}
+#pin{width:90px;font-size:1.3rem;letter-spacing:.3em;text-align:center}
+.pinmsg{color:var(--bad);font-size:.9rem}
+.phase{border-top:1px solid var(--line);padding-top:8px}
+.phase h3{font:600 1.02rem var(--body);margin:4px 0}
+.phase ul{margin:0;padding-left:20px;display:grid;gap:4px}
+#need{position:fixed;left:16px;right:16px;bottom:92px;max-width:748px;margin:0 auto;background:var(--bad);color:#fff;border-radius:8px;padding:12px 14px;font-weight:600;z-index:5}
+:root{--dn-bg:#e9f3ec;--dn-line:#c3dccb;--dn-left:#6aa57f;--dn-ink:#22392b;--dn-mut:#4d6656;--dn-ok:#2f6b44;--gr-bg:#fbfaf6;--gr-line:#6aa57f;--gr-ink:#22392b;--lo-bg:#fdf1ef;--lo-ink:#b8382b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dn-bg:#26332c;--dn-line:#3c5246;--dn-left:#7fb894;--dn-ink:#e3eee7;--dn-mut:#b4c8bb;--dn-ok:#9fd8b2;--gr-bg:#1d2722;--gr-line:#7fb894;--gr-ink:#e3eee7;--lo-bg:#3a2826;--lo-ink:#ff9a8f}}
+:root[data-theme="dark"]{--dn-bg:#26332c;--dn-line:#3c5246;--dn-left:#7fb894;--dn-ink:#e3eee7;--dn-mut:#b4c8bb;--dn-ok:#9fd8b2;--gr-bg:#1d2722;--gr-line:#7fb894;--gr-ink:#e3eee7;--lo-bg:#3a2826;--lo-ink:#ff9a8f}
+.card{position:relative}
+.card.isdone{background:var(--dn-bg) !important;border-color:var(--dn-line);border-left-color:var(--dn-left);padding-right:104px;color:var(--dn-ink)}
+.card.isdone b{color:var(--dn-ink)}
+.card.isdone .csub,.card.isdone .date,.card.isdone .cmeta,.card.isdone .st{color:var(--dn-mut)}
+.card.isdone .st.done{color:var(--dn-ok);font-weight:700}
+.grade{position:absolute;top:12px;right:12px;min-width:76px;display:grid;justify-items:center;background:var(--gr-bg);border:2px solid var(--gr-line);border-radius:10px;padding:4px 8px 6px;font:700 2.1rem/1 var(--display);color:var(--gr-ink)}
+.grade small{font:600 .7rem var(--body);text-transform:uppercase;letter-spacing:.04em;color:var(--dn-mut);margin-bottom:3px}
+.grade.low{color:var(--lo-ink);border-color:var(--lo-ink);background:var(--lo-bg)}
+.grade.low small{color:var(--lo-ink)}
+.grade.pct{font-size:1.5rem}
+.grade.wait{font-size:1rem;color:#b07a10;border-color:#d8a23a}
+@media (max-width:520px){.card.isdone{padding-right:92px}.grade{min-width:66px;font-size:1.8rem}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div id="need" role="alert" hidden></div>
+<div id="pinbox" hidden><div class="pinin"><b>Ponowne rozwiązanie testu</b><p>Żeby zacząć od nowa, wpisz kod od taty.</p>
+<div class="row"><input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Kod od taty"><button type="button" class="primary" id="pinok">Zacznij od nowa</button><button type="button" id="pincancel">Anuluj</button></div><p id="pinmsg" class="pinmsg"></p></div></div>
+<div class="bar" id="bar" hidden><div class="in">
+  <div class="timer" id="timer" role="timer" aria-live="off"><span id="tlabel">Start za</span><b id="tval">0:05</b></div>
+  <div class="score" id="score">Rozwiązuj zadania<small>wynik pojawi się po sprawdzeniu</small></div>
+  <button id="reset" type="button">Zacznij od nowa</button>
+  <button class="primary" id="check" type="button">Zakończ i sprawdź</button>
+</div></div>
+<script>
+const RESET_HASH={"e8-pol-diag-1":"214cfdc3842dbf09e2a588a4542712ae79e83ccd50b99fac126653361417eb0a","e8-pol-diag-2":"474839edef92ea452034f57cde996c40693f461321e9179816cadb07664b6655","pol-kamienie-test":"1422ed36c32acefe42da0cffba92757a1580e2058f35a7a131d52d2c9e8f3e12","pol-kamienie-test2":"dd325e183c601d6a72c2cbaff020fc1bef77eaacadebe29faa7d7b848427cb64","pol-kamienie-test3":"0ea6f7f90225f50b642adf7a41846e8caa606b8d8d2b5222fe3da8ed15a77cdc"};
+const GROUPS=[{"key":"E8P","label":"E8 – Polski (egzamin ósmoklasisty)","cert":true,"desc":"Przygotowanie do egzaminu ósmoklasisty 10 maja 2027. Na start test diagnozujący – prawdziwy arkusz CKE z maja 2026, podzielony na dwie części."},{"key":"Polski","label":"Polski"}];
+const TESTS=[{"id":"pol-kamienie-test3","subject":"Polski","added":"2026-11-29","minutes":30,"grade":{"o":"4−","pct":76,"pts":"34/45"},"feedback":"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do testu 3 – pułapki (29 listopada)</h2>\n  <div class=\"big\">\n    <div><b>ocena 4−</b><span>według skali ze statutu szkoły</span></div>\n    <div><b>34 / 45 p.</b><span>wynik (76%)</span></div>\n    <div><b>6 / 6 p.</b><span>mały sabotaż czy dywersja – bezbłędnie</span></div>\n    <div><b>10 min</b><span>z 30 minut</span></div>\n  </div>\n  <p><b>Dobrze!</b> Ten test był specjalnie trudny. Mały sabotaż i dywersja – bezbłędnie, także pułapka z gazem w kinie. „Zaznacz wszystkie” (zad. 4, 8, 12) – trzy razy komplet. Pomnik Kilińskiego i Kopernika, Arsenał, batalion „Zośka” – wszystko dobrze. Ale znowu tylko 10 minut z 30 – przy pułapkach liczy się czytanie powoli.</p>\n  <h3>Do poprawienia przed sprawdzianem</h3>\n  <ul>\n    <li><span class=\"bad\">Zośka zginął OSTATNI – pod Sieczychami, w sierpniu 1943.</span> W zad. 6 postawiłeś Sieczychy na 2. miejscu, a w zad. 13 wybrałeś Celestynów. Kolejność: matura → aresztowanie Rudego → Arsenał → śmierć Rudego i Alka (30 III) → <b>Sieczychy (20 VIII)</b>.</li>\n    <li><span class=\"bad\">Program Szarych Szeregów (zad. 9):</span> <b>Dziś</b> – walka z okupantem · <b>Jutro</b> – powstanie · <b>Pojutrze</b> – odbudowa Polski. Najmłodsi to <b>„Zawisza”</b>, a Szare Szeregi to <b>konspiracyjna nazwa harcerstwa (ZHP)</b>, nie organizacja małego sabotażu (to był „Wawer”).</li>\n    <li><span class=\"bad\">Gatunek (zad. 11):</span> <b>literatura faktu</b> – prawdziwi ludzie i wydarzenia. Dramat to tekst do wystawienia w teatrze, z rolami.</li>\n    <li><span class=\"bad\">Wiek bohaterów (zad. 1):</span> nie byli w tym samym wieku – <b>Rudy najmłodszy</b>, <b>Alek najstarszy</b>.</li>\n    <li><span class=\"bad\">Zad. 7:</span> na szybkie odbicie Rudego naciskał <b>Zośka</b>.</li>\n    <li><span class=\"bad\">Zad. 14 – „co nie pasuje”:</span> szukasz <b>jednej rzeczy o innym bohaterze</b>. 1) wieczne pióro, aresztowanie, Szucha = Rudy, a tablica z Kopernika = <b>Alek</b>. 2) pseudonim, naciskanie na akcję, Sieczychy = Zośka, a rana pod Arsenałem = <b>Alek</b>.</li>\n  </ul>\n  <p class=\"note\">Na sprawdzianie: przy każdym pytaniu podkreśl słowa NIE, FAŁSZYWE, WSZYSTKIE, NAJPÓŹNIEJ – i dopiero wtedy odpowiadaj. Powodzenia!</p>\n</section>","title":"„Kamienie na szaniec” – test 3: pułapki i podchwytliwe pytania","sub":"Tylko zadania zamknięte · 14 zadań · 45 punktów · 30 minut · czytaj każde słowo polecenia (NIE, FAŁSZYWE, WSZYSTKIE)","tasks":[{"section":"Uwaga na pułapki","sectionNote":"W tym teście odpowiedzi są do siebie bardzo podobne. Czytaj polecenie do końca – zwłaszcza słowa <b>NIE</b>, <b>FAŁSZYWE</b>, <b>WSZYSTKIE</b>, <b>NAJWCZEŚNIEJ</b>. W zadaniach „zaznacz wszystkie” punkt jest tylko za komplet bez żadnego błędu.","q":"Wybierz poprawną odpowiedź.","type":"choice","mode":"each","max":5,"options":[],"rows":[{"label":"1. Tytuł książki pochodzi z wiersza","answer":"c","options":[{"v":"a","t":"„Reduta Ordona” Adama Mickiewicza"},{"v":"b","t":"„Testament mój” Adama Mickiewicza"},{"v":"c","t":"„Testament mój” Juliusza Słowackiego"},{"v":"d","t":"„Kamienie” Juliusza Słowackiego"}]},{"label":"2. Pierwsze wydanie książki podpisano nazwiskiem","answer":"b","options":[{"v":"a","t":"Aleksander Kamiński"},{"v":"b","t":"Juliusz Górecki"},{"v":"c","t":"Juliusz Słowacki"},{"v":"d","t":"Tadeusz Zawadzki"}]},{"label":"3. Znak kotwicy malowany na murach oznaczał","answer":"d","options":[{"v":"a","t":"Polska Wolna"},{"v":"b","t":"Powstanie Warszawskie"},{"v":"c","t":"Pomścimy Wawer"},{"v":"d","t":"Polska Walcząca"}]},{"label":"4. Najmłodszy z trzech głównych bohaterów był","answer":"b","options":[{"v":"a","t":"Alek"},{"v":"b","t":"Rudy"},{"v":"c","t":"Zośka"},{"v":"d","t":"wszyscy byli w tym samym wieku"}]},{"label":"5. Akcją pod Arsenałem dowodził","answer":"d","options":[{"v":"a","t":"Zośka – bo to on naciskał na odbicie Rudego"},{"v":"b","t":"Alek – bo był najstarszy"},{"v":"c","t":"Aleksander Kamiński"},{"v":"d","t":"Stanisław Broniewski „Orsza”"}]}],"msg":"Prawidłowo: 1c („Testament mój” Słowackiego – nie Mickiewicza!), 2b, 3d, 4b (Rudy urodził się w 1922 r., Zośka w 1921, Alek w 1920), 5d."},{"q":"Które zdanie jest FAŁSZYWE?","type":"choice","mode":"each","max":3,"options":[],"rows":[{"label":"1.","answer":"c","options":[{"v":"a","t":"Zośka, Rudy i Alek zdawali maturę w maju 1939 r."},{"v":"b","t":"Chłopcy chodzili do gimnazjum im. Stefana Batorego."},{"v":"c","t":"23 Warszawska Drużyna Harcerska nazywała się „Buki”."},{"v":"d","t":"Bohaterowie należeli do Szarych Szeregów."}]},{"label":"2.","answer":"a","options":[{"v":"a","t":"Alek zmarł na miejscu, podczas walki pod Arsenałem."},{"v":"b","t":"Rudy zmarł kilka dni po odbiciu z rąk gestapo."},{"v":"c","t":"Rudy i Alek zmarli tego samego dnia."},{"v":"d","t":"Zośka przeżył obu przyjaciół o kilka miesięcy."}]},{"label":"3.","answer":"b","options":[{"v":"a","t":"Niemcy w odwecie usunęli pomnik Jana Kilińskiego."},{"v":"b","t":"Tablicę z pomnika Kopernika zdjął Rudy."},{"v":"c","t":"Na murze muzeum pojawił się napis „Ludu Warszawy – jestem tu”."},{"v":"d","t":"Zdjęcie tablicy było akcją małego sabotażu."}]}],"msg":"Prawidłowo: 1c (to „Pomarańczarnia”!), 2a (Alek zmarł 30 marca, cztery dni po akcji), 3b (tablicę zdjął Alek)."},{"section":"Mały sabotaż czy dywersja?","q":"Do każdego działania wybierz: MS – mały sabotaż albo D – dywersja (walka zbrojna).","type":"select","options":["MS","D"],"scale":[[8,4],[7,3],[5,2],[3,1]],"max":4,"rows":[{"label":"1. rozpylanie gazu łzawiącego w kinie","answer":"MS"},{"label":"2. odbicie więźniów pod Arsenałem","answer":"D"},{"label":"3. zdjęcie niemieckiej tablicy z pomnika Kopernika","answer":"MS"},{"label":"4. atak na strażnicę w Sieczychach","answer":"D"},{"label":"5. napis „Pomścimy Wawer”","answer":"MS"},{"label":"6. wysadzanie niemieckich pociągów","answer":"D"},{"label":"7. zerwanie niemieckiej flagi","answer":"MS"},{"label":"8. malowanie kotwicy","answer":"MS"}],"msg":"Prawidłowo: MS – gaz w kinie, tablica Kopernika, napis, flaga, kotwica. D – Arsenał, Sieczychy, pociągi. Pułapka: gaz w kinie to wciąż mały sabotaż – nikt nie strzelał. Punktacja: 8 – 4 p., 7 – 3 p., 5–6 – 2 p., 3–4 – 1 p."},{"q":"Zaznacz WSZYSTKIE zdania prawdziwe o organizacji „Wawer”.","type":"multi","max":2,"items":[{"t":"zajmowała się małym sabotażem","c":1},{"t":"jej nazwa upamiętniała egzekucję mieszkańców Wawra z grudnia 1939 r.","c":1},{"t":"należeli do niej Rudy i Alek","c":1},{"t":"jej nazwa pochodziła od bitwy pod Wawrem z 1920 r.","c":0},{"t":"jej członkowie przeprowadzili akcję pod Arsenałem","c":0},{"t":"była organizacją dorosłych oficerów Wojska Polskiego","c":0}],"msg":"Prawidłowo: mały sabotaż, egzekucja z grudnia 1939, Rudy i Alek. Akcję pod Arsenałem przeprowadziły Grupy Szturmowe (dywersja), nie „Wawer”."},{"section":"Chronologia – pułapki z datami","q":"Wybierz poprawną odpowiedź.","type":"choice","mode":"each","max":4,"options":[],"rows":[{"label":"1. Które wydarzenie było NAJWCZEŚNIEJ?","answer":"c","options":[{"v":"a","t":"aresztowanie Rudego"},{"v":"b","t":"zdjęcie tablicy z pomnika Kopernika"},{"v":"c","t":"egzekucja w Wawrze"},{"v":"d","t":"akcja pod Arsenałem"}]},{"label":"2. Które wydarzenie było NAJPÓŹNIEJ?","answer":"d","options":[{"v":"a","t":"śmierć Alka"},{"v":"b","t":"śmierć Rudego"},{"v":"c","t":"akcja pod Arsenałem"},{"v":"d","t":"śmierć Zośki"}]},{"label":"3. Ile dni minęło od aresztowania Rudego do akcji pod Arsenałem?","answer":"a","options":[{"v":"a","t":"ok. 3 dni"},{"v":"b","t":"ok. 3 tygodnie"},{"v":"c","t":"ok. 3 miesiące"},{"v":"d","t":"ok. pół roku"}]},{"label":"4. W którym roku zginęli WSZYSCY trzej bohaterowie?","answer":"b","options":[{"v":"a","t":"1942"},{"v":"b","t":"1943"},{"v":"c","t":"1944 – w powstaniu warszawskim"},{"v":"d","t":"każdy w innym roku"}]}],"msg":"Prawidłowo: 1c (XII 1939), 2d (20 VIII 1943), 3a (23 → 26 marca 1943), 4b – wszyscy w 1943 r. Pułapka: żaden z nich nie walczył w powstaniu warszawskim – w powstaniu walczył batalion nazwany imieniem Zośki."},{"q":"Uporządkuj chronologicznie (1 – najwcześniej, 5 – najpóźniej).","type":"select","options":["1","2","3","4","5"],"mode":"all","max":2,"rows":[{"label":"A. śmierć Rudego i Alka","answer":"4"},{"label":"B. matura w gimnazjum Batorego","answer":"1"},{"label":"C. akcja pod Arsenałem","answer":"3"},{"label":"D. atak na strażnicę w Sieczychach","answer":"5"},{"label":"E. aresztowanie Rudego","answer":"2"}],"msg":"Prawidłowo: B → E → C → A → D. (2 p. tylko za całą kolejność.)"},{"section":"Kto to?","q":"Którego bohatera dotyczy informacja? Uwaga – niektóre zdania są bardzo podobne.","type":"select","options":["Zośka","Rudy","Alek","Orsza"],"scale":[[8,4],[7,3],[5,2],[3,1]],"max":4,"rows":[{"label":"1. Był torturowany w alei Szucha.","answer":"Rudy"},{"label":"2. Został ranny podczas akcji, którą przeprowadzono, by ratować przyjaciela.","answer":"Alek"},{"label":"3. Naciskał, żeby akcję odbicia Rudego przeprowadzić jak najszybciej.","answer":"Zośka"},{"label":"4. Wydał rozkaz i dowodził całą akcją pod Arsenałem.","answer":"Orsza"},{"label":"5. Zginął jako ostatni z trzech przyjaciół.","answer":"Zośka"},{"label":"6. Był najstarszy z trzech przyjaciół.","answer":"Alek"},{"label":"7. Jego pseudonim brzmiał jak imię dziewczyny.","answer":"Zośka"},{"label":"8. Został odbity, ale mimo to zmarł z powodu tortur.","answer":"Rudy"}],"msg":"Prawidłowo: 1 Rudy, 2 Alek, 3 Zośka, 4 Orsza, 5 Zośka, 6 Alek, 7 Zośka, 8 Rudy."},{"q":"Zaznacz WSZYSTKIE miejsca, które są w książce związane z Rudym po aresztowaniu.","type":"multi","max":2,"items":[{"t":"aleja Szucha (siedziba gestapo)","c":1},{"t":"Pawiak (więzienie)","c":1},{"t":"okolice Arsenału","c":1},{"t":"Sieczychy","c":0},{"t":"Wawer","c":0},{"t":"gimnazjum Batorego","c":0}],"msg":"Prawidłowo: Szucha, Pawiak, Arsenał. Sieczychy dotyczą Zośki."},{"section":"Szare Szeregi i harcerstwo","q":"Wybierz poprawną odpowiedź.","type":"choice","mode":"each","max":4,"options":[],"rows":[{"label":"1. W programie „Dziś – Jutro – Pojutrze” słowo „Jutro” oznaczało","answer":"b","options":[{"v":"a","t":"walkę z okupantem w konspiracji"},{"v":"b","t":"powstanie przeciw Niemcom"},{"v":"c","t":"odbudowę Polski po wojnie"},{"v":"d","t":"naukę w tajnych kompletach"}]},{"label":"2. Najmłodsi harcerze w Szarych Szeregach należeli do","answer":"c","options":[{"v":"a","t":"Grup Szturmowych"},{"v":"b","t":"Bojowych Szkół"},{"v":"c","t":"„Zawiszy”"},{"v":"d","t":"„Wawra”"}]},{"label":"3. Zośka, Rudy i Alek w 1943 r. należeli do","answer":"a","options":[{"v":"a","t":"Grup Szturmowych"},{"v":"b","t":"Bojowych Szkół"},{"v":"c","t":"„Zawiszy”"},{"v":"d","t":"Armii Ludowej"}]},{"label":"4. „Szare Szeregi” to","answer":"d","options":[{"v":"a","t":"nazwa drużyny chłopców z gimnazjum Batorego"},{"v":"b","t":"oddział Wojska Polskiego z września 1939 r."},{"v":"c","t":"organizacja małego sabotażu"},{"v":"d","t":"konspiracyjna nazwa Związku Harcerstwa Polskiego"}]}],"msg":"Prawidłowo: 1b (Dziś – walka, Jutro – powstanie, Pojutrze – odbudowa), 2c, 3a, 4d."},{"q":"Oceń prawdziwość zdań. Uważaj na pojedyncze słowa, które zmieniają sens.","type":"pf","scale":[[8,4],[7,3],[5,2],[3,1]],"max":4,"rows":[{"t":"Niemcy usunęli pomnik Kopernika w odwecie za zdjęcie tablicy.","answer":"F"},{"t":"Niemcy usunęli pomnik Kilińskiego w odwecie za zdjęcie tablicy z pomnika Kopernika.","answer":"P"},{"t":"Akcja pod Arsenałem miała miejsce w Krakowie.","answer":"F"},{"t":"W akcji pod Arsenałem uwolniono tylko Rudego.","answer":"F"},{"t":"Rudy nie wydał nikogo, mimo że był torturowany.","answer":"P"},{"t":"Zośka zginął w powstaniu warszawskim.","answer":"F"},{"t":"Batalion „Zośka” walczył w powstaniu warszawskim.","answer":"P"},{"t":"Bohaterowie książki to postacie wymyślone przez autora.","answer":"F"}],"msg":"Prawidłowo: F (usunięto pomnik Kilińskiego), P, F (Warszawa), F (ok. 21 więźniów), P, F (zginął w 1943 r. pod Sieczychami), P, F (prawdziwe osoby)."},{"section":"Słowa i tytuł","q":"Wybierz poprawną odpowiedź.","type":"choice","mode":"each","max":3,"options":[],"rows":[{"label":"1. Szaniec to","answer":"a","options":[{"v":"a","t":"ziemny wał obronny"},{"v":"b","t":"kamienny mur miejski"},{"v":"c","t":"rodzaj okopu dla jednego żołnierza"},{"v":"d","t":"miejsce pochówku żołnierzy"}]},{"label":"2. W tytule „kamienie” oznaczają","answer":"c","options":[{"v":"a","t":"ruiny zburzonej Warszawy"},{"v":"b","t":"pomniki postawione bohaterom"},{"v":"c","t":"młodych ludzi, którzy oddają życie za ojczyznę"},{"v":"d","t":"broń, której używali harcerze"}]},{"label":"3. Gatunek, do którego zalicza się „Kamienie na szaniec”, to","answer":"b","options":[{"v":"a","t":"powieść historyczna z wymyślonymi bohaterami"},{"v":"b","t":"literatura faktu"},{"v":"c","t":"dramat"},{"v":"d","t":"epopeja"}]}],"msg":"Prawidłowo: 1a, 2c, 3b. Pułapka w 3: to nie powieść historyczna jak „Krzyżacy” – wszystko wydarzyło się naprawdę."},{"q":"Zaznacz WSZYSTKIE prawidłowe pary: pseudonim – imię i nazwisko.","type":"multi","max":2,"items":[{"t":"Zośka – Tadeusz Zawadzki","c":1},{"t":"Rudy – Jan Bytnar","c":1},{"t":"Alek – Aleksy Dawidowski","c":1},{"t":"Alek – Aleksander Kamiński","c":0},{"t":"Rudy – Tadeusz Bytnar","c":0},{"t":"Orsza – Stanisław Broniewski","c":1},{"t":"Zośka – Jan Zawadzki","c":0}],"msg":"Prawidłowo: Zośka – Tadeusz Zawadzki, Rudy – Jan Bytnar, Alek – Aleksy Dawidowski, Orsza – Stanisław Broniewski. Pułapki: Aleksander Kamiński to autor, a imiona Jan i Tadeusz zamienione miejscami."},{"q":"Uzupełnij – wybierz z listy.","type":"fill","mode":"each","max":4,"html":"Rudy został aresztowany w {{0}} 1943 r. Trzy dni później koledzy odbili go w akcji pod {{1}}. Podczas akcji ciężko ranny został {{2}}. Zośka zginął w sierpniu 1943 r. pod {{3}}.","blanks":[{"kind":"select","answer":"marcu","options":[{"v":"lutym","t":"lutym"},{"v":"marcu","t":"marcu"},{"v":"maju","t":"maju"},{"v":"sierpniu","t":"sierpniu"}]},{"kind":"select","answer":"Arsenałem","options":[{"v":"Pawiakiem","t":"Pawiakiem"},{"v":"Arsenałem","t":"Arsenałem"},{"v":"Barbakanem","t":"Barbakanem"},{"v":"Zachętą","t":"Zachętą"}]},{"kind":"select","answer":"Alek","options":[{"v":"Rudy","t":"Rudy"},{"v":"Zośka","t":"Zośka"},{"v":"Alek","t":"Alek"},{"v":"Orsza","t":"Orsza"}]},{"kind":"select","answer":"Sieczychami","options":[{"v":"Wawrem","t":"Wawrem"},{"v":"Sieczychami","t":"Sieczychami"},{"v":"Arsenałem","t":"Arsenałem"},{"v":"Celestynowem","t":"Celestynowem"}]}],"msg":"Prawidłowo: marcu · Arsenałem · Alek · Sieczychami."},{"q":"Która odpowiedź NIE pasuje do pozostałych? (Trzy dotyczą tego samego bohatera, jedna – innego.)","type":"choice","mode":"each","max":2,"options":[],"rows":[{"label":"1.","answer":"c","options":[{"v":"a","t":"„wieczne pióro” do malowania napisów"},{"v":"b","t":"aresztowanie w marcu 1943 r."},{"v":"c","t":"zdjęcie tablicy z pomnika Kopernika"},{"v":"d","t":"tortury w alei Szucha"}]},{"label":"2.","answer":"a","options":[{"v":"a","t":"ciężka rana pod Arsenałem"},{"v":"b","t":"pseudonim jak imię dziewczyny"},{"v":"c","t":"naciskanie na szybkie odbicie Rudego"},{"v":"d","t":"śmierć pod Sieczychami"}]}],"msg":"Prawidłowo: 1c (tablica – Alek; reszta – Rudy), 2a (rana pod Arsenałem – Alek; reszta – Zośka)."}]},{"id":"pol-kamienie-test2","subject":"Polski","added":"2026-11-29","minutes":30,"requireOpen":true,"grade":{"o":"6","pct":97,"pts":"30/31"},"feedback":"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do testu 2 z „Kamieni na szaniec” (29 listopada)</h2>\n  <div class=\"big\">\n    <div><b>ocena 6</b><span>według skali ze statutu szkoły</span></div>\n    <div><b>30 / 31 p.</b><span>wynik po sprawdzeniu (97%)</span></div>\n    <div><b>19 / 20 p.</b><span>zadania zamknięte</span></div>\n    <div><b>11 / 11 p.</b><span>zadania otwarte</span></div>\n    <div><b>12 min</b><span>z 30 minut</span></div>\n  </div>\n  <p><b>Ogromny postęp!</b> Chronologia – tym razem 7 wydarzeń bezbłędnie. „Orsza”, Polska Walcząca, „Dziś – Jutro – Pojutrze”, znaczenie słów – wszystko dobrze. W zadaniach otwartych są konkretne sytuacje z książki: tablica z pomnika Kopernika, akcja pod Arsenałem, Rudy na przesłuchaniach. Tak właśnie trzeba odpowiadać.</p>\n  <h3>Jedna rzecz do zapamiętania</h3>\n  <ul>\n    <li><span class=\"bad\">Zad. 1a – drugi raz!</span> Nazwa drużyny to <b>„Pomarańczarnia”</b> (23 Warszawska Drużyna Harcerska). Napisz ją 3 razy na kartce.</li>\n  </ul>\n  <div class=\"tip\">Odpowiedzi otwarte są dużo staranniejsze niż w teście 1 – pełne zdania, bez błędów, myślniki jak w podręczniku. Na sprawdzianie nie będzie żadnej pomocy, więc ważne, żebyś umiał to napisać <b>własnymi słowami</b>. Jeśli w tym teście coś podpatrzyłeś, to nic – przeczytaj te odpowiedzi jeszcze raz i opowiedz je tacie bez kartki.</div>\n  <h3>Rano przed sprawdzianem</h3>\n  <ul>\n    <li>„Pomarańczarnia”, „Orsza”, kotwica = Polska Walcząca;</li>\n    <li>kolejność: wojna → Wawer → tablica z Kopernika → aresztowanie Rudego → Arsenał → śmierć Rudego i Alka → Sieczychy;</li>\n    <li>w każdej odpowiedzi otwartej: odpowiedź + sytuacja z książki.</li>\n  </ul>\n  <p class=\"note\">Powodzenia jutro!</p>\n</section>","title":"„Kamienie na szaniec” – test 2 (powtórka przed sprawdzianem)","sub":"Twoje błędy z testu 1 + nowe pytania · 11 zadań · 30 minut · w otwartych zawsze podaj sytuację z książki","tasks":[{"section":"Fakty","sectionNote":"Przed kliknięciem „Zakończ” przewiń cały test i sprawdź, czy żadne zadanie nie zostało puste. W zadaniach otwartych pisz tylko treść – dopiski typu „dadada” obniżają ocenę.","q":"Uzupełnij.","type":"fill","mode":"each","max":4,"html":"a) 23 Warszawska Drużyna Harcerska, do której należeli bohaterowie, nosiła nazwę {{0}}.<br>b) Akcją pod Arsenałem dowodził Stanisław Broniewski, pseudonim {{1}}.<br>c) Malowany na murach znak kotwicy to skrót słów {{2}}.<br>d) Książkę napisał harcerz {{3}} (imię i nazwisko).","blanks":[{"kind":"text","accept":["pomaranczar"],"w":200},{"kind":"text","accept":["orsz"],"w":150},{"kind":"text","accept":[["polsk","walcz"]],"w":220},{"kind":"text","accept":[["aleksander","kaminsk"]],"w":240}],"msg":"Prawidłowo: a) „Pomarańczarnia” · b) „Orsza” · c) Polska Walcząca (PW) · d) Aleksander Kamiński."},{"q":"Program Szarych Szeregów nazywał się „Dziś – Jutro – Pojutrze”. Dopasuj, co oznaczało każde słowo.","type":"select","mode":"each","max":3,"options":["walka z okupantem w konspiracji","udział w powstaniu przeciw Niemcom","odbudowa Polski po wojnie","wyjazd na obóz harcerski"],"rows":[{"label":"Dziś","answer":"walka z okupantem w konspiracji"},{"label":"Jutro","answer":"udział w powstaniu przeciw Niemcom"},{"label":"Pojutrze","answer":"odbudowa Polski po wojnie"}],"msg":"Prawidłowo: Dziś – walka z okupantem (mały sabotaż, dywersja), Jutro – powstanie, Pojutrze – odbudowa wolnej Polski."},{"q":"Uporządkuj wydarzenia chronologicznie (1 – najwcześniejsze, 7 – najpóźniejsze).","type":"select","options":["1","2","3","4","5","6","7"],"scale":[[7,3],[5,2],[3,1]],"max":3,"rows":[{"label":"A. akcja pod Arsenałem","answer":"5"},{"label":"B. wybuch II wojny światowej","answer":"1"},{"label":"C. śmierć Zośki pod Sieczychami","answer":"7"},{"label":"D. Niemcy rozstrzeliwują ponad 100 mieszkańców Wawra","answer":"2"},{"label":"E. aresztowanie Rudego","answer":"4"},{"label":"F. śmierć Rudego i Alka","answer":"6"},{"label":"G. Alek zdejmuje niemiecką tablicę z pomnika Kopernika","answer":"3"}],"msg":"Prawidłowo: B (1 IX 1939) → D (XII 1939) → G (1942) → E (23 III 1943) → A (26 III 1943) → F (30 III 1943) → C (20 VIII 1943)."},{"q":"Którego bohatera dotyczy informacja?","type":"select","options":["Zośka","Rudy","Alek"],"mode":"each","max":4,"rows":[{"label":"1. Gestapo przewoziło go więźniarką z alei Szucha na Pawiak.","answer":"Rudy"},{"label":"2. Jego imieniem nazwano batalion walczący w powstaniu warszawskim.","answer":"Zośka"},{"label":"3. Podczas akcji pod Arsenałem został ciężko ranny i zmarł kilka dni później.","answer":"Alek"},{"label":"4. Po śmierci obu przyjaciół długo nie mógł się pogodzić z ich stratą, ale walczył dalej.","answer":"Zośka"}],"msg":"Prawidłowo: 1 Rudy, 2 Zośka (batalion „Zośka”), 3 Alek, 4 Zośka."},{"q":"Oceń prawdziwość zdań. Zaznacz P albo F.","type":"pf","scale":[[6,3],[4,2],[2,1]],"max":3,"rows":[{"t":"Rudy zmarł kilka dni po odbiciu – z powodu obrażeń po torturach.","answer":"P"},{"t":"Alek zginął na miejscu, w czasie walki pod Arsenałem.","answer":"F"},{"t":"Mały sabotaż był przeznaczony głównie dla dorosłych żołnierzy z doświadczeniem wojskowym.","answer":"F"},{"t":"Nazwa organizacji „Wawer” pochodzi od bitwy z wojny polsko-bolszewickiej 1920 r.","answer":"F"},{"t":"Akcja pod Arsenałem odbyła się zaledwie kilka dni po aresztowaniu Rudego.","answer":"P"},{"t":"Bohaterowie książki to prawdziwe osoby, a ich losy opisano zgodnie z faktami.","answer":"P"}],"msg":"Prawidłowo: P, F (zmarł kilka dni później), F (to była działalność młodzieży harcerskiej), F (od egzekucji w Wawrze w grudniu 1939 r.), P (23 → 26 marca), P."},{"q":"Wybierz znaczenie słowa.","type":"choice","mode":"each","max":3,"options":[],"rows":[{"label":"1. szaniec","answer":"b","options":[{"v":"a","t":"wysoka wieża strażnicza"},{"v":"b","t":"ziemny wał obronny, umocnienie"},{"v":"c","t":"podziemne przejście"},{"v":"d","t":"sztandar oddziału"}]},{"label":"2. konspiracja","answer":"c","options":[{"v":"a","t":"jawna działalność polityczna"},{"v":"b","t":"ucieczka za granicę"},{"v":"c","t":"tajna działalność, ukryta przed okupantem"},{"v":"d","t":"współpraca z okupantem"}]},{"label":"3. dywersja","answer":"a","options":[{"v":"a","t":"zbrojne akcje niszczące siły i sprzęt wroga"},{"v":"b","t":"malowanie napisów na murach"},{"v":"c","t":"tajne nauczanie"},{"v":"d","t":"rozdawanie ulotek"}]}],"msg":"Prawidłowo: 1b, 2c, 3a."},{"section":"Zadania otwarte","sectionNote":"Schemat każdej odpowiedzi: <b>odpowiedź + konkretna sytuacja z książki</b> (kto, co zrobił, gdzie/kiedy).","q":"Wyjaśnij przenośnię z tytułu. Kim są „kamienie”, czym jest „szaniec” i dlaczego pasuje to do Zośki, Rudego i Alka?","type":"open","parts":[{"label":"","max":2,"minWords":25,"model":"Szaniec to wał obronny – tu: obrona ojczyzny. Kamienie to młodzi ludzie, którzy oddają za nią życie. Zośka, Rudy i Alek walczyli z okupantem i zginęli w 1943 r., mając ok. 21–22 lata – jak kamienie rzucone na szaniec. (1 p. przenośnia, 1 p. losy bohaterów.)"}]},{"q":"Czym różnił się mały sabotaż od dywersji? Podaj po jednym przykładzie z książki.","type":"open","parts":[{"label":"","max":2,"minWords":25,"model":"Mały sabotaż – akcje bez broni: napisy, kotwice, zrywanie flag, zdjęcie tablicy z pomnika Kopernika (podtrzymanie ducha, ośmieszanie Niemców). Dywersja – akcje zbrojne: akcja pod Arsenałem, atak na strażnicę w Sieczychach. (1 p. różnica, 1 p. przykłady.)"}]},{"q":"Scharakteryzuj Alka. Podaj dwie cechy i każdą uzasadnij konkretną sytuacją z książki.","type":"open","parts":[{"label":"","max":2,"minWords":30,"model":"np. odważny/brawurowy – w biały dzień zdjął niemiecką tablicę z pomnika Kopernika; oddany przyjaciel – wziął udział w akcji pod Arsenałem, by ratować Rudego, i został śmiertelnie ranny; wesoły, pełen energii (Glizda). (Po 1 p. za cechę z sytuacją.)"}]},{"q":"Rudy po aresztowaniu: jak się zachował i co dzięki temu uratował? Napisz 2–3 zdania.","type":"open","parts":[{"label":"","max":2,"minWords":20,"model":"Mimo okrutnych tortur w alei Szucha nie wydał nikogo – nie podał nazwisk ani adresów. Dzięki temu koledzy i cała organizacja uniknęli aresztowań. (1 p. postawa, 1 p. skutek.)"}]},{"q":"Czego uczy przyjaźń Zośki, Rudego i Alka? Napisz co najmniej 50 słów i podaj jedną sytuację z książki.","type":"open","parts":[{"label":"","max":3,"minWords":50,"model":"Uczy lojalności, odpowiedzialności za drugiego człowieka i gotowości do poświęceń. Przyjaciele razem działali w małym sabotażu, a gdy Rudy został aresztowany, Zośka i Alek zaryzykowali życie w akcji pod Arsenałem, by go odbić. Alek zapłacił za to życiem. (1 p. wniosek, 1 p. sytuacja, 1 p. poprawność i spójność.)"}]}]},{"id":"pol-kamienie-test","subject":"Polski","added":"2026-11-29","minutes":45,"requireOpen":true,"grade":{"o":"4−","pct":79,"pts":"37/47"},"feedback":"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do testu z „Kamieni na szaniec” (29 listopada)</h2>\n  <div class=\"big\">\n    <div><b>ocena 4−</b><span>według skali ze statutu szkoły</span></div>\n    <div><b>37 / 47 p.</b><span>wynik po sprawdzeniu (79%)</span></div>\n    <div><b>27 / 32 p.</b><span>zadania zamknięte</span></div>\n    <div><b>10 / 15 p.</b><span>zadania otwarte</span></div>\n    <div><b>19 min</b><span>z 45 minut</span></div>\n  </div>\n  <p><b>Dobrze znasz lekturę!</b> Bohaterowie, pseudonimy, kto co zrobił (zad. 2 i 3 – bezbłędnie), Szare Szeregi, mały sabotaż, prawda/fałsz – wszystko dobrze. W zad. 6 automat dał Ci 1/2, a zaznaczyłeś komplet – poprawiłem, masz 2/2.</p>\n  <h3>Gdzie uciekły punkty w zamkniętych</h3>\n  <ul>\n    <li><span class=\"bad\">Zad. 8 – puste (0/3).</span> Na sprawdzianie puste zadanie = 0 punktów, dlatego liczę je tak samo. Na koniec zawsze przewiń cały test i sprawdź, czy nic nie zostało. <b>Kolejność do zapamiętania:</b> matura (V 1939) → wybuch wojny (1 IX 1939) → Alek zdejmuje tablicę z pomnika Kopernika (1942) → aresztowanie Rudego (23 III 1943) → akcja pod Arsenałem (26 III 1943) → śmierć Zośki pod Sieczychami (20 VIII 1943).</li>\n    <li><span class=\"bad\">Zad. 4a</span> 23 WDH to <b>„Pomarańczarnia”</b> (nie „Buki”).</li>\n    <li><span class=\"bad\">Zad. 9</span> Akcją pod Arsenałem dowodził <b>Stanisław Broniewski „Orsza”</b>, nie Zośka. Zośka dowodził jedną z grup.</li>\n  </ul>\n  <h3>Zadania otwarte</h3>\n  <ul>\n    <li><span class=\"ok\">Zad. 12 (2/2)</span> – dwa przykłady małego sabotażu z celem. Bardzo dobrze.</li>\n    <li><span class=\"bad\">Zad. 11 (1/2)</span> Dobrze: wiersz Słowackiego i poświęcenie bohaterów. Zabrakło wyjaśnienia przenośni: <b>szaniec = wał obronny, kamienie = młodzi ludzie, którzy oddają życie za ojczyznę</b>.</li>\n    <li><span class=\"bad\">Zad. 13 (2/3)</span> Cechy Zośki dobrze dobrane, ale uzasadnienia są ogólne. Podaj <b>konkretną sytuację</b>: odwaga – akcja pod Arsenałem i Sieczychy; przywódca – dowodził grupą, naciskał na szybkie odbicie Rudego.</li>\n    <li><span class=\"bad\">Zad. 14 (1/2)</span> Rudy nikogo nie wydał – dobrze. Brakowało drugiej części pytania: <b>dzięki temu uratował kolegów i całą organizację przed aresztowaniami</b>.</li>\n    <li><span class=\"bad\">Zad. 15 (1/2)</span> Przyjaźń i braterstwo – dobrze. Brakowało sytuacji: <b>Rudy był torturowany i mógł zginąć, więc koledzy zaryzykowali życie, żeby go ratować</b>.</li>\n    <li><span class=\"ok\">Zad. 16 (3/4)</span> Jasne stanowisko i dobry argument z Rudym i Arsenałem. Punkt mniej za „dopychanie” na końcu.</li>\n  </ul>\n  <div class=\"tip\"><b>„dadada”, „add add” nic nie dają.</b> Czytam tylko treść, a na sprawdzianie nauczyciel za takie dopiski może obniżyć ocenę. Zamiast tego dopisz <b>jedno zdanie z przykładem z książki</b> – kto, co zrobił, kiedy. Miałeś jeszcze 25 minut, więc czas był.</div>\n  <h3>Wieczorem powtórz tylko to</h3>\n  <ul>\n    <li>kolejność wydarzeń z zad. 8;</li>\n    <li>„Pomarańczarnia” = 23 WDH, „Orsza” = dowódca akcji pod Arsenałem;</li>\n    <li>tytuł: kamienie rzucane na szaniec = młodzi, którzy oddają życie za ojczyznę.</li>\n  </ul>\n  <p class=\"note\">Powodzenia jutro!</p>\n</section>","title":"„Kamienie na szaniec” – test ze znajomości lektury","sub":"Przed sprawdzianem 30 listopada · 16 zadań · 47 punktów · 45 minut · pisz pełnymi zdaniami","tasks":[{"section":"Autor, bohaterowie, tło","sectionNote":"Zadania zamknięte sprawdzą się same. W zadaniach otwartych pisz pełnymi zdaniami i podawaj konkretne sytuacje z książki – tak samo jak na sprawdzianie. Masz 45 minut, wykorzystaj je.","q":"Wybierz poprawne odpowiedzi.","type":"choice","mode":"each","max":5,"options":[],"rows":[{"label":"1. Autorem „Kamieni na szaniec” jest","answer":"b","options":[{"v":"a","t":"Juliusz Słowacki"},{"v":"b","t":"Aleksander Kamiński"},{"v":"c","t":"Henryk Sienkiewicz"},{"v":"d","t":"Bolesław Prus"}]},{"label":"2. Książka po raz pierwszy ukazała się w konspiracji w roku","answer":"c","options":[{"v":"a","t":"1939"},{"v":"b","t":"1941"},{"v":"c","t":"1943"},{"v":"d","t":"1946"}]},{"label":"3. Pierwsze wydanie ukazało się pod pseudonimem","answer":"a","options":[{"v":"a","t":"Juliusz Górecki"},{"v":"b","t":"Jan Kiliński"},{"v":"c","t":"Kamil Szaniec"},{"v":"d","t":"Orsza"}]},{"label":"4. Zośka, Rudy i Alek chodzili do warszawskiego gimnazjum im.","answer":"d","options":[{"v":"a","t":"Mikołaja Reja"},{"v":"b","t":"Tadeusza Kościuszki"},{"v":"c","t":"Adama Mickiewicza"},{"v":"d","t":"Stefana Batorego"}]},{"label":"5. „Kamienie na szaniec” to","answer":"b","options":[{"v":"a","t":"powieść fantastyczna o wymyślonych bohaterach"},{"v":"b","t":"opowieść o prawdziwych ludziach i wydarzeniach (literatura faktu)"},{"v":"c","t":"dramat przeznaczony do wystawienia w teatrze"},{"v":"d","t":"baśń z morałem"}]}],"msg":"Prawidłowo: 1b, 2c, 3a, 4d, 5b. Wszyscy bohaterowie to prawdziwe osoby, a książka ukazała się w 1943 r. jako wydanie konspiracyjne."},{"q":"Połącz pseudonim z imieniem i nazwiskiem bohatera.","type":"select","mode":"each","max":3,"options":["Tadeusz Zawadzki","Jan Bytnar","Aleksy Dawidowski","Stanisław Broniewski"],"rows":[{"label":"Zośka","answer":"Tadeusz Zawadzki"},{"label":"Rudy","answer":"Jan Bytnar"},{"label":"Alek","answer":"Aleksy Dawidowski"}],"msg":"Prawidłowo: Zośka – Tadeusz Zawadzki, Rudy – Jan Bytnar, Alek – Aleksy Dawidowski. (Stanisław Broniewski „Orsza” dowodził akcją pod Arsenałem.)"},{"q":"Którego bohatera dotyczy informacja? Wybierz: Zośka, Rudy albo Alek.","type":"select","options":["Zośka","Rudy","Alek"],"scale":[[8,4],[6,3],[4,2],[2,1]],"max":4,"rows":[{"label":"1. Pseudonim zawdzięczał kolorowi włosów.","answer":"Rudy"},{"label":"2. Pseudonim wziął się od jego dziewczęcej urody i nieśmiałości.","answer":"Zośka"},{"label":"3. Zdjął niemiecką tablicę z pomnika Mikołaja Kopernika.","answer":"Alek"},{"label":"4. Wymyślił „wieczne pióro” do szybkiego malowania napisów na murach.","answer":"Rudy"},{"label":"5. W marcu 1943 r. został aresztowany przez gestapo i był torturowany.","answer":"Rudy"},{"label":"6. Został śmiertelnie ranny podczas akcji pod Arsenałem.","answer":"Alek"},{"label":"7. Zginął w sierpniu 1943 r. podczas ataku na strażnicę w Sieczychach.","answer":"Zośka"},{"label":"8. W drużynie nazywano go także „Glizdą”.","answer":"Alek"}],"msg":"Prawidłowo: 1 Rudy, 2 Zośka, 3 Alek, 4 Rudy, 5 Rudy, 6 Alek, 7 Zośka, 8 Alek. Punktacja: 8 dobrze – 4 p., 6–7 – 3 p., 4–5 – 2 p., 2–3 – 1 p."},{"q":"Uzupełnij.","type":"fill","mode":"each","max":3,"html":"a) Chłopcy należeli do 23 Warszawskiej Drużyny Harcerskiej, którą nazywano {{0}}.<br>b) Konspiracyjna nazwa harcerstwa w czasie okupacji to {{1}}.<br>c) Organizacja małego sabotażu, do której należeli Rudy i Alek, nosiła nazwę {{2}}.","blanks":[{"kind":"text","accept":["pomaranczar"],"w":200},{"kind":"text","accept":["szare szeregi","szarych szeregow"],"w":200},{"kind":"text","accept":["wawer"],"w":150}],"msg":"Prawidłowo: a) „Pomarańczarnia” · b) Szare Szeregi · c) Wawer."},{"q":"Szare Szeregi dzieliły się według wieku na trzy grupy. Wpisz ich nazwy.","type":"fill","mode":"each","max":3,"html":"najmłodsi (12–14 lat): {{0}}<br>starsi (15–17 lat): {{1}}<br>najstarsi (od 18 lat): {{2}}","blanks":[{"kind":"text","accept":["zawisz"],"w":200},{"kind":"text","accept":["bojowe szkol","=bs"],"w":200},{"kind":"text","accept":["grupy szturmowe","grup szturmow","=gs"],"w":200}],"msg":"Prawidłowo: „Zawisza” · Bojowe Szkoły (BS) · Grupy Szturmowe (GS)."},{"section":"Mały sabotaż i walka","q":"Zaznacz WSZYSTKIE działania, które należały do małego sabotażu.","type":"multi","max":2,"items":[{"t":"malowanie na murach znaku Polski Walczącej (kotwicy)","c":1},{"t":"napisy „Pomścimy Wawer”","c":1},{"t":"zrywanie niemieckich flag","c":1},{"t":"rozpylanie gazu łzawiącego w kinach dla Polaków","c":1},{"t":"wysadzanie torów i mostów","c":0},{"t":"odbijanie więźniów z rąk gestapo","c":0},{"t":"wykonywanie wyroków na gestapowcach","c":0}],"msg":"Prawidłowo: kotwica, „Pomścimy Wawer”, zrywanie flag, gaz w kinach. Wysadzanie mostów, odbijanie więźniów i wyroki to już dywersja – walka zbrojna. (2 p. tylko za komplet bez błędów.)"},{"q":"Oceń prawdziwość zdań. Zaznacz P albo F.","type":"pf","scale":[[8,4],[6,3],[4,2],[2,1]],"max":4,"rows":[{"t":"Nazwa organizacji „Wawer” upamiętniała mieszkańców tej podwarszawskiej miejscowości rozstrzelanych przez Niemców w grudniu 1939 r.","answer":"P"},{"t":"Mały sabotaż polegał przede wszystkim na zbrojnych atakach na niemieckie posterunki.","answer":"F"},{"t":"Napis „Tylko świnie siedzą w kinie” zniechęcał Polaków do chodzenia do kin prowadzonych przez Niemców.","answer":"P"},{"t":"Po zdjęciu tablicy z pomnika Kopernika Niemcy w odwecie usunęli pomnik Jana Kilińskiego.","answer":"P"},{"t":"Na murze muzeum, w którym schowano pomnik Kilińskiego, pojawił się napis: „Ludu Warszawy – jestem tu. Jan Kiliński”.","answer":"P"},{"t":"Rudego przesłuchiwano w siedzibie gestapo w alei Szucha i więziono na Pawiaku.","answer":"P"},{"t":"Akcja pod Arsenałem odbyła się w 1944 r., w czasie powstania warszawskiego.","answer":"F"},{"t":"Rudy i Alek zmarli tego samego dnia – 30 marca 1943 r.","answer":"P"}],"msg":"Prawidłowo: P, F (to dywersja – mały sabotaż to napisy, flagi, ulotki), P, P, P, P, F (26 marca 1943 r.), P."},{"q":"Uporządkuj wydarzenia chronologicznie (1 – najwcześniejsze, 6 – najpóźniejsze).","type":"select","options":["1","2","3","4","5","6"],"scale":[[6,3],[4,2],[2,1]],"max":3,"rows":[{"label":"A. aresztowanie Rudego","answer":"4"},{"label":"B. matura chłopców w gimnazjum Batorego","answer":"1"},{"label":"C. śmierć Zośki pod Sieczychami","answer":"6"},{"label":"D. zdjęcie przez Alka tablicy z pomnika Kopernika","answer":"3"},{"label":"E. wybuch II wojny światowej","answer":"2"},{"label":"F. akcja pod Arsenałem","answer":"5"}],"msg":"Prawidłowo: B (maj 1939) → E (1 IX 1939) → D (1942) → A (23 III 1943) → F (26 III 1943) → C (20 VIII 1943)."},{"q":"Akcja pod Arsenałem. Wybierz poprawne odpowiedzi.","type":"choice","mode":"each","max":3,"options":[],"rows":[{"label":"1. Celem akcji było","answer":"b","options":[{"v":"a","t":"wysadzenie niemieckiego magazynu broni"},{"v":"b","t":"odbicie Rudego i innych więźniów przewożonych z alei Szucha na Pawiak"},{"v":"c","t":"zdobycie dokumentów gestapo"},{"v":"d","t":"zerwanie niemieckiej flagi z Arsenału"}]},{"label":"2. Całą akcją dowodził","answer":"a","options":[{"v":"a","t":"Stanisław Broniewski „Orsza”"},{"v":"b","t":"Tadeusz Zawadzki „Zośka”"},{"v":"c","t":"Aleksy Dawidowski „Alek”"},{"v":"d","t":"Aleksander Kamiński"}]},{"label":"3. W wyniku akcji","answer":"c","options":[{"v":"a","t":"udało się uwolnić tylko Rudego"},{"v":"b","t":"nie udało się uwolnić nikogo"},{"v":"c","t":"uwolniono Rudego i ok. 20 innych więźniów"},{"v":"d","t":"wszyscy uczestnicy wrócili bez ran"}]}],"msg":"Prawidłowo: 1b, 2a (Orsza), 3c – uwolniono 21 więźniów, ale Alek został śmiertelnie ranny, a Rudy zmarł kilka dni później z powodu tortur."},{"section":"Tytuł","q":"Tytuł książki pochodzi z wiersza. Przeczytaj fragment i uzupełnij.","pre":"<div class=\"source\">Lecz zaklinam – niech żywi nie tracą nadziei<br>I przed narodem niosą oświaty kaganiec;<br>A kiedy trzeba – na śmierć idą po kolei,<br>Jak kamienie przez Boga rzucane na szaniec!</div>","type":"fill","mode":"each","max":2,"html":"Autor wiersza: {{0}} · Tytuł wiersza: {{1}}","blanks":[{"kind":"text","accept":["slowack"],"w":200},{"kind":"text","accept":["testament"],"w":200}],"msg":"Prawidłowo: Juliusz Słowacki, „Testament mój”."},{"q":"Wyjaśnij, co oznacza tytuł „Kamienie na szaniec” i dlaczego pasuje do losów bohaterów.","type":"open","parts":[{"label":"","max":2,"minWords":25,"model":"Szaniec to wał obronny, a kamienie to ludzie, którzy oddają za niego życie. Młodzi bohaterowie – Zośka, Rudy, Alek – jak kamienie budujące szaniec poświęcili się dla ojczyzny: walczyli z okupantem i zginęli młodo, w 1943 r. (1 p. – znaczenie przenośni, 1 p. – odniesienie do losów bohaterów.)"}]},{"section":"Zadania otwarte","sectionNote":"W każdej odpowiedzi podaj przykład z książki: kto, co zrobił, w jakiej sytuacji.","q":"Podaj dwa przykłady akcji małego sabotażu z książki. Przy każdym napisz, po co ją prowadzono (jaki był jej cel).","type":"open","parts":[{"label":"","max":2,"minWords":25,"model":"np. malowanie kotwicy i napisów „Pomścimy Wawer” – podtrzymywało ducha Polaków i pokazywało, że opór trwa; zerwanie niemieckiej flagi / zdjęcie tablicy z pomnika Kopernika – ośmieszało okupanta; gaz w kinach – zniechęcał do oglądania niemieckiej propagandy. (Po 1 p. za przykład z celem.)"}]},{"q":"Scharakteryzuj Zośkę. Podaj trzy cechy i każdą uzasadnij przykładem z książki.","type":"open","parts":[{"label":"","max":3,"minWords":40,"model":"np. odpowiedzialny i wymagający od siebie – pracował nad swoimi wadami, był dowódcą; odważny – walczył w akcji pod Arsenałem i zginął pod Sieczychami; wierny przyjaciel – przeżył śmierć Rudego i Alka, podjął decyzję o odbiciu Rudego; nieśmiały/skromny – stąd pseudonim. (Po 1 p. za cechę z uzasadnieniem.)"}]},{"q":"Jak zachował się Rudy po aresztowaniu i torturach? Dlaczego jego postawa była tak ważna dla kolegów i organizacji?","type":"open","parts":[{"label":"","max":2,"minWords":25,"model":"Rudy był okrutnie torturowany na Szucha, ale nikogo nie wydał – nie podał nazwisk ani adresów. Dzięki temu uratował kolegów i całą organizację przed aresztowaniami. (1 p. postawa, 1 p. znaczenie.)"}]},{"q":"Wyjaśnij, czym kierowali się koledzy, decydując się na akcję odbicia Rudego, choć była bardzo niebezpieczna. Użyj słów: przyjaźń, braterstwo lub harcerskie ideały.","type":"open","parts":[{"label":"","max":2,"minWords":25,"model":"Kierowali się przyjaźnią i harcerskim braterstwem – nie mogli zostawić przyjaciela w rękach gestapo. Wiedzieli, że Rudy jest torturowany i może zginąć; byli gotowi zaryzykować życie, żeby go ratować. Zośka naciskał, by akcję przeprowadzić jak najszybciej. (1 p. motyw, 1 p. odniesienie do sytuacji.)"}]},{"q":"Krótka wypowiedź (co najmniej 60 słów): Czy bohaterów „Kamieni na szaniec” można nazwać zwykłymi chłopcami, czy bohaterami? Przedstaw swoje zdanie i podaj dwa argumenty z książki.","type":"open","parts":[{"label":"","max":4,"minWords":60,"model":"Stanowisko + 2 argumenty. Np.: Byli zwykłymi chłopcami – uczyli się, zdawali maturę, żartowali, mieli przyjaciół i marzenia. Ale stali się bohaterami, bo w czasie wojny wybrali walkę: Alek zdjął tablicę z pomnika Kopernika, Rudy nie wydał nikogo mimo tortur, Zośka poprowadził kolegów i zginął pod Sieczychami. (1 p. stanowisko, 2 p. argumenty z przykładami, 1 p. poprawność i spójność.)"}]}]},{"id":"e8-pol-diag-1","subject":"E8P","added":"2026-11-09","minutes":80,"requireOpen":true,"title":"E8 Polski – test diagnozujący, część 1: czytanie i język","sub":"Arkusz CKE, egzamin ósmoklasisty, maj 2026 · zadania 1–17 · 25 punktów","tasks":[{"section":"Tekst 1: Stanisław Lem, „Przyjaciel Automateusza”","sectionNote":"Najpierw przeczytaj cały tekst, potem rozwiązuj zadania 1–8. Tekst jest nad zadaniem 1 – wracaj do niego.","num":1,"q":"Zadanie 1. Na podstawie fragmentu utworu oceń prawdziwość stwierdzeń.","pre":"<div class=\"source\"><b>Stanisław Lem, PRZYJACIEL AUTOMATEUSZA</b><br>\nPewien robot, mając wyruszyć w daleką a niebezpieczną drogę, posłyszał o wielce pożytecznym urządzeniu, które wynalazca jego nazwał elektrycznym przyjacielem. Pomyślał, że raźniej mu będzie na duszy, jeśli otrzyma towarzysza, choćby miała nim być tylko maszyna, udał się więc do wynalazcy i poprosił, aby opowiedział o sztucznym przyjacielu.<br>\n– Służę ci – odparł wynalazca. (Jak wiadomo, w bajkach wszyscy się „tykają”*, nawet smoków nie tytułuje się panami i jedynie do królów trzeba się odzywać w liczbie mnogiej). To mówiąc, wyjął z kieszeni garść metalowych ziarenek, podobnych do drobnego śrutu.<br>\n– Co to jest? – zdziwił się robot.<br>\n– A jak się nazywasz, bo zapomniałem cię o to zapytać we właściwym miejscu tej bajki? – spytał wynalazca.<br>\n– Nazywam się Automateusz.<br>\n– To dla mnie za długie, będę cię nazywał Automkiem.<br>\n– Kiedy to od Automasza, ale niech ci będzie – odparł tamten.<br>\n– A zatem, mój zacny Automku, masz przed sobą garść elektroprzyjaciół. Musisz wiedzieć, że z powołania i specjalizacji jestem miniaturyzatorem. To znaczy urządzenia wielkie i ciężkie zmieniam na małe i przenośne. Każde takie ziarenko jest koncentratem elektrycznego myślenia, niezmiernie wszechstronnym i rozumnym. Nie powiem ci, że to geniusz, gdyż byłaby to przesada, podobna do fałszywej reklamy. Co prawda, zamiarem moim jest właśnie stworzyć elektrycznych geniuszów i nie spocznę, póki nie zrobię tak malutkich, aby ich można było nosić w kieszeni tysiące; dopiero kiedy wsypię ich do worków i będę sprzedawał na wagę, jak piasek, dopnę wymarzonego celu. Ale mniejsza o te moje plany na przyszłość, na razie sprzedaję elektroprzyjaciół na sztuki, i to niedrogo: za jednego biorę tyle, ile zaważy, w brylantach. Przyznasz chyba, jaka to umiarkowana cena, wziąwszy pod uwagę, że możesz takiego elektroprzyjaciela włożyć do ucha, gdzie będzie ci szeptał dobre rady i służył wszelką informacją. […] Czy bierzesz go? Gdybyś reflektował na tuzin, mógłbym odstąpić taniej…<br>\n– Nie, na razie wystarczy mi jeden – odparł Automateusz. – Ale chciałbym jeszcze wiedzieć, czego właściwie mogę się po nim spodziewać? Czy potrafi dopomóc w ciężkiej sytuacji życiowej?<br>\n– Jasne, przecież po to właśnie jest! – odparł pogodnie wynalazca. Podrzucił na dłoni garść ziaren, lśniących metalicznie, gdyż były sporządzone z rzadkich metali, i ciągnął: – Oczywiście, nie możesz liczyć na pomoc w sensie fizycznym, ale nie o nią przecież chodzi. Pokrzepiające uwagi, dobre i bystre rady, rozsądne refleksje, korzystne dla ciebie wskazania, napomnienia, przestrogi, jak również słowa otuchy, sentencje, dodające wiary we własne siły, oraz głębokie myśli, pozwalające sprostać każdej, jakiejkolwiek trudnej, a nawet groźnej sytuacji – oto tylko drobna część repertuaru moich elektroprzyjaciół. Są absolutnie oddani, wierni, stale przytomni, bo nigdy nie śpią, są też nad wyraz trwali, estetyczni, a sam widzisz, jacy poręczni! Więc jak, bierzesz tylko jednego?<br>\n– Tak – odparł Automateusz. – Powiedz mi jeszcze, proszę, co będzie, jeżeli mi go ktoś ukradnie? Czy wróci do mnie? Czy doprowadzi złodzieja do zguby?<br>\n– Co to, to nie – odrzekł wynalazca. – Będzie mu służył tak samo pilnie i wiernie jak poprzednio tobie. Nie możesz wymagać zbyt wiele, mój Automku, nie opuści cię w biedzie, jeśli ty jego nie opuścisz. Ale to ci nie grozi, jeżeli tylko włożysz go do ucha i będziesz miał je zawsze zatkane watą…<br>\n– Dobrze – zgodził się Automateusz. – A jak mam do niego mówić?<br>\n– Wcale nie musisz mówić, wystarczy, abyś bezdźwięcznie wyszeptał cokolwiek, a usłyszy cię doskonale. Co do jego imienia, to zwie się Wuch. Możesz mówić doń „mój Wuchu”, to wystarczy.<br>\n– Doskonale – odparł Automateusz.<br>\nZważyli Wucha, wynalazca otrzymał zań ładny brylancik, a robot, uspokojony, że ma już towarzysza, bliską duszę na daleką drogę, ruszył przed siebie.\n<cite>Stanisław Lem, Przyjaciel Automateusza, [w:] tenże, Bajki robotów, Kraków 2017. * tykać się – mówić komuś „ty”, po imieniu.</cite></div>","type":"pf","mode":"all","max":1,"rows":[{"t":"Automateusz spotkał się z wynalazcą, aby nakłonić go do stworzenia elektrycznego przyjaciela.","answer":"F"},{"t":"Automateusz oczekiwał, że elektryczny przyjaciel będzie dla niego wsparciem podczas podróży.","answer":"P"}],"msg":"Prawidłowo: F, P."},{"num":2,"q":"Zadanie 2. Która informacja jest NIEZGODNA z treścią fragmentu?","type":"choice","mode":"all","max":1,"rows":[{"label":"","answer":"B"}],"options":[{"v":"A","t":"Wynalazca zamierzał kontynuować pracę nad miniaturyzowaniem elektrycznych przyjaciół."},{"v":"B","t":"Wynalazca obiecał Automateuszowi, że elektryczny przyjaciel będzie mu zawsze wierny, niezależnie od okoliczności."},{"v":"C","t":"Wynalazca wyposażył elektrycznego przyjaciela w umiejętność wspierania swojego towarzysza podróży."},{"v":"D","t":"Wynalazca wyjaśnił Automateuszowi, że na cenę elektrycznego przyjaciela wpływa jego waga."}],"msg":"Prawidłowo: B."},{"num":3,"q":"Zadanie 3. Wynalazca, mówiąc „Służę ci”, zwrócił się do Automateusza na „ty”, co według narratora jest zgodne z zasadami","type":"choice","mode":"all","max":1,"rows":[{"label":"","answer":"A"}],"options":[{"v":"A","t":"przyjętymi w świecie bajek."},{"v":"B","t":"komunikowania się z robotami."},{"v":"C","t":"zwracania się do ludzi młodych."},{"v":"D","t":"obowiązującymi wśród znajomych."}],"msg":"Prawidłowo: A."},{"num":4,"q":"Zadanie 4. Perswazja to «przekonywanie kogoś, aby zrobił coś lub zachował się w sposób, jakiego chce inna osoba» (wsjp.pl). Do tezy sformułuj argument, odwołując się do tej definicji i do fragmentu utworu. Teza: Wynalazca, z którym spotkał się Automateusz, dobrze opanował sztukę perswazji.","type":"open","parts":[{"label":"Argument","max":1,"minWords":8,"model":"Wynalazca wymienił mnóstwo zalet elektroprzyjaciela (rady, otucha, wierność, trwałość) i przekonał robota, że cena jest umiarkowana – w efekcie Automateusz kupił Wucha."}]},{"num":5,"q":"Zadanie 5. Oceń prawdziwość stwierdzeń.","type":"pf","mode":"all","max":1,"rows":[{"t":"Z pierwszego akapitu fragmentu wynika, że narrator wie, o czym myśli Automateusz.","answer":"P"},{"t":"Zdanie umieszczone w nawiasie jest komentarzem narratora do pierwszej wypowiedzi wynalazcy.","answer":"P"}],"msg":"Prawidłowo: P, P."},{"num":6,"q":"Zadanie 6. Oceń prawdziwość stwierdzeń.","type":"pf","mode":"all","max":1,"rows":[{"t":"Wyrazy „brylant” i „brylancik” należą do tej samej rodziny wyrazów.","answer":"P"},{"t":"W wyrazie „brylancik” formant pełni tę samą funkcję co formant w wyrazie „ziarenko”.","answer":"P"}],"msg":"Prawidłowo: P, P (oba formanty tworzą zdrobnienie)."},{"num":7,"q":"Zadanie 7. W reklamie wynalazcy brakuje trzech przecinków. Zaznacz TRZY miejsca, w których trzeba wstawić przecinek.","pre":"<div class=\"source\">Jeśli potrzebujesz towarzysza przyjdź do mnie. Możesz zyskać przyjaciela, który wesprze Cię w każdej sytuacji. Będzie wierny i stale przytomny, a przy tym estetyczny poręczny i trwały. Zapłacisz w brylantach – tyle, ile waży. Kupując kilku elektroprzyjaciół masz gwarancję korzystnego rabatu.<cite>Wynalazca</cite></div>","type":"multi","max":1,"items":[{"t":"po „towarzysza” (…towarzysza, przyjdź…)","c":1},{"t":"po „zyskać” (…zyskać, przyjaciela…)"},{"t":"po „wierny” (…wierny, i stale…)"},{"t":"po „estetyczny” (…estetyczny, poręczny…)","c":1},{"t":"po „poręczny” (…poręczny, i trwały…)"},{"t":"po „Kupując” (Kupując, kilku…)"},{"t":"po „elektroprzyjaciół” (…elektroprzyjaciół, masz…)","c":1}],"msg":"Prawidłowo: towarzysza, | estetyczny, | elektroprzyjaciół, (punkt tylko za wszystkie trzy i bez zbędnych)."},{"num":"8.1","q":"Zadanie 8.1. Wypowiedzenie „Każde takie ziarenko jest koncentratem elektrycznego myślenia, niezmiernie wszechstronnym i rozumnym” jest zdaniem …, podobnie jak wypowiedzenie …","type":"choice","mode":"all","max":1,"options":[],"rows":[{"label":"Jest zdaniem","answer":"A","options":[{"v":"A","t":"pojedynczym"},{"v":"B","t":"złożonym"}]},{"label":"podobnie jak wypowiedzenie","answer":"D","options":[{"v":"C","t":"Gdybyś reflektował na tuzin, mógłbym odstąpić taniej"},{"v":"D","t":"A zatem, mój zacny Automku, masz przed sobą garść elektroprzyjaciół"}]}],"msg":"Prawidłowo: A, D."},{"num":"8.2","q":"Zadanie 8.2. Przekształć trzy zdania pojedyncze w JEDNO zdanie wielokrotnie złożone, zachowując sens. Użyj DWÓCH spójników z ramki: czy, i, którzy, lub, ponieważ, więc. Oceniana jest interpunkcja. 1. Wynalazcy udało się stworzyć elektroprzyjaciół. 2. Elektroprzyjaciele byli niewielkich rozmiarów. 3. Elektroprzyjaciele mieścili się nawet w kieszeni.","type":"open","parts":[{"label":"Twoje zdanie","max":2,"minWords":10,"model":"Wynalazcy udało się stworzyć elektroprzyjaciół, którzy byli niewielkich rozmiarów, więc mieścili się nawet w kieszeni."}]},{"section":"Lektury","num":9,"q":"Zadanie 9. Przygotowujesz prezentację o przyjaźni i chcesz ją zilustrować zdjęciami nawiązującymi do „Małego Księcia”. Wybierz DWA zdjęcia i wyjaśnij związek każdego z nich z tematem PRZYJAŹNI w „Małym Księciu”.","pre":"<figure><img src=\"img/e8p_09.jpg\" alt=\"Sześć zdjęć: 1 – łan zboża, 2 – pustynia, 3 – lecące dzikie ptaki, 4 – żmija, 5 – czerwona róża, 6 – lis\" width=\"700\"></figure>","type":"open","parts":[{"label":"Zdjęcie numer … – wyjaśnienie","max":1,"minWords":10,"model":"np. 1 – kolor zboża przypominał Lisowi złote włosy Małego Księcia."},{"label":"Zdjęcie numer … – wyjaśnienie","max":1,"minWords":10,"model":"np. 6 – Lis wytłumaczył Małemu Księciu, czym jest przyjaźń i oswajanie."}]},{"num":"10.1","q":"Zadanie 10. Przeczytaj fragment: „Drugi wynalazek był jeszcze bardziej pomysłowy. Wynalazca nazwał go »wiecznym piórem«. […] za jego pomocą można było pisać farbą wielkie i grube litery na wysokości trzech do czterech metrów. Ku pochwale Rudego stwierdzić należy, że »wieczne pióro« było niewielkie i łatwo dawało się ukryć nawet pod marynarką. […] Całe słowo pisało się jednym zamachem.” 10.1. Podaj tytuł lektury obowiązkowej, z której pochodzi fragment.","type":"fill","mode":"each","max":1,"html":"Tytuł lektury: {{0}}","blanks":[{"kind":"text","accept":[["kamienie","szaniec"]],"w":300}],"msg":"Prawidłowo: „Kamienie na szaniec” A. Kamińskiego."},{"num":"10.2","q":"Zadanie 10.2. Czy prawdziwe jest – Twoim zdaniem – twierdzenie, że bohater z fragmentu podejmował się pracy nad wynalazkami, aby zaspokoić swoje ambicje? Przedstaw stanowisko i uzasadnij je, odwołując się do znajomości CAŁEGO utworu.","type":"open","parts":[{"label":"Stanowisko i uzasadnienie","max":1,"minWords":20,"model":"Nie – Rudy konstruował wynalazki, by służyć ojczyźnie i walczyć z okupantem w ramach Małego Sabotażu (napisy, akcje „Wawra”), nie dla własnej sławy."}]},{"section":"Tekst 2: Stephen Hawking, „Czy możemy kształtować naszą przyszłość?”","num":11,"q":"Zadanie 11. Przyporządkuj akapitom 3, 5 i 7 pytania, na które odpowiadają (A–E). Dwa pytania nie pasują.","pre":"<div class=\"source\"><b>Stephen Hawking, CZY MOŻEMY KSZTAŁTOWAĆ NASZĄ PRZYSZŁOŚĆ?</b><br>\n[1] Gdy pomyślę o geniuszu, od razu przychodzi mi do głowy Einstein. Skąd się wzięły jego genialne idee? Być może z połączenia takich cech jak wnikliwa intuicja, nieschematyczne myślenie i wybitny intelekt. Einstein potrafił zajrzeć pod powierzchnię rzeczywistości, aby dotrzeć do jej głębokiej struktury. Nie ulegał dyktatowi zdrowego rozsądku. Miał odwagę zgłębiać idee, które innym zdawały się niedorzeczne. I to wyzwoliło kreatywne moce jego umysłu, co zapewniło mu rangę największego geniusza nie tylko jego czasów, lecz także wszystkich czasów.<br>\n[2] Sto lat później fizycy wiedzą znacznie więcej o wszechświecie aniżeli Einstein. Dysponujemy obecnie potężnymi narzędziami badawczymi, jak akceleratory cząstek, superkomputery czy teleskopy kosmiczne. A jednak wyobraźnia nadal ma ogromne znaczenie. Dzięki niej możemy m.in. przemieszczać się bez ograniczeń w czasie i przestrzeni czy rozpatrywać najbardziej egzotyczne zjawiska przyrody.<br>\n[3] Jako małego chłopca niezwykle interesowało mnie, jak rozmaite rzeczy działają. W owych czasach można było po prostu coś rozebrać i podpatrzeć mechanizm. Nie zawsze udawało się ponownie złożyć zabawki, które rozłożyłem na części, jednak niewątpliwie w ten sposób nauczyłem się więcej niż współcześnie chłopiec lub dziewczynka, którzy próbowali zrobić to samo ze smartfonem.<br>\n[4] Moja obecna praca również polega na dociekaniu, jak coś działa, tyle że w znacznie większej skali. Już nie demontuję miniaturowych kolejek, lecz usiłuję dojść do tego, jak działa wszechświat. Jest to skomplikowane zajęcie, które fascynowało mnie i przyprawiało o dreszcz emocji przez całe moje dorosłe życie. Poszczęściło mi się, że żyłem w okresie wspaniałego rozkwitu obranej przeze mnie dyscypliny, kosmologii, która zajmuje się badaniem początków wszechświata.<br>\n[5] Obecnie, dzięki pracom teoretycznym i sukcesom badań eksperymentalnych, kosmologia doprowadziła do tego, że wszechświat ma przed nami coraz mniej tajemnic. Jednak nadal są wielkie pytania, na które nie znamy odpowiedzi, i przed nami jest jeszcze wiele pracy.<br>\n[6] Co więc czeka tych, którzy są młodzi w chwili obecnej? Mogę powiedzieć z pełnym przekonaniem, że ich przyszłość będzie uzależniona od nauki i techniki w większym stopniu niż wcześniejszych pokoleń. Będą oni musieli poznać naukę lepiej niż ktokolwiek przed nimi, gdyż będzie ona stanowić o ich codziennym życiu.<br>\n[7] Tak naprawdę nie wiemy, na czym będzie polegać następne wielkie odkrycie naukowe ani kto tego dokona. Jeżeli ukażemy satysfakcję, jaką dają odkrycia, zastosujemy innowacyjne i przystępne sposoby upowszechniania wiedzy, to istotnie zwiększymy szansę na odnalezienie nowego Einsteina i zainspirowanie go do podjęcia pracy naukowej. Kimkolwiek on się okaże.<br>\n[8] Pamiętajcie zatem, aby kierować wzrok ku gwiazdom, a nie – patrzeć na własne stopy. Próbujcie rozeznać się w tym, co widzicie, i zadawajcie sobie pytanie, dlaczego wszechświat w ogóle istnieje. Bądźcie dociekliwi. Najważniejsze, aby się nie poddawać. Puśćcie wodze swojej wyobraźni. Kształt przyszłości zależy od was.\n<cite>Na podstawie: Stephen Hawking, Krótkie odpowiedzi na wielkie pytania, Poznań 2018.</cite></div>\n<ul class=\"list\"><li>A. Czym pasjonował się Hawking w dzieciństwie?</li><li>B. Jakie cechy charakteryzowały Einsteina jako naukowca?</li><li>C. Do czego naukowcom może być potrzebna wyobraźnia?</li><li>D. Co może zachęcić uczonych do podjęcia pracy naukowej?</li><li>E. Czy kosmologia wyjaśniła już wszystkie zagadki wszechświata?</li></ul>","type":"select","options":["A","B","C","D","E"],"scale":[[3,2],[2,1]],"max":2,"rows":[{"label":"Akapit 3.","answer":"A"},{"label":"Akapit 5.","answer":"E"},{"label":"Akapit 7.","answer":"D"}],"msg":"Prawidłowo: 3 – A, 5 – E, 7 – D."},{"num":12,"q":"Zadanie 12. Które stwierdzenie jest zgodne z treścią tekstu Hawkinga?","type":"choice","mode":"all","max":1,"rows":[{"label":"","answer":"A"}],"options":[{"v":"A","t":"Połączenie wyobraźni i nauki prowadzi do lepszego poznania świata."},{"v":"B","t":"Obecny stan wiedzy zniechęca ludzi do podejmowania badań naukowych."},{"v":"C","t":"W kolejnych latach wpływ nauki i techniki na nasze życie będzie stopniowo malał."},{"v":"D","t":"Dzięki pracy kosmologów uda się wkrótce odkryć wszystkie tajemnice wszechświata."}],"msg":"Prawidłowo: A."},{"num":13,"q":"Zadanie 13. Z pierwszego akapitu wynika, że autor uważa Einsteina za geniusza wszech czasów ze względu między innymi na","type":"choice","mode":"all","max":1,"rows":[{"label":"","answer":"B"}],"options":[{"v":"A","t":"powszechnie uznane podejście do nauki."},{"v":"B","t":"odwagę i kreatywność w sposobie rozumowania."},{"v":"C","t":"opieranie się na zweryfikowanych wynikach badań."},{"v":"D","t":"dystans wobec postaw badawczych opartych na intuicji."}],"msg":"Prawidłowo: B."},{"num":14,"q":"Zadanie 14. Wyjaśnij, jaki związek zachodzi między treścią akapitów 3. i 4.","type":"open","parts":[{"label":"Wyjaśnienie","max":1,"minWords":10,"model":"Akapit 4 kontynuuje 3: ciekawość, jak coś działa, z dzieciństwa (zabawki) towarzyszy autorowi w pracy naukowej – teraz bada, jak działa wszechświat."}]},{"num":15,"q":"Zadanie 15. Spośród lektur obowiązkowych wybierz tę, której bohater kierował się zasadą „Najważniejsze, aby się nie poddawać”. Podaj tytuł i bohatera. Uzasadnij wybór, przywołując sytuację z lektury.","pre":"<p class=\"note\">Lektury obowiązkowe kl. VII–VIII: Opowieść wigilijna, Zemsta, Kamienie na szaniec, fraszki/pieśni/treny Kochanowskiego, Reduta Ordona, Świtezianka, Dziady cz. II, Pan Tadeusz, Artysta, Mały Książę, Latarnik, Quo vadis, Balladyna, Syzyfowe prace. Kl. IV–VI m.in.: Akademia Pana Kleksa, Opowieści z Narnii, Chłopcy z Placu Broni, Hobbit, mity greckie, W pustyni i w puszczy.</p>","type":"open","parts":[{"label":"Tytuł lektury i bohater","max":1,"minWords":3,"model":"np. „Kamienie na szaniec” – Rudy / Zośka; „Syzyfowe prace” – Marcin Borowicz; „Hobbit” – Bilbo; „W pustyni i w puszczy” – Staś."},{"label":"Uzasadnienie z sytuacją z lektury","max":1,"minWords":20,"model":"np. Staś mimo choroby Nel i śmierci Kalego… nie poddał się, wysłał latawce, prowadził dzieci przez Afrykę."}]},{"num":16,"q":"Zadanie 16. Oceń prawdziwość stwierdzeń o wypowiedzeniu „Kształt przyszłości zależy od was”.","type":"pf","mode":"all","max":1,"rows":[{"t":"Wyraz „was” pełni w tym wypowiedzeniu funkcję podmiotu.","answer":"F"},{"t":"Wyraz „przyszłości” pełni w tym wypowiedzeniu funkcję przydawki.","answer":"P"}],"msg":"Prawidłowo: F (to dopełnienie), P."},{"num":17,"q":"Zadanie 17. Zredaguj OGŁOSZENIE o wykładzie na temat „Wybitni naukowcy”. Zachęć do udziału, używając dwóch argumentów; co najmniej jeden ma nawiązywać do tematyki wykładu. Oceniana jest poprawność językowa, ortograficzna i interpunkcyjna.","type":"open","parts":[{"label":"Ogłoszenie","max":3,"minWords":30,"model":"OGŁOSZENIE. Zapraszamy uczniów klas 7–8 na wykład „Wybitni naukowcy”, który odbędzie się 20 maja o 12.00 w auli szkoły. Poznacie historie Marii Skłodowskiej-Curie, Einsteina i Hawkinga i dowiecie się, jak ich odkrycia zmieniły nasze życie. Każdy uczestnik może zadać pytanie prowadzącemu – fizykowi z Uniwersytetu Gdańskiego. Wstęp wolny! Samorząd Uczniowski. (Ocena: kto, co, gdzie, kiedy + 2 argumenty + poprawność.)"}]}]},{"id":"e8-pol-diag-2","subject":"E8P","added":"2026-11-09","minutes":70,"requireOpen":true,"title":"E8 Polski – test diagnozujący, część 2: wypracowanie","sub":"Arkusz CKE, maj 2026 · zadanie 18 · 20 punktów · co najmniej 200 słów","tasks":[{"num":18,"q":"Zadanie 18. Wybierz JEDEN temat i napisz wypracowanie (co najmniej 200 słów). Odwołaj się do wybranej lektury obowiązkowej. Pamiętaj o formie: przemówienie albo opowiadanie.","pre":"<div class=\"source\"><b>Temat 1.</b> Napisz przemówienie skierowane do swoich rówieśników, w którym przekonasz ich, że każdy może kształtować swoją przyszłość. W argumentacji odwołaj się do wybranej lektury obowiązkowej oraz do innego utworu literackiego (może to być też inna lektura obowiązkowa).<br><br><b>Temat 2.</b> Napisz opowiadanie o spotkaniu z bohaterem wybranej lektury obowiązkowej. Podczas wspólnej przygody znaleźliście przedmiot o niezwykłych właściwościach, dzięki któremu Wasza przygoda zakończyła się pomyślnie. Wypracowanie powinno dowodzić, że dobrze znasz wybraną lekturę obowiązkową.</div>\n<p class=\"note\">Na egzaminie oceniane są: realizacja tematu i formy, elementy twórcze lub argumentacja, kompetencje literackie (znajomość lektury!), kompozycja, styl, język, ortografia i interpunkcja. Zaplanuj najpierw na kartce: wstęp – 2–3 akapity rozwinięcia – zakończenie. Akapity oddzielaj pustą linią (Enter).</p>","type":"open","parts":[{"label":"Numer wybranego tematu (1 lub 2)","max":0,"minWords":1,"model":"–"},{"label":"Wypracowanie","max":20,"minWords":200,"model":"Ocena wg kryteriów CKE: A realizacja tematu 0–2 (×?), B elementy twórcze/argumentacja 0–5, C kompetencje literackie 0–2, D kompozycja 0–2, E styl 0–2, F język 0–4, G ortografia 0–2, H interpunkcja 0–1."}]}]}];
+const MATERIALS=[];
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>(s||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+             del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const SKEY=id=>"testy_"+id, TKEY=id=>"testy_"+id+"_timer", AKEY=id=>"testy_"+id+"_attempts", HKEY=id=>"testy_"+id+"_hist";
+const isOpen=t=>t.type==="open";
+const taskMax=t=>isOpen(t)?t.parts.reduce((a,p)=>a+p.max,0):t.max;
+const sums=T=>{let c=0,o=0;T.tasks.forEach(t=>isOpen(t)?o+=taskMax(t):c+=taskMax(t));return{c,o,all:c+o};};
+const fmtDate=d=>{const [y,m,dd]=d.split("-");return `${+dd}.${m}.${y}`;};
+
+/* ---------------- ocena wg statutu szkoły (+/- w pasie 5 pp.) ---------------- */
+function gradeOf(p){if(p<=30)return"1";if(p<=35)return"2−";if(p<=45)return"2";if(p<=50)return"2+";if(p<=55)return"3−";if(p<=70)return"3";if(p<=75)return"3+";if(p<=80)return"4−";if(p<=84)return"4";if(p<=89)return"4+";if(p<=92)return"5−";if(p<=95)return"5+";return"6";}
+/* ---------------- hub ---------------- */
+function hub(){
+  document.title="Testy online";
+  const opened=store.get("testy_open")||{};
+  let h=`<header><h1>Testy online</h1><p>Kliknij nazwę, żeby rozwinąć listę testów. Najnowszy test jest na górze. Wynik wysyłasz tacie na WhatsApp po zakończeniu testu.</p></header>`;
+  GROUPS.forEach(g=>{
+    const list=TESTS.filter(t=>t.subject===g.key);
+    const mats=(typeof MATERIALS!=="undefined"?MATERIALS:[]).filter(m=>m.subject===g.key);
+    if(!list.length&&!mats.length)return;
+    const fresh=list.filter(t=>!t.grade&&!store.get(SKEY(t.id))&&!store.get(TKEY(t.id))).length;
+    h+=`<details class="grp${g.cert?" cert":""}" data-key="${g.key}"${opened[g.key]?" open":""}><summary><span class="gname">${esc(g.label)}</span>
+      <span class="gmeta">${fresh?`<span class="new">${fresh} do zrobienia</span>`:""}<span class="gcount">${list.length} ${list.length===1?"test":(list.length<5?"testy":"testów")}${mats.length?` + ${mats.length} do pobrania`:""}</span><span class="chev" aria-hidden="true">▾</span></span></summary>
+      ${g.desc?`<p class="gdesc">${g.desc}</p>`:""}<div class="cards">${mats.map(m=>`<a class="card mat${m.grade?" isdone":""}" href="#${m.id}">${m.grade?`<span class="grade${"123".includes(m.grade.o[0])?" low":""}"><small>ocena</small>${esc(m.grade.o)}</span>`:""}<div class="ctop"><span class="new mat${m.kind==="lekcja"?" lesson":""}">${m.kind||"zadanie do pobrania"}</span><span class="date">${fmtDate(m.added)}</span></div><b>${esc(m.title)}</b><span class="csub">${esc(m.sub)}</span></a>`).join("")}${g.plan?`<a class="card plan" href="#${g.plan}"><b>📋 Plan nauki do A2</b><span class="csub">Diagnoza, priorytety i fazy nauki do 31 marca 2027</span></a>`:""}`;
+    list.forEach(t=>{
+      const st=store.get(SKEY(t.id)),tm=store.get(TKEY(t.id)),s=sums(t);
+      let status="Nie rozpoczęty",cls="",gr="";
+      const school=!g.cert;
+      if(t.grade){const G=t.grade;status=`Zakończony · ${G.pts} p. (${G.pct}%)`;cls="done";
+        gr=school?`<span class="grade${"123".includes(G.o[0])?" low":""}"><small>ocena</small>${esc(G.o)}</span>`:`<span class="grade pct"><small>wynik</small>${G.pct}%</span>`;}
+      else if(st&&st.checked){cls="done";
+        if(s.o===0){const pct=Math.round(st.closedScore/s.c*100);status=`Zakończony · ${st.closedScore}/${s.c} p. (${pct}%)`;
+          gr=school?`<span class="grade${"123".includes(gradeOf(pct)[0])?" low":""}"><small>ocena</small>${gradeOf(pct)}</span>`:`<span class="grade pct"><small>wynik</small>${pct}%</span>`;}
+        else{status=`Zakończony · zamknięte ${st.closedScore}/${s.c} p. · otwarte sprawdzi Claude`;gr=`<span class="grade wait"><small>ocena</small>czeka</span>`;}}
+      else if(tm||st){status="W trakcie";cls="prog";}
+      h+=`<a class="card${cls==="done"?" isdone":""}" href="#${t.id}">${gr}
+        <div class="ctop">${!st&&!tm&&!t.grade?'<span class="new">nowy</span>':""}<span class="date">${fmtDate(t.added)}</span></div>
+        <b>${esc(t.title)}</b><span class="csub">${esc(t.sub)}</span>
+        <div class="cmeta"><span>${t.tasks.length} zadań · ${s.all} p. · ${t.minutes} min</span><span class="st ${cls}">${status}</span></div></a>`;
+    });
+    h+=`</div></details>`;
+  });
+  $("app").innerHTML=h;
+  $("bar").hidden=true;
+  document.querySelectorAll("details.grp").forEach(d=>d.addEventListener("toggle",()=>{const o=store.get("testy_open")||{};o[d.dataset.key]=d.open;store.set("testy_open",o);}));
+}
+
+/* ---------------- test ---------------- */
+function runTest(T){
+  document.title=T.title;
+  const S=sums(T);
+  let st=store.get(SKEY(T.id))||{v:{},checked:false,finishedAt:null,timedOut:false};
+  let h=`<a class="back" href="#">← Wszystkie testy</a>
+  <header><h1>${esc(T.title)}</h1><p>${esc(T.sub)}</p>
+   <div class="meta"><span class="chip">${T.subject}</span><span class="chip">${T.tasks.length} zadań</span><span class="chip">${S.all} punktów</span><span class="chip">${T.minutes} minut</span></div>
+   <div class="name"><label for="who">Imię</label><input type="text" id="who" autocomplete="given-name"></div>
+   <p class="note" style="margin-top:10px">Na rozwiązanie masz <b>${T.minutes} minut</b>. Zegar na dole ruszy 5 sekund po otwarciu testu; gdy czas się skończy, test sprawdzi się sam. Zadania zamknięte sprawdzają się automatycznie. Zadania otwarte (${S.o} p.) oceni Claude po wysłaniu wyniku tacie. Po sprawdzeniu nie można już zmieniać odpowiedzi. Odpowiedzi zapisują się w tej przeglądarce na bieżąco.</p>
+  </header>`;
+  if(T.requireOpen)h+=`<div class="must"><b>Uwaga: odpowiedź w każdym zadaniu jest obowiązkowa.</b> Testu nie da się zakończyć, dopóki wszystkie pola nie zostaną wypełnione (przy pisaniu – co najmniej minimalną liczbą słów). Pisz sam, bez tłumacza i bez kopiowania – ten test pokazuje, czego trzeba się jeszcze nauczyć.</div>`;
+  if(T.feedback)h+=T.feedback;
+  T.tasks.forEach((t,i)=>{h+=renderTask(t,i);});
+  h+=`<div class="banner" id="timeup">Czas minął. Test został sprawdzony automatycznie. Wyślij wynik tacie – zadania otwarte oceni Claude.</div>
+  <section class="task" id="summary" hidden>
+    <div class="th"><span class="num">✓</span><h2>Wynik</h2></div>
+    <p id="sumtext"></p>
+    <p class="note">Kliknij zielony przycisk: otworzy się WhatsApp z gotową wiadomością. Wybierz tatę i kliknij „Wyślij”.</p>
+    <div class="row"><a class="wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Wyślij wynik tacie na WhatsApp</a><button id="copy2" type="button">Kopiuj wynik</button><span class="copied" id="copied2"></span></div>
+    <textarea id="report" readonly hidden></textarea>
+  </section>`;
+  $("app").innerHTML=h;
+  $("bar").hidden=false;
+
+  const fields=()=>Array.from(document.querySelectorAll("#app input, #app select, #app textarea")).filter(e=>e.id&&e.id!=="report");
+  // restore
+  fields().forEach(f=>{if(f.id in st.v){if(f.type==="checkbox")f.checked=!!st.v[f.id];else if(f.type!=="radio")f.value=st.v[f.id];}});
+  Object.keys(st.v).filter(k=>k.startsWith("radio:")).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(6)}"][value="${st.v[k]}"]`);if(r)r.checked=true;});
+  function save(){st.v={};fields().forEach(f=>{if(f.type==="radio")return;st.v[f.id]=f.type==="checkbox"?(f.checked?1:0):f.value;});
+    document.querySelectorAll("#app input[type=radio]:checked").forEach(r=>st.v["radio:"+r.name]=r.value);store.set(SKEY(T.id),st);}
+  $("app").addEventListener("input",save);$("app").addEventListener("change",save);
+
+  // listening tasks read aloud by the browser's German voice
+  st.plays=st.plays||{};
+  const synth=window.speechSynthesis;let deVoices=[];
+  const loadVoices=()=>{try{deVoices=(synth?synth.getVoices():[]).filter(v=>/^de(-|_|$)/i.test(v.lang));}catch(e){deVoices=[];}};
+  loadVoices();if(synth&&"onvoiceschanged" in synth)synth.onvoiceschanged=loadVoices;
+  let speaking=false;
+  T.tasks.forEach((t,i)=>{if(!t.audio)return;const btn=$(`t${i+1}_play`),lab=$(`t${i+1}_plays`);
+    const upd=()=>{const n=st.plays[i]||0;lab.textContent=`Odsłuchania: ${n} / ${t.audio.plays}`;btn.disabled=n>=t.audio.plays||st.checked||speaking;};
+    upd();btn._upd=upd;
+    const tr=$(`t${i+1}_tr`),tx=$(`t${i+1}_text`);st.trans=st.trans||{};
+    if(st.trans[i]){tx.hidden=false;tr.hidden=true;}
+    tr.addEventListener("click",()=>{tx.hidden=false;tr.hidden=true;st.trans[i]=true;save();});
+    btn.addEventListener("click",()=>{
+      if(!synth){lab.textContent="Ta przeglądarka nie umie czytać tekstu na głos. Otwórz test w Chrome lub Edge.";return;}
+      loadVoices();
+      if(!deVoices.length){lab.textContent="Brak niemieckiego głosu w tej przeglądarce. Otwórz test w Chrome lub Edge.";return;}
+      if(speaking)return;speaking=true;st.plays[i]=(st.plays[i]||0)+1;save();
+      document.querySelectorAll(".play").forEach(b=>b.disabled=true);btn.textContent="🔊 Słuchaj…";
+      synth.cancel();
+      t.audio.lines.forEach(([who,text],k)=>{const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";
+        const vi=(who==="B"&&deVoices.length>1)?1:0;u.voice=deVoices[vi];u.rate=0.92;u.pitch=(who==="B"&&deVoices.length<2)?1.35:1;
+        if(k===t.audio.lines.length-1)u.onend=u.onerror=()=>{speaking=false;btn.textContent="▶ Odtwórz nagranie";document.querySelectorAll(".play").forEach(b=>b._upd&&b._upd());};
+        synth.speak(u);});
+    });
+  });
+
+  const radio=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value;
+  const mark=(el,ok)=>{if(!el)return;el.classList.remove("right","wrong");if(st.checked)el.classList.add(ok?"right":"wrong");};
+  const pts=(t,c,n)=>{if(t.scale){for(const [th,p] of t.scale)if(c>=th)return p;return 0;}if(t.mode==="all")return c===n?t.max:0;return Math.min(c,t.max);};
+  const okText=(v,acc)=>{v=norm(v);if(!v)return false;return acc.some(a=>Array.isArray(a)?a.every(x=>v.includes(norm(x))):(String(a).startsWith("=")?v.replace(/ /g,"")===norm(String(a).slice(1)).replace(/ /g,""):v.includes(norm(a))));};
+
+  function score(t,i){
+    const id="t"+(i+1);let c=0,n=0;
+    if(t.type==="choice"){t.rows.forEach((r,k)=>{n++;const ok=radio(`${id}_${k}`)===r.answer;if(ok)c++;mark(document.getElementById(`${id}_r${k}`),ok);});}
+    else if(t.type==="select"){t.rows.forEach((r,k)=>{n++;const s=$(`${id}_${k}`);const ok=s.value===r.answer;if(ok)c++;mark(s,ok);});}
+    else if(t.type==="pf"){t.rows.forEach((r,k)=>{n++;const ok=radio(`${id}_${k}`)===r.answer;if(ok)c++;mark(document.getElementById(`${id}_r${k}`),ok);});}
+    else if(t.type==="multi"){let all=true;t.items.forEach((it,k)=>{const ok=$(`${id}_${k}`).checked===!!it.c;all=all&&ok;mark($(`${id}_${k}`).parentElement,ok);});n=1;c=all?1:0;return all?t.max:0;}
+    else if(t.type==="fill"){t.blanks.forEach((b,k)=>{n++;const e=$(`${id}_${k}`);const ok=b.kind==="select"?e.value===b.answer:okText(e.value,b.accept);if(ok)c++;mark(e,ok);});}
+    else if(t.type==="places"){t.groups.forEach((g,gi)=>{const seen=new Set();[0,1].forEach(k=>{n++;const e=$(`${id}_${gi}_${k}`);const v=norm(e.value);
+      const hit=v&&g.accept.find(a=>v.includes(norm(a)));const ok=!!hit&&!seen.has(hit);if(ok){seen.add(hit);c++;}mark(e,ok);});});}
+    return pts(t,c,n);
+  }
+
+  function render(){
+    let closedScore=0;
+    T.tasks.forEach((t,i)=>{
+      const sec=$("t"+(i+1));sec.classList.toggle("checked",st.checked);sec.classList.remove("done-ok","done-bad","done-part");
+      if(isOpen(t))return;
+      const p=score(t,i);const fb=sec.querySelector(".feedback");
+      if(st.checked){closedScore+=p;const s=p===t.max?"ok":(p===0?"bad":"part");sec.classList.add("done-"+s);fb.className="feedback fb-"+s;fb.innerHTML=`<b>${p} / ${t.max} p.</b> ${t.msg||""}`;}
+    });
+    fields().forEach(f=>{if(f.id!=="who")f.disabled=st.checked;});
+    document.querySelectorAll(".play").forEach(b=>b._upd&&b._upd());
+    if(st.checked){
+      st.closedScore=closedScore;store.set(SKEY(T.id),st);
+      $("score").innerHTML=!S.c?`Wysłane do oceny <small>wszystkie zadania (${S.o} p.) oceni Claude</small>`:`${closedScore} / ${S.c} p. <small>${S.o?`zamknięte · otwarte (${S.o} p.) oceni Claude`:Math.round(closedScore/S.c*100)+"%"}</small>`;
+      $("summary").hidden=false;
+      $("sumtext").innerHTML=(S.c?`Zadania zamknięte: <b>${closedScore} / ${S.c} p.</b>`:`Wszystkie zadania są otwarte.`)+(S.o?`<br>Zadania otwarte (razem ${S.o} p.): <b>do sprawdzenia przez Claude</b>.`:"")+` Wyślij wynik tacie, a dostaniesz ocenę i uwagi.`;
+      $("check").textContent="Test zakończony";$("check").disabled=true;
+      report(closedScore);
+    }
+  }
+
+  function report(c){
+    const who=$("who").value.trim()||"(bez imienia)";
+    const tm=store.get(TKEY(T.id));const used=(tm&&st.finishedAt)?Math.max(0,Math.round((st.finishedAt-tm)/1000)):null;
+    const lines=[`Test: ${T.title}`,`Uczeń: ${who}`];if(S.c)lines.push(`Zamknięte: ${c}/${S.c} p.`);if(S.o)lines.push(`Otwarte (${S.o} p.): do sprawdzenia przez Claude`);
+    if(used!=null)lines.push(`Czas: ${Math.floor(used/60)} min ${used%60} s z ${T.minutes} min${st.timedOut?" (czas minął)":""}`);
+    const att=store.get(AKEY(T.id))||1;lines.push(`Podejście: ${att}`);
+    const hist=store.get(HKEY(T.id))||[];
+    if(hist.length)lines.push("Wcześniejsze podejścia: "+hist.map(x=>`#${x.a}: ${x.done?x.s+"/"+S.c+" p.":"nieukończone"}${x.t!=null?`, ${Math.floor(x.t/60)} min ${x.t%60} s`:""}`).join(" · "));
+    lines.push("");
+    const per={},open={};
+    const secs={};let cur="";
+    T.tasks.forEach((t,i)=>{if(t.section)cur=t.section.split(" – ")[0];if(!isOpen(t)){const p=score(t,i);per[i+1]=p;lines.push(`Zad. ${i+1}: ${p}/${t.max}`);
+      if(cur){secs[cur]=secs[cur]||[0,0];secs[cur][0]+=p;secs[cur][1]+=t.max;}}});
+    if(Object.keys(secs).length)lines.push("","Części: "+Object.entries(secs).map(([k,v])=>`${k} ${v[0]}/${v[1]}`).join(" · "));
+    if(S.o)lines.push("","Odpowiedzi otwarte:");
+    T.tasks.forEach((t,i)=>{if(isOpen(t))t.parts.forEach((p,k)=>{const key=`${i+1}${t.parts.length>1?String.fromCharCode(97+k):""}`;const v=$(`t${i+1}_o${k}`).value.trim();open[key]=v;
+      lines.push(`[${key}] (max ${p.max} p.) ${v||"(brak odpowiedzi)"}`);});});
+    const raw={};fields().forEach(f=>{if(f.tagName==="TEXTAREA"||f.id==="who"||f.type==="radio")return;raw[f.id]=f.type==="checkbox"?(f.checked?1:0):f.value;});
+    document.querySelectorAll("#app input[type=radio]:checked").forEach(r=>raw[r.name]=r.value);
+    const data={test:T.id,v:3,who,closedScore:c,closedMax:S.c,openMax:S.o,closed:per,attempt:store.get(AKEY(T.id))||1,history:store.get(HKEY(T.id))||[],sections:secs,plays:st.plays,transcript:st.trans||{},tts:deVoices.length,open,raw,
+      start:tm?new Date(tm).toISOString():null,end:st.finishedAt?new Date(st.finishedAt).toISOString():null,usedSec:used,timedOut:!!st.timedOut};
+    {let h=2166136261;const str=JSON.stringify(data)+"|tw8";for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}data.sig=h.toString(16);}
+    lines.push("","---- DANE DLA CLAUDE (nie zmieniaj) ----",JSON.stringify(data));
+    $("report").value=lines.join("\n");
+    $("wa").href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));
+  }
+
+  $("copy2").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("report").value);$("copied2").textContent="Skopiowano.";}
+    catch(e){$("report").hidden=false;$("report").select();$("copied2").textContent="Zaznacz tekst poniżej i skopiuj ręcznie (Ctrl+C).";}});
+
+  const ABBR=new Set(["zsrs","zsrr","nkwd","pkwn","ss","krn","pzpr","rp","prl","nsdap","pc","sms","www","html","css"]);const words=v=>{const seen={};let n=0;(v||"").toLowerCase().split(/[\s.,;:!?…()\[\]"„”'\-–—]+/).forEach(w=>{const L=(w.match(/\p{L}/gu)||[]).length;if(!(/\d/.test(w)||(L>=2&&(/[aeiouyąęó]/.test(w)||ABBR.has(w)))))return;if(/^(.)\1+$/.test(w))return;seen[w]=(seen[w]||0)+1;if(seen[w]<=3)n++;});return n;};
+  document.querySelectorAll("#app textarea[data-min]").forEach(ta=>{const wc=$(ta.id+"_wc");if(!wc)return;const min=+ta.dataset.min;
+    const u=()=>{const n=words(ta.value);wc.textContent=`${n} ${n===1?"słowo":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"słowa":"słów")} (minimum ${min})`;wc.classList.toggle("short",n<min);};u();ta.addEventListener("input",u);});
+  // buttons
+  const chk=$("check");chk.disabled=false;chk.textContent="Zakończ i sprawdź";
+  chk.onclick=()=>{if(st.checked)return;
+    if(T.requireOpen){const miss=Array.from(document.querySelectorAll("#app textarea[data-min]")).find(ta=>words(ta.value)<+ta.dataset.min);
+      if(miss){const n=$("need");n.textContent="Nie możesz jeszcze zakończyć – każde zadanie wymaga odpowiedzi. Uzupełnij zaznaczone pole (sprawdź też minimalną liczbę słów).";n.hidden=false;
+        miss.classList.add("wrong");miss.scrollIntoView({block:"center"});miss.focus();setTimeout(()=>{n.hidden=true;miss.classList.remove("wrong");},6000);return;}}if(!chk._warned){const emp=[];T.tasks.forEach((t,i)=>{if(isOpen(t))return;const sec=$("t"+(i+1));const blank=[...sec.querySelectorAll("select,input[type=text]")].some(e=>!e.value.trim());const names=new Set([...sec.querySelectorAll("input[type=radio]")].map(r=>r.name));const rb=[...names].some(nm=>!sec.querySelector(`input[name="${nm}"]:checked`));if(blank||rb)emp.push(i);});
+      if(emp.length){chk._warned=true;const n=$("need");n.textContent="Masz puste pola w zad. "+emp.map(i=>T.tasks[i].num||i+1).join(", ")+". Uzupełnij je albo kliknij „Zakończ i sprawdź” jeszcze raz, jeśli naprawdę chcesz skończyć.";n.hidden=false;$("t"+(emp[0]+1)).scrollIntoView({block:"center"});setTimeout(()=>{n.hidden=true;},8000);return;}}
+    st.checked=true;if(!st.finishedAt)st.finishedAt=Date.now();save();render();timerStep();
+    const first=document.querySelector(".task.done-bad,.task.done-part");(first||$("summary")).scrollIntoView({block:"start"});};
+  const rs=$("reset");rs.textContent="Zacznij od nowa";
+  const sha=async t=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");};
+  const doReset=()=>{const tm=store.get(TKEY(T.id));const used=(tm&&st.finishedAt)?Math.max(0,Math.round((st.finishedAt-tm)/1000)):null;
+    const hist=store.get(HKEY(T.id))||[];hist.push({a:store.get(AKEY(T.id))||1,done:!!st.checked,s:st.checked?st.closedScore:null,t:used,end:st.finishedAt?new Date(st.finishedAt).toISOString():null});
+    store.set(HKEY(T.id),hist);store.del(SKEY(T.id));store.del(TKEY(T.id));location.reload();};
+  rs.onclick=()=>{const box=$("pinbox");box.hidden=false;$("pin").value="";$("pinmsg").textContent="";$("pin").focus();};
+  $("pincancel").onclick=()=>{$("pinbox").hidden=true;};
+  $("pinok").onclick=async()=>{const v=$("pin").value.trim();const h=RESET_HASH[T.id];
+    if(!h){doReset();return;}
+    let ok=false;try{ok=(await sha(T.id+":"+v))===h;}catch(e){ok=false;}
+    if(ok)doReset();else{$("pinmsg").textContent="Zły kod. Kod do ponownego rozwiązania testu ma tata.";}};
+  $("pin").onkeydown=e=>{if(e.key==="Enter")$("pinok").click();};
+
+  // timer
+  const DELAY=5*1000,LIMIT=T.minutes*60*1000;
+  let startAt=store.get(TKEY(T.id));
+  if(!startAt&&!st.checked){startAt=Date.now()+DELAY;store.set(TKEY(T.id),startAt);store.set(AKEY(T.id),(store.get(AKEY(T.id))||0)+1);}
+  const endAt=(startAt||Date.now())+LIMIT;
+  const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  clearInterval(window.__tick);
+  function timerStep(){
+    const now=Date.now(),t=$("timer");t.classList.remove("wait","soon","over");
+    if(st.checked&&!st.timedOut){$("tlabel").textContent="Zakończono";$("tval").textContent=startAt?fmt(endAt-Math.min(now,st.finishedAt||now)):"–";clearInterval(window.__tick);return;}
+    if(now<startAt){t.classList.add("wait");$("tlabel").textContent="Start za";$("tval").textContent=fmt(startAt-now);return;}
+    if(now<endAt){const left=endAt-now;$("tlabel").textContent="Pozostało";$("tval").textContent=fmt(left);if(left<=5*60*1000)t.classList.add("soon");return;}
+    t.classList.add("over");$("tlabel").textContent="Czas minął";$("tval").textContent="0:00";clearInterval(window.__tick);$("timeup").classList.add("show");
+    if(!st.checked){st.checked=true;st.timedOut=true;st.finishedAt=endAt;save();render();$("timeup").scrollIntoView({block:"start"});}
+  }
+  render();timerStep();
+  window.__tick=setInterval(timerStep,250);
+}
+
+function renderTask(t,i){
+  const id="t"+(i+1);
+  let b="";
+  if(t.type==="choice"){
+    const long=!!(t.options&&t.options[0]&&typeof t.options[0]==="object");
+    if(long||t.rows.some(r=>r.options)){t.rows.forEach((r,k)=>{const opts=r.options||t.options;b+=`<div class="sub" id="${id}_r${k}">${r.label?`<b>${esc(r.label)}</b>`:""}`+opts.map(o=>`<label class="row" for="${id}_${k}_${o.v}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o.v}" value="${o.v}"> ${o.v}) ${esc(o.t)}</label>`).join("")+`</div>`;});}
+    else{b+=`<table class="choice">`+t.rows.map((r,k)=>`<tr id="${id}_r${k}"><td>${esc(r.label)}</td>`+t.options.map(o=>`<td class="opt"><label for="${id}_${k}_${o}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o}" value="${o}">${o}</label></td>`).join("")+`</tr>`).join("")+`</table>`;}
+  }else if(t.type==="select"){
+    b+=`<div class="match">`+t.rows.map((r,k)=>`<select id="${id}_${k}" aria-label="${esc(r.label)}"><option value="">–</option>${t.options.map(o=>`<option value="${o}">${o}</option>`).join("")}</select><span>${esc(r.label)}</span>`).join("")+`</div>`;
+  }else if(t.type==="pf"){
+    b+=`<table class="choice">`+t.rows.map((r,k)=>`<tr id="${id}_r${k}"><td>${k+1}. ${esc(r.t)}</td>`+["P","F"].map(o=>`<td class="opt"><label for="${id}_${k}_${o}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o}" value="${o}">${o}</label></td>`).join("")+`</tr>`).join("")+`</table>`;
+  }else if(t.type==="multi"){
+    b+=`<div class="sub">`+t.items.map((it,k)=>`<label class="row" for="${id}_${k}"><input type="checkbox" id="${id}_${k}"> ${esc(it.t)}</label>`).join("")+`</div>`;
+  }else if(t.type==="fill"){
+    b+=`<p class="fill">`+t.html.replace(/\{\{(\d+)\}\}/g,(m,k)=>{const bl=t.blanks[+k];
+      if(bl.kind==="select")return `<select id="${id}_${k}" aria-label="Luka ${+k+1}"><option value="">…</option>${bl.options.map(o=>`<option value="${o.v}">${esc(o.t)}</option>`).join("")}</select>`;
+      return `<input type="text" id="${id}_${k}" aria-label="Luka ${+k+1}" style="width:min(${bl.w||160}px,100%)" autocomplete="off">`;})+`</p>`;
+  }else if(t.type==="places"){
+    b+=`<div class="cols">`+t.groups.map((g,gi)=>`<div><b>${esc(g.label)}</b>${[0,1].map(k=>`<input type="text" id="${id}_${gi}_${k}" aria-label="${esc(g.label)} ${k+1}" autocomplete="off">`).join("")}</div>`).join("")+`</div>`;
+  }else if(t.type==="open"){
+    b+=t.parts.map((p,k)=>`<div class="sub"><label for="${id}_o${k}">${p.label?`<b>${esc(p.label)}</b> `:""}<span class="pts">(${p.max} p.)</span></label><textarea id="${id}_o${k}" data-min="${p.minWords||1}"></textarea>
+      ${p.minWords?`<span class="wc" id="${id}_o${k}_wc">0 słów (minimum ${p.minWords})</span>`:""}
+      <div class="model">Tę odpowiedź oceni Claude. Omówienie z przykładową odpowiedzią pojawi się nad testem po sprawdzeniu.</div></div>`).join("");
+  }
+  const head=t.section?`<div class="secthead"><h2>${esc(t.section)}</h2>${t.sectionNote?`<p>${t.sectionNote}</p>`:""}</div>`:"";
+  const audio=t.audio?`<div class="player" data-task="${i}"><button type="button" class="play" id="${id}_play">▶ Odtwórz nagranie</button><span class="plays" id="${id}_plays">Odsłuchania: 0 / ${t.audio.plays}</span><button type="button" class="linkbtn" id="${id}_tr">Nie słyszę nagrania – pokaż tekst</button></div><div class="transcript" id="${id}_text" hidden>${t.audio.lines.map(([w,x])=>`<p>${t.audio.lines.length>1?`<b>${w==="A"?"–":"–"}</b> `:""}${esc(x)}</p>`).join("")}</div>`:"";
+  return `${head}<section class="task" id="${id}"><div class="th"><span class="num">${t.num||i+1}</span><h2>${esc(t.q)}</h2><span class="pts">0–${taskMax(t)} p.</span></div>
+    ${audio}${t.pre||""}${b}${isOpen(t)?"":'<div class="feedback"></div>'}</section>`;
+}
+
+function showMaterial(M){
+  document.title=M.title;$("bar").hidden=true;
+  $("app").innerHTML=`<a class="back" href="#">← Wszystkie testy</a><header><h1>${esc(M.title)}</h1><p>${esc(M.sub)}</p></header>
+   ${M.feedback||""}<section class="task lessonbody">${M.html}<div class="dl">${(M.files||[]).map((f,i)=>`<div class="dlrow"><button type="button" class="primary" data-i="${i}">⬇ ${esc(f.label)}</button><span class="note">${esc(f.note||"")}</span></div>`).join("")}</div>
+   <p class="note" id="dlmsg"></p></section>
+   ${M.answers?`<section class="task" id="ans"><div class="th"><h2>Odpowiedzi „na kartkę”</h2></div>
+     <p class="note">Wpisz tu wyniki, które w poleceniu mają być w miejscu kropek. Wyślą się tacie razem z czasem. Po kliknięciu „Skończyłem” nie można ich już zmienić.</p>
+     <div class="anslist">${M.answers.map((a,i)=>`<label for="ans_${i}"><span>${esc(a)}</span><input type="text" id="ans_${i}" autocomplete="off"></label>`).join("")}</div></section>`:""}
+   ${M.minutes?`<section class="task sw" id="sw"><div class="th"><h2>Stoper zadania</h2></div>
+     <p class="note">Kliknij „Zaczynam”, gdy masz otwarty plik i polecenie. Kliknij „Skończyłem”, gdy zapiszesz plik. Czas zobaczy tata i Claude.</p>
+     <div class="swrow"><div class="timer" id="swt"><span id="swl">Gotowy?</span><b id="swv">${M.minutes}:00</b></div>
+     <button type="button" class="primary" id="swstart">▶ Zaczynam</button><button type="button" id="swstop" hidden>■ Skończyłem</button></div>
+     <div id="swdone" hidden><p id="swsum"></p><div class="row"><a class="wa" id="swwa" href="https://wa.me/" target="_blank" rel="noopener">Wyślij czas tacie na WhatsApp</a><button type="button" id="swreset">Zacznij od nowa</button></div></div>
+   </section>`:""}`;
+  let dl=null;
+  const msg=t=>{$("dlmsg").textContent=t;};
+  document.querySelectorAll(".dl button").forEach(b=>b.addEventListener("click",async()=>{
+    const f=M.files[+b.dataset.i];
+    try{if(!dl&&window.claude&&claude.use)dl=await claude.use("downloads");}catch(e){dl=null;}
+    if(!dl){msg("Pobieranie nie działa w tym widoku. Otwórz stronę w przeglądarce na komputerze albo poproś tatę o pliki.");return;}
+    b.disabled=true;msg("Przygotowuję plik…");
+    try{const r=await fetch(f.path);if(!r.ok)throw {code:"fetch"};let blob=await r.blob();
+      if(f.b64){const t=(await blob.text()).trim();const bin=atob(t);const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);blob=new Blob([u]);}
+      await dl.save({filename:f.name,data:blob});msg("Zapisano: "+f.name+". Sprawdź folder Pobrane.");}
+    catch(e){const c=e&&e.code;msg(c==="declined"?"Anulowano pobieranie.":c==="rate_limited"?"Chwilę poczekaj i kliknij jeszcze raz.":"Nie udało się pobrać pliku. Poproś tatę o pliki.");}
+    finally{b.disabled=false;}
+  }));
+  stopwatch(M);
+}
+function stopwatch(M){
+  if(!M.minutes)return;
+  const K="mat_"+M.id,HK="mat_"+M.id+"_hist";
+  let st=store.get(K)||{};
+  const L=M.minutes*60000;
+  const fmt=ms=>{const s=Math.floor(Math.abs(ms)/1000);return (ms<0?"+":"")+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  const hm=t=>new Date(t).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
+  const day=t=>new Date(t).toLocaleDateString("pl-PL");
+  let tick=null;
+  const AK="mat_"+M.id+"_ans";const av=store.get(AK)||{};
+  (M.answers||[]).forEach((a,i)=>{const el=$("ans_"+i);el.value=av[i]||"";el.addEventListener("input",()=>{av[i]=el.value;store.set(AK,av);});});
+  function draw(){
+    (M.answers||[]).forEach((a,i)=>{$("ans_"+i).disabled=!!st.end;});
+    const t=$("swt");t.classList.remove("soon","over","wait");
+    const now=st.end||Date.now();
+    if(!st.start){$("swl").textContent="Gotowy?";$("swv").textContent=M.minutes+":00";$("swstart").hidden=false;$("swstop").hidden=true;$("swdone").hidden=true;return;}
+    const left=st.start+L-now;
+    $("swstart").hidden=true;$("swstop").hidden=!!st.end;
+    if(left>=0){$("swl").textContent=st.end?"Zostało":"Pozostało";$("swv").textContent=fmt(left);if(left<5*60000)t.classList.add("soon");}
+    else{$("swl").textContent="Ponad czas";$("swv").textContent=fmt(left);t.classList.add("over");}
+    if(st.end){clearInterval(tick);const used=Math.round((st.end-st.start)/1000);const mm=Math.floor(used/60),ss=used%60;
+      const hist=store.get(HK)||[];
+      $("swsum").innerHTML=`Zadanie zrobione w <b>${mm} min ${ss} s</b> (limit ${M.minutes} min). Start ${hm(st.start)}, koniec ${hm(st.end)}.`;
+      const lines=[`Zadanie: ${M.title}`,`Data: ${day(st.start)}`,`Start: ${hm(st.start)} · Koniec: ${hm(st.end)}`,`Czas pracy: ${mm} min ${ss} s (limit ${M.minutes} min)${used>M.minutes*60?" – PRZEKROCZONY":""}`,`Podejście: ${hist.length+1}`];
+      if(hist.length)lines.push("Wcześniejsze podejścia: "+hist.map((h,i)=>`#${i+1}: ${h.end?Math.round((h.end-h.start)/60000)+" min":"nieukończone"}`).join(" · "));
+      if(M.answers){lines.push("","Odpowiedzi na kartkę:");M.answers.forEach((a,i)=>lines.push(`${a}: ${(av[i]||"").trim()||"(brak)"}`));}
+      lines.push("","---- DANE DLA CLAUDE (nie zmieniaj) ----",JSON.stringify({task:M.id,answers:av,start:new Date(st.start).toISOString(),end:new Date(st.end).toISOString(),usedSec:used,limitMin:M.minutes,attempt:hist.length+1,history:hist}));
+      $("swwa").href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));$("swdone").hidden=false;}
+  }
+  $("swstart").onclick=()=>{st={start:Date.now()};store.set(K,st);draw();tick=setInterval(draw,500);};
+  let armed=false;
+  $("swstop").onclick=()=>{if(!armed){armed=true;$("swstop").textContent="Na pewno? Kliknij jeszcze raz";setTimeout(()=>{armed=false;$("swstop").textContent="■ Skończyłem";},4000);return;}
+    st.end=Date.now();store.set(K,st);draw();};
+  $("swreset").onclick=()=>{const box=$("pinbox");box.hidden=false;$("pin").value="";$("pinmsg").textContent="";$("pin").focus();
+    $("pincancel").onclick=()=>{box.hidden=true;};
+    $("pinok").onclick=async()=>{const v=$("pin").value.trim();let ok=false;
+      try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(M.id+":"+v));ok=Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")===RESET_HASH[M.id];}catch(e){}
+      if(ok){const h=store.get(HK)||[];h.push(Object.assign({},st,{answers:av}));store.set(HK,h);store.del(K);store.del(AK);location.reload();}else $("pinmsg").textContent="Zły kod. Kod ma tata.";};
+    $("pin").onkeydown=e=>{if(e.key==="Enter")$("pinok").click();};};
+  draw();if(st.start&&!st.end)tick=setInterval(draw,500);
+}
+function route(){
+  const h=location.hash.slice(1);const T=TESTS.find(t=>t.id===h);
+  window.scrollTo(0,0);
+  const M=(typeof MATERIALS!=="undefined"?MATERIALS:[]).find(m=>m.id===h);
+  if(M){clearInterval(window.__tick);showMaterial(M);return;}
+  if(T)runTest(T);else if(h==="plan-a2"&&typeof PLAN_HTML!=="undefined"){clearInterval(window.__tick);document.title="Plan nauki A2";$("app").innerHTML=PLAN_HTML;$("bar").hidden=true;}
+  else{clearInterval(window.__tick);hub();}
+}
+window.addEventListener("hashchange",()=>location.reload());
+route();
+})();
+
+</script>
+</body>
+</html>

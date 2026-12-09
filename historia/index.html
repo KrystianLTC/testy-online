@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testy online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* exam sheet: one centered column, task cards ruled like a school test, slate-blue accent */
+  --paper:#f6f7f9; --card:#ffffff; --ink:#1b2230; --muted:#5b6475; --line:#d8dce4;
+  --accent:#2f5d8a; --accent-soft:#e6eef7;
+  --ok:#1f7a4a; --ok-soft:#e3f3ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --display:"Source Serif 4", Georgia, serif; --body:"IBM Plex Sans", system-ui, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12161d; --card:#1a2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542;
+    --accent:#86b3e0; --accent-soft:#1f2c3b;
+    --ok:#6cc999; --ok-soft:#15291f; --bad:#f08a80; --bad-soft:#341a18; --warn:#e2b55a; --warn-soft:#30260f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12161d; --card:#1a2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542;
+  --accent:#86b3e0; --accent-soft:#1f2c3b;
+  --ok:#6cc999; --ok-soft:#15291f; --bad:#f08a80; --bad-soft:#341a18; --warn:#e2b55a; --warn-soft:#30260f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 120px;display:grid;gap:18px}
+header h1{font:700 1.75rem/1.2 var(--display);margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:500}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.name label{font-weight:500}
+input[type=text],textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+input[type=text]:focus,textarea:focus,select:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.name input{flex:1;min-width:200px}
+textarea{width:100%;min-height:92px;resize:vertical;line-height:1.5}
+.task{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px;display:grid;gap:12px;border-left:4px solid var(--line)}
+.task.done-ok{border-left-color:var(--ok)} .task.done-bad{border-left-color:var(--bad)} .task.done-part{border-left-color:var(--warn)}
+.th{display:flex;gap:12px;align-items:flex-start}
+.num{font:700 1.15rem/1 var(--display);color:var(--accent);min-width:1.6em;padding-top:3px}
+.th h2{font:600 1rem/1.45 var(--body);margin:0;flex:1}
+.pts{font-size:.85rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.list{margin:0;padding-left:0;list-style:none;display:grid;gap:4px}
+.source{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 6px 6px 0;font-style:italic}
+.source cite{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:6px}
+.sub{display:grid;gap:6px}
+.sub b{font-weight:600}
+table.choice{border-collapse:collapse;width:100%}
+table.choice td{border:1px solid var(--line);padding:8px 10px}
+table.choice td.opt{width:64px;text-align:center}
+.opt label{display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row select{min-width:70px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figure img{max-width:100%;border-radius:4px;border:1px solid var(--line)}
+figcaption{font-size:.88rem;color:var(--muted);text-align:center}
+.fill{line-height:2.3}
+.fill select{margin:0 4px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;padding-bottom:14px}
+.timeline::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--accent);border-radius:2px}
+.timeline div{display:grid;gap:4px;justify-items:center;font-size:.8rem;color:var(--muted)}
+.match{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols div{display:grid;gap:6px}
+@media (max-width:480px){.cols{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}}
+.feedback{display:none;border-radius:6px;padding:10px 12px;font-size:.93rem}
+.checked .feedback{display:block}
+.fb-ok{background:var(--ok-soft);color:var(--ok)} .fb-bad{background:var(--bad-soft);color:var(--bad)} .fb-part{background:var(--warn-soft);color:var(--warn)}
+.model{display:none;background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-size:.93rem}
+.checked .model{display:block}
+.model strong{color:var(--accent)}
+.self{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.self button{min-width:38px}
+.self button.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button{font:500 .95rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+.bar .in{max-width:780px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.score{font:700 1.2rem var(--display);font-variant-numeric:tabular-nums;margin-right:auto}
+.score small{font:400 .85rem var(--body);color:var(--muted);display:block}
+.wrong{outline:2px solid var(--bad);outline-offset:1px}
+.right{outline:2px solid var(--ok);outline-offset:1px}
+.note{font-size:.85rem;color:var(--muted)}
+.copied{font-size:.85rem;color:var(--ok)}
+.timer{display:grid;line-height:1.05;padding:4px 16px;border:2px solid var(--line);border-radius:8px;min-width:150px;text-align:center}
+.timer span{font-size:.85rem;color:var(--muted);font-weight:500}
+.timer b{font:700 2.4rem var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer.soon{border-color:var(--warn);background:var(--warn-soft)} .timer.soon b{color:var(--warn)}
+.timer.over{border-color:var(--bad);background:var(--bad-soft)} .timer.over b{color:var(--bad)}
+.timer.wait b{color:var(--accent)}
+.banner{display:none;background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:12px 14px;font-weight:600}
+.banner.show{display:block}
+.fb{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:18px;display:grid;gap:12px}
+.fb h2{font:700 1.3rem/1.25 var(--display);margin:0;text-wrap:balance}
+.fb h3{font:600 1rem var(--body);margin:6px 0 0}
+.fb p{margin:0}
+.fb .big{display:flex;gap:10px;flex-wrap:wrap}
+.fb .big div{border:1px solid var(--line);border-radius:6px;padding:8px 12px;display:grid;line-height:1.2}
+.fb .big b{font:700 1.4rem var(--display);font-variant-numeric:tabular-nums}
+.fb .big span{font-size:.8rem;color:var(--muted)}
+.fb ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.fb .ok{color:var(--ok);font-weight:600}.fb .bad{color:var(--bad);font-weight:600}
+.fb .tip{background:var(--accent-soft);border-radius:6px;padding:10px 12px}
+
+.wa{display:inline-flex;align-items:center;gap:8px;background:#1f8f4e;color:#fff;font-weight:600;text-decoration:none;border-radius:6px;padding:10px 16px}
+.wa:hover{background:#18763f}
+.wa:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.back{color:var(--accent);text-decoration:none;font-weight:500;justify-self:start}
+.back:hover{text-decoration:underline}
+.subject{display:grid;gap:10px}
+.subject h2{font:700 1.25rem var(--display);margin:8px 0 0;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.cards{display:grid;gap:10px}
+.card{display:grid;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--ink);text-decoration:none;border-left:4px solid var(--accent)}
+.card:hover{border-color:var(--accent)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card b{font:600 1.05rem/1.35 var(--body)}
+.csub{color:var(--muted);font-size:.9rem}
+.ctop{display:flex;gap:8px;align-items:center}
+.new{background:var(--accent);color:var(--card);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:1px 7px}
+.date{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.85rem;color:var(--muted);margin-top:4px}
+.st{font-weight:500}.st.done{color:var(--ok)}.st.prog{color:var(--warn)}
+.match select{min-width:64px}
+.fill input[type=text]{margin:0 4px}
+#app{display:grid;gap:18px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*EXTRA2*/
+.grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.gname{font:700 1.2rem var(--display)}
+.gmeta{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.chev{transition:transform .15s;font-size:1rem}
+.grp[open] .chev{transform:rotate(180deg)}
+.grp .cards{padding:0 12px 12px}
+.gdesc{margin:0;padding:0 16px 12px;color:var(--muted);font-size:.9rem}
+.grp.cert{border:2px solid var(--accent);background:var(--accent-soft)}
+.grp.cert .card{background:var(--card)}
+.secthead{border-bottom:2px solid var(--accent);padding:8px 2px 6px;display:grid;gap:4px}
+.secthead h2{font:700 1.3rem var(--display);margin:0;color:var(--accent)}
+.secthead p{margin:0;color:var(--muted);font-size:.9rem}
+.player{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.play{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:600}
+.play:disabled{opacity:.5;cursor:not-allowed}
+.plays{font-size:.88rem;color:var(--muted)}
+.source.de{font-style:normal}
+.ads p{margin:0 0 6px}
+.cards4{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0}
+.cards4 span{border:2px solid var(--accent);border-radius:8px;padding:10px 16px;font-weight:600;background:var(--card)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px;font-size:.85rem}
+.transcript{border:1px dashed var(--line);border-radius:6px;padding:10px 12px;font-size:.95rem}
+.transcript p{margin:0 0 6px}
+.wc{font-size:.82rem;color:var(--ok)}.wc.short{color:var(--warn)}
+.must{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:12px 14px}
+.must b{display:block;margin-bottom:4px}
+.card.plan{border-left-color:var(--ok)}
+.card.mat{border-left-color:var(--warn)}
+.new.mat{background:var(--warn)}
+.steps{margin:0;padding-left:22px;display:grid;gap:6px}
+.dl{display:grid;gap:10px}
+.dlrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.swrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sw .timer{min-width:140px}
+#swdone{display:grid;gap:8px}#swdone[hidden]{display:none}
+.lessonbody h2{font:700 1.15rem var(--display);margin:10px 0 0;color:var(--accent)}
+.lessonbody p,.lessonbody ul{margin:0}
+.lessonbody ul{padding-left:20px;display:grid;gap:5px}
+.rule{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 12px}
+.tblwrap{overflow-x:auto}
+.conj td,.conj th{text-align:center;padding:5px 6px;font-size:.92rem}
+.choice th{background:var(--accent-soft);padding:6px 8px;text-align:left;border:1px solid var(--line)}
+.new.lesson{background:var(--ok)}
+.anslist{display:grid;gap:8px}
+.anslist label{display:grid;grid-template-columns:1fr minmax(140px,220px);gap:10px;align-items:center}
+@media (max-width:520px){.anslist label{grid-template-columns:1fr}}
+code{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.9em}
+#pinbox{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:9;padding:16px}
+#pinbox[hidden]{display:none}
+.pinin{background:var(--card);border-radius:10px;padding:18px;max-width:360px;width:100%;display:grid;gap:8px}
+.pinin p{margin:0}
+#pin{width:90px;font-size:1.3rem;letter-spacing:.3em;text-align:center}
+.pinmsg{color:var(--bad);font-size:.9rem}
+.phase{border-top:1px solid var(--line);padding-top:8px}
+.phase h3{font:600 1.02rem var(--body);margin:4px 0}
+.phase ul{margin:0;padding-left:20px;display:grid;gap:4px}
+#need{position:fixed;left:16px;right:16px;bottom:92px;max-width:748px;margin:0 auto;background:var(--bad);color:#fff;border-radius:8px;padding:12px 14px;font-weight:600;z-index:5}
+:root{--dn-bg:#e9f3ec;--dn-line:#c3dccb;--dn-left:#6aa57f;--dn-ink:#22392b;--dn-mut:#4d6656;--dn-ok:#2f6b44;--gr-bg:#fbfaf6;--gr-line:#6aa57f;--gr-ink:#22392b;--lo-bg:#fdf1ef;--lo-ink:#b8382b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dn-bg:#26332c;--dn-line:#3c5246;--dn-left:#7fb894;--dn-ink:#e3eee7;--dn-mut:#b4c8bb;--dn-ok:#9fd8b2;--gr-bg:#1d2722;--gr-line:#7fb894;--gr-ink:#e3eee7;--lo-bg:#3a2826;--lo-ink:#ff9a8f}}
+:root[data-theme="dark"]{--dn-bg:#26332c;--dn-line:#3c5246;--dn-left:#7fb894;--dn-ink:#e3eee7;--dn-mut:#b4c8bb;--dn-ok:#9fd8b2;--gr-bg:#1d2722;--gr-line:#7fb894;--gr-ink:#e3eee7;--lo-bg:#3a2826;--lo-ink:#ff9a8f}
+.card{position:relative}
+.card.isdone{background:var(--dn-bg) !important;border-color:var(--dn-line);border-left-color:var(--dn-left);padding-right:104px;color:var(--dn-ink)}
+.card.isdone b{color:var(--dn-ink)}
+.card.isdone .csub,.card.isdone .date,.card.isdone .cmeta,.card.isdone .st{color:var(--dn-mut)}
+.card.isdone .st.done{color:var(--dn-ok);font-weight:700}
+.grade{position:absolute;top:12px;right:12px;min-width:76px;display:grid;justify-items:center;background:var(--gr-bg);border:2px solid var(--gr-line);border-radius:10px;padding:4px 8px 6px;font:700 2.1rem/1 var(--display);color:var(--gr-ink)}
+.grade small{font:600 .7rem var(--body);text-transform:uppercase;letter-spacing:.04em;color:var(--dn-mut);margin-bottom:3px}
+.grade.low{color:var(--lo-ink);border-color:var(--lo-ink);background:var(--lo-bg)}
+.grade.low small{color:var(--lo-ink)}
+.grade.pct{font-size:1.5rem}
+.grade.wait{font-size:1rem;color:#b07a10;border-color:#d8a23a}
+@media (max-width:520px){.card.isdone{padding-right:92px}.grade{min-width:66px;font-size:1.8rem}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div id="need" role="alert" hidden></div>
+<div id="pinbox" hidden><div class="pinin"><b>Ponowne rozwiązanie testu</b><p>Żeby zacząć od nowa, wpisz kod od taty.</p>
+<div class="row"><input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Kod od taty"><button type="button" class="primary" id="pinok">Zacznij od nowa</button><button type="button" id="pincancel">Anuluj</button></div><p id="pinmsg" class="pinmsg"></p></div></div>
+<div class="bar" id="bar" hidden><div class="in">
+  <div class="timer" id="timer" role="timer" aria-live="off"><span id="tlabel">Start za</span><b id="tval">0:05</b></div>
+  <div class="score" id="score">Rozwiązuj zadania<small>wynik pojawi się po sprawdzeniu</small></div>
+  <button id="reset" type="button">Zacznij od nowa</button>
+  <button class="primary" id="check" type="button">Zakończ i sprawdź</button>
+</div></div>
+<script>
+const RESET_HASH={"hist-r1-wlasny":"000f2dc0e69add62d64c865b5d3ea99d4de8477ac9818445c5219046f4e63d4d","hist-ne-iiws-a":"d8d1851beb211a6b612587686fb705b4c4175c02e27a39d77fd59541b9421327","hist-r1-b":"7a749377bb0637e1c396da3200f67a8890cade42c57fd44b5ecb7822d40e9794","hist-r1-c":"41c7275df1988cc22a7888a5e3b434eb2c308ebd244e1032bfcfb8b71b5acb31","hist-r1-mapy":"70cb386ac085d2b9d5476cea374d567aa3dbf0fd823e379b8c9c0f3f4d884d97","hist-ne-iiws-b":"b23782039410bf0b55aeffc3a8be41aa704ade7f8f13ce90084fcbc6f4bd3cde"};
+const GROUPS=[{"key":"Historia","label":"Historia"}];
+const TESTS=[{"id":"hist-ne-iiws-b","grade":{"o":"3","pct":65,"pts":"15/23"},"subject":"Historia","added":"2026-11-09","minutes":40,"requireOpen":true,"feedback":"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do testu w stylu Nowej Ery, grupa B (9 listopada)</h2>\n  <div class=\"big\">\n    <div><b>ocena 3</b><span>według skali ze statutu szkoły</span></div>\n    <div><b>15 / 23 p.</b><span>wynik po sprawdzeniu (65%)</span></div>\n    <div><b>8 / 12 p.</b><span>zadania zamknięte</span></div>\n    <div><b>7 / 11 p.</b><span>zadania otwarte</span></div>\n  </div>\n  <p><b>Porównaj:</b> ten sam typ testu w grupie A – <b>30%</b>, teraz <b>65%</b>. To ponad dwa razy więcej! Normandia na mapie – tym razem dobrze. Ale pisałeś tylko 14 minut z 40, a w zadaniu 5 zamiast zdań wpisywałeś „cd dc cc”. Na sprawdzianie nauczyciel za to nic nie da – lepiej napisz jedno dodatkowe zdanie z tego, co wiesz.</p>\n  <h3>Co poprawić przed sprawdzianem</h3>\n  <ul>\n    <li><span class=\"bad\">Zad. 7 – Rommel!</span> Zaznaczyłeś, że walczył PRZECIW Niemcom. Rommel to <b>niemiecki generał</b>, dowódca Afrika Korps. Przeciw Niemcom: Sikorski, de Gaulle, Eisenhower.</li>\n    <li><span class=\"bad\">Zad. 6</span> Armia Paulusa poddała się pod <b>Stalingradem – numer 6</b> (wybrałeś 7, to Kursk). Pamiętaj: Leningrad – Moskwa – Kursk – Stalingrad, od góry w dół, Stalingrad najdalej.</li>\n    <li><span class=\"bad\">Zad. 3</span> Grecja była zaatakowana w <b>1941</b> (przed ZSRS), czyli na 3. miejscu: Norwegia → Francja → Grecja → ZSRS. Dwa państwa nie mogą mieć tej samej cyfry.</li>\n    <li><span class=\"bad\">Zad. 2A (1/2)</span> Data 17 września – dobrze. Ale ZSRS <b>nie wypowiedział</b> Polsce wojny – po prostu wkroczył bez wypowiedzenia. W tekście: „Sowiety wkroczyły”.</li>\n    <li><span class=\"ok\">Zad. 2B, 4A, 4B</span> – dobrze: brak szans w walce na dwa fronty, bitwa o Anglię, Dywizjon 303.</li>\n    <li><span class=\"bad\">Zad. 5 – bitwa o Anglię (1/3)</span> Brakowało: <b>przed</b> – Francja pokonana, Wielka Brytania walczy sama, Hitler chce wylądować na wyspach; <b>po</b> – Niemcy przegrali w powietrzu i zrezygnowali z inwazji, pierwsza porażka Hitlera.</li>\n    <li><span class=\"bad\">Zad. 5 – Normandia (2/3)</span> D-Day i drugi front – dobrze. Brakowało: <b>6 czerwca 1944</b>, <b>Eisenhower</b> i jak było przed (Niemcy walczyli głównie na wschodzie).</li>\n  </ul>\n  <p class=\"note\">Schemat na pytania „przed – po”: <b>1. Jak było przed? 2. Co się stało (data, kto)? 3. Co się zmieniło?</b> – po jednym zdaniu na każdy punkt i masz 3 punkty.</p>\n</section>","title":"II wojna światowa – test w stylu Nowej Ery, grupa B","sub":"Ten sam układ co test Nowej Ery (grupa A), z którego miałeś 30% – inne pytania · 10 zadań · 40 minut","tasks":[{"q":"Spośród podanych wydarzeń z 1939 r. wybierz wydarzenie chronologicznie pierwsze i wydarzenie chronologicznie ostatnie.","pre":"<ul class=\"list\"><li>A. bitwa nad Bzurą</li><li>B. obrona Westerplatte</li><li>C. kapitulacja Helu</li><li>D. wkroczenie Armii Czerwonej do Polski</li></ul>","type":"choice","mode":"all","max":1,"options":["A","B","C","D"],"rows":[{"label":"Wydarzenie chronologicznie pierwsze","answer":"B"},{"label":"Wydarzenie chronologicznie ostatnie","answer":"C"}],"msg":"Prawidłowo: pierwsze B (Westerplatte, 1–7 IX), ostatnie C (Hel, 2 X 1939). Bzura 9–22 IX, ZSRS 17 IX."},{"q":"Zapoznaj się z fragmentem rozkazu Naczelnego Wodza, a następnie wykonaj polecenia.","pre":"<div class=\"source\">Sowiety wkroczyły. Nakazuję ogólne wycofanie na Rumunię i Węgry najkrótszymi drogami. Z bolszewikami nie walczyć, chyba w razie natarcia z ich strony lub próby rozbrojenia oddziałów. Zadanie Warszawy i miast, które miały się bronić przed Niemcami – bez zmian.<cite>Rozkaz marszałka Edwarda Rydza-Śmigłego</cite></div>","type":"open","parts":[{"label":"A. Podaj dzień, miesiąc i rok wydania tego rozkazu. Uzasadnij odpowiedź, odwołując się do tekstu.","max":2,"minWords":8,"model":"17 września 1939 r. – w tym dniu Armia Czerwona przekroczyła wschodnią granicę Polski; w tekście: „Sowiety wkroczyły”. (1 p. data, 1 p. uzasadnienie.)"},{"label":"B. Wyjaśnij, dlaczego Naczelny Wódz nakazał nie walczyć z wojskami sowieckimi.","max":1,"minWords":10,"model":"Polska nie miała szans walczyć na dwa fronty; chodziło o uratowanie żołnierzy i wycofanie ich do Rumunii i na Węgry, by odtworzyć armię za granicą (we Francji) i dalej walczyć z Niemcami."}]},{"q":"Wskaż, w jakiej kolejności podane państwa zostały zaatakowane przez Niemcy. Wybierz cyfry od 1 do 4, zaczynając od państwa zaatakowanego najwcześniej.","type":"select","options":["1","2","3","4"],"mode":"all","max":1,"rows":[{"label":"Grecja","answer":"3"},{"label":"ZSRS","answer":"4"},{"label":"Norwegia","answer":"1"},{"label":"Francja","answer":"2"}],"msg":"Prawidłowo: Norwegia 1 (IV 1940) → Francja 2 (V 1940) → Grecja 3 (IV 1941) → ZSRS 4 (VI 1941)."},{"q":"Zapoznaj się z fragmentem przemówienia Winstona Churchilla z sierpnia 1940 r., a następnie wykonaj polecenia.","pre":"<div class=\"source\">Nigdy jeszcze w historii ludzkich konfliktów tak wielu nie zawdzięczało tak wiele tak nielicznym.<cite>Winston Churchill, przemówienie w Izbie Gmin, 20 sierpnia 1940 r.</cite></div>","type":"open","parts":[{"label":"A. Podaj nazwę bitwy, której dotyczą słowa Churchilla.","max":1,"minWords":2,"model":"Bitwa o Anglię (lipiec–październik 1940 r.)."},{"label":"B. Wyjaśnij, kim byli „nieliczni”, i podaj przykład udziału Polaków w tych walkach.","max":1,"minWords":10,"model":"Piloci myśliwców RAF, którzy obronili Wielką Brytanię przed Luftwaffe; walczyli wśród nich Polacy, np. Dywizjon 303 – najskuteczniejszy w bitwie."}]},{"q":"Wyjaśnij, w jaki sposób podane wydarzenia zmieniły położenie aliantów i państw osi. W 2–4 zdaniach przedstaw, jak wyglądała sytuacja przed każdym z tych wydarzeń i po nim.","type":"open","parts":[{"label":"bitwa o Anglię","max":3,"minWords":25,"model":"Przed: Niemcy pokonali Francję (VI 1940), Wielka Brytania walczyła sama, Hitler planował desant na wyspy (operacja „Lew morski”), a do tego potrzebował przewagi w powietrzu. Po: Luftwaffe przegrała z RAF (do X 1940), Hitler odwołał inwazję – pierwsza porażka Niemiec, Wielka Brytania przetrwała jako baza do dalszej walki."},{"label":"lądowanie aliantów w Normandii","max":3,"minWords":25,"model":"Przed: Niemcy walczyli głównie na wschodzie z ZSRS, na zachodzie bronili się za Wałem Atlantyckim. 6 VI 1944 r. alianci pod dowództwem Eisenhowera wylądowali w Normandii (operacja „Overlord”). Po: otwarto drugi front, Niemcy musieli walczyć na dwóch frontach naraz, alianci wyzwolili Paryż (VIII 1944) i ruszyli na Niemcy."}]},{"q":"Zapoznaj się z mapą, a następnie uzupełnij tekst. Do każdej luki wybierz właściwe uzupełnienie spośród oznaczonych literami A–C.","pre":"<figure><img src=\"img/hmap_1.png\" alt=\"Mapa Europy i Afryki Północnej z miejscami oznaczonymi numerami od 1 do 14\" width=\"700\"></figure>","type":"fill","mode":"each","max":3,"html":"Miejsce bitwy, po której do niewoli dostała się armia feldmarszałka Paulusa, oznaczono na mapie numerem {{0}}. Miasto oznaczone numerem 8 to {{1}}, które Niemcy oblegali przez blisko 900 dni. Drugi front w Europie Zachodniej otwarto w 1944 r. w miejscu oznaczonym numerem {{2}}.","blanks":[{"kind":"select","answer":"B","options":[{"v":"A","t":"A. 5"},{"v":"B","t":"B. 6"},{"v":"C","t":"C. 7"}]},{"kind":"select","answer":"B","options":[{"v":"A","t":"A. Moskwa"},{"v":"B","t":"B. Leningrad"},{"v":"C","t":"C. Kursk"}]},{"kind":"select","answer":"A","options":[{"v":"A","t":"A. 2"},{"v":"B","t":"B. 9"},{"v":"C","t":"C. 13"}]}],"msg":"Prawidłowo: B (6 – Stalingrad), B (8 – Leningrad), A (2 – Normandia)."},{"q":"Zaznacz te spośród podanych postaci, które w czasie II wojny światowej walczyły przeciwko hitlerowskim Niemcom.","type":"multi","max":1,"items":[{"t":"Władysław Sikorski","c":1},{"t":"Vidkun Quisling","c":0},{"t":"Charles de Gaulle","c":1},{"t":"Erwin Rommel","c":0},{"t":"Philippe Pétain","c":0},{"t":"Dwight Eisenhower","c":1}],"msg":"Prawidłowo: Sikorski (premier i Naczelny Wódz na emigracji), de Gaulle (Wolna Francja), Eisenhower (dowódca aliantów). Quisling i Pétain – kolaboranci, Rommel – dowódca niemiecki."},{"q":"Uszereguj podane wydarzenia w kolejności chronologicznej. Na każde miejsce osi czasu wybierz literę.","pre":"<ul class=\"list\"><li>A. atak Japonii na Pearl Harbor</li><li>B. kapitulacja Niemców pod Stalingradem</li><li>C. lądowanie aliantów w Normandii</li><li>D. bitwa o Anglię</li></ul>","type":"select","options":["A","B","C","D"],"mode":"all","max":1,"rows":[{"label":"1. (najwcześniej)","answer":"D"},{"label":"2.","answer":"A"},{"label":"3.","answer":"B"},{"label":"4. (najpóźniej)","answer":"C"}],"msg":"Prawidłowo: D (1940) → A (XII 1941) → B (II 1943) → C (VI 1944)."},{"q":"Przyporządkuj miejscom bitew z okresu II wojny światowej odpowiednie opisy. Jeden opis jest zbędny.","pre":"<ul class=\"list\"><li>A. Miejsce największej bitwy kampanii wrześniowej 1939 r.</li><li>B. Bitwa morska z 1942 r., która była przełomem w wojnie na Pacyfiku.</li><li>C. Klasztor zdobyty w 1944 r. przez 2 Korpus Polski gen. Andersa.</li><li>D. Miejsce zwycięstwa Brytyjczyków nad Afrika Korps w 1942 r.</li><li>E. Miasto oblężone przez Niemców przez blisko 900 dni.</li></ul>","type":"select","options":["A","B","C","D","E"],"mode":"all","max":1,"rows":[{"label":"1. Monte Cassino","answer":"C"},{"label":"2. Midway","answer":"B"},{"label":"3. Bzura","answer":"A"},{"label":"4. El Alamein","answer":"D"}],"msg":"Prawidłowo: 1 – C, 2 – B, 3 – A, 4 – D. Opis E dotyczy Leningradu (zbędny)."},{"q":"Wpisz po dwie nazwy miejsc bitew z lat 1941–1945 do każdego rejonu walk.","type":"places","max":4,"groups":[{"label":"Front wschodni","accept":["moskw","stalingrad","leningrad","kursk","kursk","smolensk","kijow","sewastopol","charkow","berlin","bagration","warszaw","lenino","kaukaz","wolg"]},{"label":"Afryka Północna","accept":["alamein","tobruk","tunis","kasserin","gazala","bengaz","trypolis","torch","egipt","libi"]}],"msg":"Przykłady. Front wschodni: Moskwa, Stalingrad, Leningrad, Łuk Kurski. Afryka Północna: El Alamein, Tobruk. Literówki może nie uznać automat – Claude to poprawi."}]},{"id":"hist-r1-mapy","grade":{"o":"3","pct":59,"pts":"10/17"},"subject":"Historia","added":"2026-11-09","minutes":20,"requireOpen":true,"feedback":"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do testu z map (9 listopada)</h2>\n  <div class=\"big\">\n    <div><b>ocena 3</b><span>według skali ze statutu szkoły</span></div>\n    <div><b>10 / 17 p.</b><span>wynik po sprawdzeniu (59%)</span></div>\n    <div><b>6 / 6 p.</b><span>mapa 3 – państwa Europy</span></div>\n    <div><b>9 min</b><span>z 20 minut</span></div>\n  </div>\n  <p><b>Mapa 3 – bezbłędnie!</b> Norwegia, Dania, Holandia, Francja, Grecja, Finlandia – wszystko dobrze, także nazwy. Problem jest z miastami i bitwami na mapach 1 i 2.</p>\n  <h3>Mapa 1 – front wschodni (to najważniejsze!)</h3>\n  <ul>\n    <li><span class=\"bad\">Wszystkie 4 bitwy na wschodzie pomylone.</span> Zapamiętaj kolejność <b>od północy na południe: Leningrad (8) – Moskwa (5) – Kursk (7) – Stalingrad (6)</b>. Skojarzenie: <i>„Lubię Moje Krótkie Spodenki” – L, M, K, S</i>.</li>\n    <li><b>Leningrad</b> – najdalej na północy, nad zatoką morza (koło Finlandii). <b>Moskwa</b> – w środku, stolica. <b>Kursk</b> – trochę na południe od Moskwy. <b>Stalingrad</b> – najdalej na wschód i południe, nad Wołgą, blisko Morza Kaspijskiego.</li>\n    <li><span class=\"bad\">Normandia i Sycylia zamienione.</span> <b>Normandia (2)</b> – wybrzeże Francji naprzeciw Anglii, przez kanał La Manche. <b>Sycylia (9)</b> – wyspa przy „czubku buta” Włoch.</li>\n    <li><span class=\"ok\">Dobrze:</span> Westerplatte, Londyn, Vichy, Oslo, Monte Cassino, El Alamein, Tobruk, Berlin.</li>\n  </ul>\n  <h3>Zadanie otwarte (0/2)</h3>\n  <ul>\n    <li><span class=\"bad\">Zad. 2</span> Pytanie było tylko o numery 5, 6, 7 – Londyn to nie bitwa na wschodzie. Prawidłowo: <b>Moskwa 1941 → Stalingrad 1942–1943 → Łuk Kurski 1943</b>. Zabrakło drugiej części: punkt zwrotny to <b>Stalingrad</b> – cała armia Paulusa poddała się i od tego momentu Armia Czerwona idzie do przodu. Lata Stalingradu podałeś dobrze.</li>\n  </ul>\n  <h3>Mapa 2 – Pacyfik</h3>\n  <ul>\n    <li><b>Midway (2)</b> – w samym środku oceanu, „w połowie drogi” (ang. <i>mid-way</i>) między Japonią a Hawajami.</li>\n    <li><b>Guadalcanal (6)</b> – daleko na południu, koło Australii – stąd ruszyły żabie skoki.</li>\n    <li><b>Iwo Jima (3)</b> – mała wyspa na południe od Japonii, blisko niej.</li>\n    <li><span class=\"ok\">Dobrze:</span> Pearl Harbor, Okinawa, Hiroszima, Filipiny i kierunek żabich skoków.</li>\n  </ul>\n  <p class=\"note\">Przed snem: popatrz 2 minuty na mapę 1 i powiedz na głos „Leningrad – Moskwa – Kursk – Stalingrad”, pokazując palcem.</p>\n</section>","title":"II wojna światowa – mapy (na sprawdzianie będą co najmniej 3 mapy)","sub":"3 mapy · 6 zadań · 20 minut · po teście przejrzyj w podręczniku mapy: kampania wrześniowa i podział Polski 1939","tasks":[{"section":"Mapa 1. Europa i Afryka Północna","sectionNote":"Na sprawdzianie mapa będzie inna niż ta, ale miejsca te same. Patrz na kształt lądów: Wielka Brytania, półwysep Apeniński (Włochy) z wyspą Sycylią, Morze Czarne, wybrzeże Afryki.","q":"Przyporządkuj każdemu wydarzeniu lub informacji numer miejsca z mapy 1.","pre":"<figure><img src=\"img/hmap_1.png\" alt=\"Mapa Europy i Afryki Północnej z miejscami oznaczonymi numerami od 1 do 14\" width=\"700\"></figure>","type":"select","options":["1","2","3","4","5","6","7","8","9","10","11","12","13","14"],"scale":[[14,5],[12,4],[10,3],[7,2],[4,1]],"max":5,"rows":[{"label":"Atak na polską placówkę 1 IX 1939 r. – początek wojny","answer":"12"},{"label":"Miasto oblężone przez Niemców przez ok. 900 dni","answer":"8"},{"label":"Bitwa z przełomu 1941/1942 r. – pierwsza klęska Niemców (zima, „generał mróz”)","answer":"5"},{"label":"Bitwa 1942–1943, w której poddała się armia Paulusa","answer":"6"},{"label":"Największa bitwa pancerna (lipiec 1943)","answer":"7"},{"label":"Miasto, w którym de Gaulle założył Komitet Wolnej Francji","answer":"1"},{"label":"Siedziba rządu marszałka Pétaina","answer":"3"},{"label":"Stolica państwa, w którym rządził kolaborant Quisling","answer":"4"},{"label":"Lądowanie aliantów 6 VI 1944 r.","answer":"2"},{"label":"Desant aliantów w lipcu 1943 r.","answer":"9"},{"label":"Klasztor zdobyty przez 2 Korpus gen. Andersa (maj 1944)","answer":"10"},{"label":"Bitwa 1942 r., w której Montgomery pokonał Rommla","answer":"13"},{"label":"Twierdza w Libii broniona m.in. przez Polaków – „Szczury Tobruku”","answer":"14"},{"label":"Stolica III Rzeszy zdobyta w maju 1945 r.","answer":"11"}],"msg":"Prawidłowo: Westerplatte 12, Leningrad 8, Moskwa 5, Stalingrad 6, Kursk 7, Londyn 1, Vichy 3, Oslo 4, Normandia 2, Sycylia 9, Monte Cassino 10, El Alamein 13, Tobruk 14, Berlin 11."},{"q":"Na mapie 1 numery 5, 6 i 7 to bitwy na froncie wschodnim. Ułóż je od najwcześniejszej do najpóźniejszej (podaj nazwy i lata) i napisz, którą bitwę nazywa się punktem zwrotnym wojny i dlaczego.","type":"open","parts":[{"label":"","max":2,"minWords":15,"model":"5 – Moskwa 1941, 6 – Stalingrad 1942–1943, 7 – Łuk Kurski 1943. Punkt zwrotny: Stalingrad – pierwsza tak wielka klęska Niemców, cała 6. Armia Paulusa dostała się do niewoli, od tej pory Armia Czerwona przechodzi do natarcia. (Uznaję też Łuk Kurski z uzasadnieniem – ostatnia wielka ofensywa Niemców na wschodzie.)"}]},{"section":"Mapa 2. Wojna na Pacyfiku","sectionNote":"Orientuj się po Japonii (wyspy w górnej części mapy), Chinach, Australii i Hawajach (po prawej, na środku oceanu).","q":"Przyporządkuj każdemu wydarzeniu numer miejsca z mapy 2.","pre":"<figure><img src=\"img/hmap_2.png\" alt=\"Mapa Oceanu Spokojnego z miejscami oznaczonymi numerami od 1 do 7\" width=\"700\"></figure>","type":"select","options":["1","2","3","4","5","6","7"],"scale":[[7,3],[5,2],[3,1]],"max":3,"rows":[{"label":"Japoński atak na bazę USA 7 XII 1941 r.","answer":"1"},{"label":"Bitwa morska VI 1942 r. – Japonia traci 4 lotniskowce","answer":"2"},{"label":"Wyspa, na której Amerykanie zatknęli flagę na górze Suribachi (1945)","answer":"3"},{"label":"Wyspa zdobyta przez Amerykanów wiosną 1945 r., ostatnia przed Japonią","answer":"4"},{"label":"Miasto zniszczone bombą atomową 6 VIII 1945 r.","answer":"5"},{"label":"Wyspa, od której walk (1942–1943) zaczęła się amerykańska ofensywa","answer":"6"},{"label":"Wyspy, które MacArthur musiał opuścić w 1942 r. i do których wrócił w 1944 r.","answer":"7"}],"msg":"Prawidłowo: Pearl Harbor 1, Midway 2, Iwo Jima 3, Okinawa 4, Hiroszima 5, Guadalcanal 6, Filipiny 7."},{"q":"Na podstawie mapy 2: w którą stronę posuwali się Amerykanie, stosując taktykę żabich skoków?","type":"choice","mode":"each","max":1,"options":[{"v":"a","t":"od Japonii (5) w stronę Australii"},{"v":"b","t":"z wysp na południu (6) przez kolejne wyspy w stronę Japonii (5)"},{"v":"c","t":"z Chin w stronę Hawajów (1)"},{"v":"d","t":"z Filipin (7) w stronę Midway (2)"}],"rows":[{"label":"","answer":"b"}],"msg":"Prawidłowo: b – z południa (Guadalcanal) przez wybrane wyspy coraz bliżej Japonii."},{"section":"Mapa 3. Państwa Europy","sectionNote":"Na sprawdzianie często jest polecenie: „Na mapie zaznaczono państwo…” albo „Podaj nazwę państwa oznaczonego literą…”.","q":"Przyporządkuj każdej informacji literę państwa z mapy 3.","pre":"<figure><img src=\"img/hmap_3.png\" alt=\"Mapa Europy z zaznaczonymi państwami A–F\" width=\"420\"></figure>","type":"select","options":["A","B","C","D","E","F"],"scale":[[6,3],[4,2],[2,1]],"max":3,"rows":[{"label":"Zaatakowane przez ZSRS w „wojnie zimowej” 1939–1940","answer":"F"},{"label":"Zajęte przez Niemcy prawie bez walki 9 IV 1940 r. – najmniejsze z zaznaczonych na północy","answer":"B"},{"label":"Zaatakowane w kwietniu 1940 r.; rządził tu kolaborant Quisling; walczyli tu Polacy pod Narwikiem","answer":"A"},{"label":"Skapitulowało w czerwcu 1940 r., podzielone na strefę okupowaną i państwo Vichy","answer":"D"},{"label":"Zaatakowane w maju 1940 r. razem z Belgią i Luksemburgiem","answer":"C"},{"label":"Zaatakowane przez Włochy w 1940 r., zajęte przez Niemców w 1941 r.","answer":"E"}],"msg":"Prawidłowo: Finlandia F, Dania B, Norwegia A, Francja D, Holandia C, Grecja E."},{"q":"Podaj nazwy państw oznaczonych na mapie 3 literami A, D i F.","type":"fill","mode":"each","max":3,"html":"A – {{0}}<br>D – {{1}}<br>F – {{2}}","blanks":[{"kind":"text","accept":["norweg","norwe"],"w":200},{"kind":"text","accept":["francj"],"w":200},{"kind":"text","accept":["finland","finlandi"],"w":200}],"msg":"Prawidłowo: A – Norwegia, D – Francja, F – Finlandia."}]},{"id":"hist-r1-c","grade":{"o":"4","pct":82,"pts":"23/28"},"subject":"Historia","added":"2026-11-09","minutes":30,"requireOpen":true,"feedback":"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do testu podsumowującego (9 listopada, wieczór)</h2>\n  <div class=\"big\">\n    <div><b>ocena 4</b><span>według skali ze statutu szkoły</span></div>\n    <div><b>23 / 28 p.</b><span>wynik po sprawdzeniu (82%)</span></div>\n    <div><b>16 / 19 p.</b><span>zadania zamknięte</span></div>\n    <div><b>7 / 9 p.</b><span>zadania otwarte</span></div>\n  </div>\n  <p><b>Brawo – najlepszy wynik ze wszystkich testów!</b> 30% → 60% → 67% → 82%. I tym razem wykorzystałeś czas (20 minut). <span class=\"ok\">De Gaulle i Pétain – wreszcie bezbłędnie</span>, Enigma i Karta atlantycka – też. Zad. 10 o Pétainie i de Gaulle’u – pełne 2 punkty, bardzo dobra odpowiedź.</p>\n  <h3>Rano przed sprawdzianem powtórz tylko te 4 rzeczy</h3>\n  <ul>\n    <li><span class=\"bad\">Normandia = 6 CZERWCA 1944</span> (napisałeś „6 lipca”). Lipiec to Sycylia, ale rok wcześniej – 1943.</li>\n    <li><span class=\"bad\">Kock – Kleeberg, Wizna – Raginis</span> (zamieniłeś). Skojarzenie: <i>K jak Kock i Kleeberg</i>.</li>\n    <li><span class=\"bad\">Żabie skoki</span> – nie skakali z samolotów! Amerykanie <b>zdobywali tylko wybrane wyspy</b>, budowali na nich bazy, a <b>resztę omijali</b> – „przeskakiwali” jak żaba z wyspy na wyspę. Kto i gdzie – miałeś dobrze.</li>\n    <li><span class=\"bad\">Wojnę z Japonią Stalin obiecał w Jałcie</span> (1945), nie w Teheranie.</li>\n  </ul>\n  <p class=\"note\">Na sprawdzianie: czytaj daty w poleceniach, przy mapach pokaż sobie palcem „Leningrad – Moskwa – Kursk – Stalingrad”. Powodzenia!</p>\n</section>","title":"II wojna światowa – test podsumowujący przed sprawdzianem","sub":"Wieczór przed sprawdzianem · 12 zadań · 30 minut · wykorzystaj cały czas, pisz pełnymi zdaniami","tasks":[{"q":"Kto stanął na czele francuskiego państwa, które po klęsce w 1940 r. współpracowało z Hitlerem (ze stolicą w Vichy)?","type":"choice","mode":"each","max":1,"options":[{"v":"a","t":"Charles de Gaulle"},{"v":"b","t":"Vidkun Quisling"},{"v":"c","t":"Philippe Pétain"},{"v":"d","t":"Erwin Rommel"}],"rows":[{"label":"","answer":"c"}],"msg":"Prawidłowo: Philippe Pétain."},{"q":"Przyporządkuj postaciom właściwe informacje.","type":"select","scale":[[6,3],[4,2],[2,1]],"max":3,"options":["Wolna Francja – Londyn","rząd w Vichy","kolaboracja w Norwegii","Afrika Korps","dowódca desantu w Normandii","żabie skoki na Pacyfiku"],"rows":[{"label":"Douglas MacArthur","answer":"żabie skoki na Pacyfiku"},{"label":"Philippe Pétain","answer":"rząd w Vichy"},{"label":"Erwin Rommel","answer":"Afrika Korps"},{"label":"Charles de Gaulle","answer":"Wolna Francja – Londyn"},{"label":"Dwight Eisenhower","answer":"dowódca desantu w Normandii"},{"label":"Vidkun Quisling","answer":"kolaboracja w Norwegii"}],"msg":"Prawidłowo: MacArthur – żabie skoki, Pétain – Vichy, Rommel – Afrika Korps, de Gaulle – Wolna Francja, Eisenhower – Normandia, Quisling – Norwegia."},{"q":"Uzupełnij. Wpisz nazwiska i nazwy w całości.","type":"fill","mode":"each","max":4,"html":"a) Szyfr Enigmy złamali polscy matematycy: Marian {{0}}, Jerzy {{1}} i Henryk {{2}}.<br>b) W sierpniu 1941 r. Roosevelt i Churchill ogłosili Kartę {{3}}.","blanks":[{"kind":"text","accept":["rejewsk"],"w":150},{"kind":"text","accept":["rozyck"],"w":150},{"kind":"text","accept":["zygalsk"],"w":150},{"kind":"text","accept":["atlantyck"],"w":160}],"msg":"Prawidłowo: Rejewski, Różycki, Zygalski; Karta Atlantycka."},{"q":"Przyporządkuj miejscom walk z 1939 r. dowódców.","type":"select","scale":[[5,3],[4,2],[2,1]],"max":3,"options":["Sucharski","Raginis","Kutrzeba","Kleeberg","Starzyński","Anders"],"rows":[{"label":"Kock – ostatnia bitwa (X 1939)","answer":"Kleeberg"},{"label":"Westerplatte","answer":"Sucharski"},{"label":"Wizna – „polskie Termopile”","answer":"Raginis"},{"label":"obrona Warszawy – prezydent miasta","answer":"Starzyński"},{"label":"Bzura – Armia „Poznań”","answer":"Kutrzeba"}],"msg":"Prawidłowo: Kock – Kleeberg, Westerplatte – Sucharski, Wizna – Raginis, Warszawa – Starzyński, Bzura – Kutrzeba."},{"q":"Oceń prawdziwość zdań.","type":"pf","scale":[[6,3],[4,2],[2,1]],"max":3,"rows":[{"t":"Taktykę żabich skoków stosowali Japończycy, zdobywając wyspy na Pacyfiku.","answer":"F"},{"t":"17 września 1939 r. Rydz-Śmigły wydał rozkaz, by z wojskami sowieckimi nie walczyć, chyba że zaatakują.","answer":"P"},{"t":"Kapitulacja Niemców pod Stalingradem nastąpiła wcześniej niż desant aliantów na Sycylię.","answer":"P"},{"t":"O otwarciu drugiego frontu we Francji zdecydowano w Jałcie w 1945 r.","answer":"F"},{"t":"Charles de Gaulle nawoływał Francuzów przez radio z Londynu do dalszej walki.","answer":"P"},{"t":"Dywizjon 303 walczył w bitwie o Anglię.","answer":"P"}],"msg":"Prawidłowo: F (Amerykanie), P, P (II 1943 przed VII 1943), F (Teheran 1943), P, P."},{"q":"Teheran (T) czy Jałta (J)?","type":"select","options":["T","J"],"scale":[[4,2],[3,1]],"max":2,"rows":[{"label":"Stalin obiecał, że ZSRS przystąpi do wojny z Japonią.","answer":"J"},{"label":"Pierwsze spotkanie „Wielkiej Trójki” – koniec 1943 r.","answer":"T"},{"label":"Postanowiono podzielić pokonane Niemcy na cztery strefy okupacyjne.","answer":"J"},{"label":"Ustalono termin desantu we Francji na 1944 r.","answer":"T"}],"msg":"Prawidłowo: J, T, J, T."},{"q":"Uporządkuj wydarzenia chronologicznie (1 – najwcześniejsze, 6 – najpóźniejsze).","type":"select","options":["1","2","3","4","5","6"],"scale":[[6,2],[4,1]],"max":2,"rows":[{"label":"A. lądowanie w Normandii","answer":"6"},{"label":"B. kapitulacja Francji","answer":"1"},{"label":"C. desant na Sycylię","answer":"5"},{"label":"D. atak na Pearl Harbor","answer":"3"},{"label":"E. operacja „Barbarossa”","answer":"2"},{"label":"F. Stalingrad – kapitulacja Niemców","answer":"4"}],"msg":"Prawidłowo: B (VI 1940) → E (VI 1941) → D (XII 1941) → F (II 1943) → C (VII 1943) → A (VI 1944)."},{"q":"Ustawa Lend-Lease Act z 1941 r. pozwalała Stanom Zjednoczonym","type":"choice","mode":"each","max":1,"options":[{"v":"a","t":"wysłać wojsko do Europy jeszcze przed atakiem na Pearl Harbor."},{"v":"b","t":"pożyczać i dzierżawić broń państwom walczącym z Niemcami."},{"v":"c","t":"zakazać handlu z wszystkimi państwami w wojnie."},{"v":"d","t":"podzielić Niemcy na strefy okupacyjne."}],"rows":[{"label":"","answer":"b"}],"msg":"Prawidłowo: b."},{"q":"Na czym polegała taktyka żabich skoków? Napisz: kto ją stosował, gdzie i na czym polegała.","type":"open","parts":[{"label":"","max":2,"minWords":15,"model":"Amerykanie (gen. MacArthur) na Pacyfiku zdobywali tylko wybrane wyspy, budowali na nich bazy lotnicze, a pozostałe omijali – japońskie garnizony były odcięte od dostaw."}]},{"q":"Porównaj postawę Philippe’a Pétaina i Charles’a de Gaulle’a po klęsce Francji w 1940 r. Napisz co najmniej 2 zdania o każdym.","type":"open","parts":[{"label":"","max":2,"minWords":25,"model":"Pétain podpisał rozejm z Hitlerem i stanął na czele państwa Vichy, które współpracowało z Niemcami (kolaboracja). De Gaulle uciekł do Londynu, przez radio wezwał Francuzów do walki i założył Komitet Wolnej Francji."}]},{"q":"Lądowanie w Normandii: podaj datę i dowódcę, a potem wyjaśnij, jak to wydarzenie zmieniło sytuację Niemiec.","type":"open","parts":[{"label":"","max":3,"minWords":25,"model":"6 czerwca 1944 r., gen. Eisenhower (operacja „Overlord”). Otwarto drugi front – Niemcy musieli walczyć jednocześnie na wschodzie z ZSRS i na zachodzie z aliantami; alianci wyzwolili Paryż i ruszyli na Niemcy."}]},{"q":"Wyjaśnij, dlaczego złamanie szyfru Enigmy było ważne dla aliantów. Wymień też, kto go złamał.","type":"open","parts":[{"label":"","max":2,"minWords":15,"model":"Rejewski, Różycki i Zygalski złamali szyfr niemieckiej maszyny Enigma; alianci mogli czytać tajne rozkazy Niemców, np. wiedzieli, gdzie są U-booty, co pomogło wygrać bitwę o Atlantyk."}]}]},{"id":"hist-r1-b","grade":{"o":"3","pct":67,"pts":"18/27"},"subject":"Historia","added":"2026-11-09","minutes":30,"requireOpen":true,"feedback":"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do sprawdzianu próbnego 3 (9 listopada)</h2>\n  <div class=\"big\">\n    <div><b>ocena 3</b><span>według skali ze statutu szkoły</span></div>\n    <div><b>18 / 27 p.</b><span>wynik po sprawdzeniu (67%)</span></div>\n    <div><b>14 / 20 p.</b><span>zadania zamknięte</span></div>\n    <div><b>4 / 7 p.</b><span>zadania otwarte</span></div>\n    <div><b>9 min</b><span>z 30 minut</span></div>\n  </div>\n  <p><b>Znowu postęp:</b> 30% → 60% → 67%. Teheran i Jałta w zad. 4 – bezbłędnie, fronty i bitwy w zad. 8 – bezbłędnie. Ale pisałeś tylko 9 minut z 30, a w zadaniach otwartych dopisywałeś kropki zamiast słów. Wolniej = więcej punktów.</p>\n  <h3>Zadania otwarte</h3>\n  <ul>\n    <li><span class=\"bad\">Zad. 9 (0/2)</span> Żabie skoki stosowali <b>Amerykanie</b> (gen. <b>MacArthur</b>) na Pacyfiku, nie Niemcy. Zdobywali tylko wybrane wyspy, budowali na nich bazy, a resztę <b>omijali</b> – japońskie załogi zostawały odcięte bez dostaw.</li>\n    <li><span class=\"ok\">Zad. 10 (2/3)</span> Dobra myśl: Niemcy mieli armię w Rosji, a alianci zaatakowali ich „od tyłu”. Zabrakło samego wydarzenia: <b>6 czerwca 1944 r., Normandia, dowódca Eisenhower</b>, i nazwy <b>drugi front</b>.</li>\n    <li><span class=\"ok\">Zad. 11 (2/2)</span> Dobrze: izolacjonizm = nie mieszać się w cudze wojny, a Lend-Lease = pomoc aliantom bronią. Następnym razem dopisz rok (1941) i komu pomagano (Wielka Brytania, ZSRS).</li>\n  </ul>\n  <h3>Gdzie straciłeś punkty w zamkniętych</h3>\n  <ul>\n    <li><span class=\"bad\">De Gaulle i Pétain – trzeci raz!</span> Zamieniłeś ich miejscami. <b>De Gaulle = Wolna Francja (Londyn)</b>, <b>Pétain = Vichy (współpraca z Hitlerem)</b>. Skojarzenie: <i>Pétain i Vichy – oba „i” w środku; de Gaulle – „Gall” jak dumny Gal, który się nie poddał</i>.</li>\n    <li><span class=\"bad\">Zad. 2</span> Zamieniłeś Raginisa i Kutrzebę. <b>Wizna – Raginis</b> („polskie Termopile”), <b>Bzura – Kutrzeba</b> (Armia „Poznań”).</li>\n    <li><span class=\"bad\">Zad. 6</span> Puste pola = 0 punktów. Enigma: <b>Rejewski, Różycki, Zygalski</b>. Dokument Roosevelta i Churchilla: <b>Karta atlantycka</b>. To już drugi raz te same dwa pytania – wypisz je 3 razy na kartce.</li>\n    <li><span class=\"bad\">Zad. 3</span> Zdanie 1 było <b>prawdziwe</b> – Rydz-Śmigły naprawdę kazał „z bolszewikami nie walczyć”. Zdanie 4 – <b>fałsz</b>: drugi front uzgodniono w <b>Teheranie</b>, nie w Jałcie (w zad. 4 to wiedziałeś!).</li>\n    <li><span class=\"bad\">Zad. 7</span> <b>Stalingrad (luty 1943)</b> był przed <b>Sycylią (lipiec 1943)</b>.</li>\n  </ul>\n  <h3>Przed sprawdzianem – tylko te 5 rzeczy</h3>\n  <ul>\n    <li>de Gaulle – Wolna Francja, Pétain – Vichy;</li>\n    <li>Rejewski, Różycki, Zygalski;</li>\n    <li>Karta atlantycka 1941;</li>\n    <li>żabie skoki = Amerykanie, MacArthur, Pacyfik;</li>\n    <li>Wizna – Raginis, Bzura – Kutrzeba.</li>\n  </ul>\n</section>","title":"II wojna światowa – sprawdzian próbny 3 (powtórka)","sub":"Najpierw przeczytaj kartę powtórkową · 11 zadań · 30 minut","tasks":[{"q":"Kto dowodził obroną Westerplatte?","type":"choice","mode":"each","max":1,"options":[{"v":"a","t":"kpt. Władysław Raginis"},{"v":"b","t":"mjr Henryk Sucharski"},{"v":"c","t":"gen. Franciszek Kleeberg"},{"v":"d","t":"gen. Tadeusz Kutrzeba"}],"rows":[{"label":"","answer":"b"}],"msg":"Prawidłowo: mjr Henryk Sucharski."},{"q":"Przyporządkuj dowódców do miejsc walk we wrześniu i październiku 1939 r.","type":"select","scale":[[4,2],[2,1]],"max":2,"options":["Raginis","Kleeberg","Kutrzeba","Starzyński","Anders"],"rows":[{"label":"Wizna","answer":"Raginis"},{"label":"Kock","answer":"Kleeberg"},{"label":"Bzura (Armia „Poznań”)","answer":"Kutrzeba"},{"label":"obrona Warszawy (prezydent miasta)","answer":"Starzyński"}],"msg":"Prawidłowo: Wizna – Raginis, Kock – Kleeberg, Bzura – Kutrzeba, Warszawa – Starzyński."},{"q":"Oceń prawdziwość zdań.","type":"pf","scale":[[6,3],[4,2],[2,1]],"max":3,"rows":[{"t":"Marszałek Rydz-Śmigły rozkazał: „Z bolszewikami nie walczyć, chyba w razie natarcia”.","answer":"P"},{"t":"Philippe Pétain utworzył w Londynie Komitet Wolnej Francji.","answer":"F"},{"t":"Bitwa o Anglię trwała od lipca do października 1940 r.","answer":"P"},{"t":"Na konferencji w Jałcie postanowiono otworzyć drugi front we Francji w 1944 r.","answer":"F"},{"t":"Ustawa Lend-Lease Act pozwalała USA pożyczać i dzierżawić broń państwom walczącym z Osią.","answer":"P"},{"t":"Ostatnią polską placówką, która skapitulowała w 1939 r., był Hel.","answer":"P"}],"msg":"Prawidłowo: P, F (Wolną Francję założył de Gaulle), P, F (drugi front – Teheran 1943), P, P."},{"q":"Teheran (T) czy Jałta (J)?","type":"select","options":["T","J"],"scale":[[4,2],[3,1]],"max":2,"rows":[{"label":"Ustalono, że Niemcy zostaną podzielone na cztery strefy okupacyjne.","answer":"J"},{"label":"Zdecydowano o otwarciu drugiego frontu w północnej Francji w 1944 r.","answer":"T"},{"label":"Oficjalnie ogłoszono decyzje o przyszłości Polski – bez udziału Polaków.","answer":"J"},{"label":"Tajnie ustalono, że linię podziału Europy wyznaczy Łaba.","answer":"T"}],"msg":"Prawidłowo: J, T, J, T. Teheran planuje wojnę, Jałta dzieli pokonane Niemcy."},{"q":"Przyporządkuj postaciom właściwe informacje.","type":"select","scale":[[6,3],[4,2],[2,1]],"max":3,"options":["Afrika Korps","Wolna Francja","państwo Vichy","Norwegia – kolaboracja","premier Wielkiej Brytanii","desant w Normandii"],"rows":[{"label":"Erwin Rommel","answer":"Afrika Korps"},{"label":"Charles de Gaulle","answer":"Wolna Francja"},{"label":"Philippe Pétain","answer":"państwo Vichy"},{"label":"Vidkun Quisling","answer":"Norwegia – kolaboracja"},{"label":"Winston Churchill","answer":"premier Wielkiej Brytanii"},{"label":"Dwight Eisenhower","answer":"desant w Normandii"}],"msg":"Prawidłowo: Rommel – Afrika Korps, de Gaulle – Wolna Francja, Pétain – Vichy, Quisling – Norwegia, Churchill – premier, Eisenhower – Normandia."},{"q":"Uzupełnij.","type":"fill","mode":"each","max":4,"html":"a) Trzej polscy matematycy, którzy złamali szyfr Enigmy: {{0}}<br>b) Dokument podpisany 14 VIII 1941 r. przez Roosevelta i Churchilla to Karta {{1}}<br>c) Najskuteczniejszy polski dywizjon w bitwie o Anglię miał numer {{2}}<br>d) Kryptonim niemieckiego ataku na ZSRS 22 VI 1941 r.: {{3}}","blanks":[{"kind":"text","accept":[["rejewsk","rozyck","zygalsk"]],"w":340},{"kind":"text","accept":["atlantyck"],"w":160},{"kind":"text","accept":["303"],"w":80},{"kind":"text","accept":["barbaros"],"w":160}],"msg":"Prawidłowo: Rejewski, Różycki, Zygalski · atlantycka · 303 · Barbarossa."},{"q":"Uporządkuj wydarzenia chronologicznie (1 – najwcześniejsze, 6 – najpóźniejsze).","type":"select","options":["1","2","3","4","5","6"],"scale":[[6,2],[4,1]],"max":2,"rows":[{"label":"A. atak Japonii na Pearl Harbor","answer":"3"},{"label":"B. bitwa o Anglię","answer":"1"},{"label":"C. atak Niemiec na ZSRS","answer":"2"},{"label":"D. kapitulacja Niemców pod Stalingradem","answer":"4"},{"label":"E. lądowanie aliantów w Normandii","answer":"6"},{"label":"F. desant aliantów na Sycylię","answer":"5"}],"msg":"Prawidłowo: B (1940) → C (VI 1941) → A (XII 1941) → D (II 1943) → F (VII 1943) → E (VI 1944)."},{"q":"Przyporządkuj bitwy do frontów.","type":"select","options":["wschodni","Afryka","Pacyfik","zachodni / Włochy"],"scale":[[6,3],[4,2],[2,1]],"max":3,"rows":[{"label":"Midway","answer":"Pacyfik"},{"label":"El Alamein","answer":"Afryka"},{"label":"Łuk Kurski","answer":"wschodni"},{"label":"Monte Cassino","answer":"zachodni / Włochy"},{"label":"Iwo Jima","answer":"Pacyfik"},{"label":"Moskwa 1941","answer":"wschodni"}],"msg":"Prawidłowo: Midway, Iwo Jima – Pacyfik; El Alamein – Afryka; Kursk, Moskwa – wschodni; Monte Cassino – Włochy."},{"q":"Na czym polegała taktyka żabich skoków? Kto ją stosował?","type":"open","parts":[{"label":"","max":2,"minWords":10,"model":"Amerykanie (gen. MacArthur) zdobywali tylko niektóre wyspy zajęte przez Japończyków i budowali na nich bazy, a resztę omijali – odcięte japońskie garnizony zostawały bez dostaw."}]},{"q":"Wyjaśnij, w jaki sposób lądowanie aliantów w Normandii zmieniło sytuację w wojnie. Napisz 3 zdania: przed – wydarzenie – po.","type":"open","parts":[{"label":"","max":3,"minWords":25,"model":"Przed: Niemcy walczyli głównie na froncie wschodnim, a na zachodzie bronili się za Wałem Atlantyckim. 6 VI 1944 r. alianci pod dowództwem Eisenhowera wylądowali w Normandii. Po: otwarto drugi front, Niemcy musieli walczyć na dwóch frontach, alianci wyzwolili Paryż i ruszyli na Niemcy."}]},{"q":"Wyjaśnij, dlaczego ustawa Lend-Lease Act oznaczała odejście USA od izolacjonizmu.","type":"open","parts":[{"label":"","max":2,"minWords":15,"model":"Izolacjonizm to nieangażowanie się w konflikty innych państw. Lend-Lease Act (1941) pozwolił USA dostarczać broń Wielkiej Brytanii i ZSRS, czyli otwarcie pomagać jednej stronie wojny, zanim USA same zaczęły walczyć."}]}]},{"id":"hist-r1-wlasny","grade":{"o":"3","pct":60,"pts":"33/55"},"subject":"Historia","added":"2026-11-08","minutes":60,"feedback":"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do Twojego testu z 8 listopada</h2>\n  <div class=\"big\">\n    <div><b>ocena 3</b><span>według skali ze statutu szkoły</span></div>\n    <div><b>33 / 55 p.</b><span>wynik po sprawdzeniu (60%)</span></div>\n    <div><b>20 / 31 p.</b><span>zadania zamknięte</span></div>\n    <div><b>13 / 24 p.</b><span>zadania otwarte</span></div>\n    <div><b>28 min</b><span>z 60 minut</span></div>\n  </div>\n  <p><b>Duży postęp:</b> w teście Nowej Ery miałeś 30%, tu 60%. Pisałeś spokojniej i odpowiedzi są pełniejsze. W zad. 8 i 18 uznałem literówki („Bezarabia”, „Pear Harbor”), więc masz 2 punkty więcej, niż pokazał automat.</p>\n\n  <h3>Co było dobrze</h3>\n  <ul>\n    <li><span class=\"ok\">Zad. 2 i 15</span> – daty kampanii wrześniowej i bitwy według frontów bez błędu. Brawo, w poprzednim teście bitwy były słabym punktem.</li>\n    <li><span class=\"ok\">Zad. 14, 16, 17a–c</span> – przyczyny klęski pod Moskwą, okupacja Wschód/Zachód, Wannsee 1942, obozy zagłady, Żegota i Sendlerowa – wszystko dobrze.</li>\n    <li><span class=\"ok\">Zad. 12b i 12c</span> – dobrze rozumiesz, po co Hitlerowi była przewaga w powietrzu, i pamiętasz Dywizjon 303.</li>\n  </ul>\n\n  <h3>Gdzie straciłeś punkty</h3>\n  <ul>\n    <li><span class=\"bad\">De Gaulle – drugi raz!</span> W zad. 11 dałeś mu „Afrika Korps”. To <b>Rommel</b> dowodził Afrika Korps. <b>De Gaulle</b> uciekł do Londynu i założył <b>Komitet Wolnej Francji</b>. Zapamiętaj: <i>de Gaulle = Wolna Francja, Pétain = Vichy (zdrajca)</i>.</li>\n    <li><span class=\"bad\">Zad. 3 (0/2)</span> Dowódcy: Westerplatte – <b>Sucharski</b>, Wizna – <b>Raginis</b>, Bzura – <b>Kutrzeba</b>, Kock – <b>Kleeberg</b>, Warszawa – <b>Starzyński</b>. Skojarzenie: <i>S jak Sucharski i Schleswig-Holstein; R jak Raginis i „polskie Termopile”; K jak Kock i Kleeberg</i>.</li>\n    <li><span class=\"bad\">Zad. 4</span> Rydz-Śmigły rozkazał <b>„z bolszewikami nie walczyć”</b> (zdanie 4 było fałszywe). Hel skapitulował ostatni, 2 X 1939 (zdanie 5 było prawdziwe).</li>\n    <li><span class=\"bad\">Zad. 19 (0/2)</span> Pomyliłeś konferencje. <b>Teheran 1943</b>: drugi front we Francji, linia podziału na Łabie. <b>Jałta 1945</b>: Niemcy na 4 strefy, Stalin obiecał wojnę z Japonią. Skojarzenie: <i>Jałta – późniejsza, więc dzieli już pokonane Niemcy</i>.</li>\n    <li><span class=\"bad\">Zad. 18</span> Ustawa o pożyczaniu broni to <b>Lend-Lease Act</b> (nie „kolaboracja”), a dokument Roosevelta i Churchilla z 1941 r. to <b>Karta atlantycka</b>.</li>\n    <li><span class=\"bad\">Zad. 20</span> Najwcześniej był <b>desant na Sycylię (lipiec 1943)</b>, potem Normandia (VI 1944), zamach na Hitlera (VII 1944), Berlin (V 1945).</li>\n    <li><span class=\"bad\">Zad. 6 (1/3)</span> a) Mołotow – dobrze, ale brakowało daty <b>17 września 1939</b>. b) Pretekstem była „ochrona ludności <b>ukraińskiej i białoruskiej</b> w Polsce”, nie ludności ZSRR.</li>\n    <li><span class=\"bad\">Zad. 12a</span> 1 sierpnia 1940 to data rozkazu Hitlera z tekstu w podręczniku. Bitwa o Anglię trwała <b>od lipca do października 1940</b>.</li>\n    <li><span class=\"bad\">Zad. 13 (1/3)</span> Dobrze, że alianci wiedzieli, gdzie są U-booty. Zabrakło nazwisk: <b>Rejewski, Różycki, Zygalski</b> – to 2 łatwe punkty.</li>\n    <li><span class=\"bad\">Zad. 5 (0/2)</span> „Szybkie natarcie” to za ogólnie. Wymień konkretnie: <b>czołgi wspierane przez lotnictwo przebijają front</b>, <b>piechota na ciężarówkach wchodzi w wyłom</b>, <b>okrążenie wroga</b>.</li>\n    <li><span class=\"bad\">Zad. 7 i 17d</span> Polacy krytykowali Rydza-Śmigłego, bo <b>wyjechał, gdy żołnierze jeszcze walczyli</b>. Obozy zagłady były w Polsce, bo <b>tu mieszkało najwięcej Żydów</b> i łatwiej było ukryć zbrodnię.</li>\n    <li><span class=\"bad\">Zad. 21–22</span> Druga przyczyna kapitulacji Japonii: <b>ZSRS wypowiedział jej wojnę i zaatakował</b>. Kapitulację podpisano na <b>pancerniku „Missouri” w Zatoce Tokijskiej</b>.</li>\n  </ul>\n\n  <h3>Do powtórki przed sprawdzianem</h3>\n  <ul>\n    <li>de Gaulle / Pétain / Rommel / Quisling – kto jest kim;</li>\n    <li>Teheran 1943 kontra Jałta 1945;</li>\n    <li>dowódcy z września 1939 (zad. 3);</li>\n    <li>trzech matematyków od Enigmy;</li>\n    <li>Lend-Lease Act i Karta atlantycka.</li>\n  </ul>\n  <p class=\"note\">Możesz rozwiązać test jeszcze raz: kliknij „Zacznij od nowa” na dole.</p>\n</section>","title":"II wojna światowa – sprawdzian z rozdziału I","sub":"„Wczoraj i dziś 8”, tematy 1–6 · test przygotowany przez Claude","tasks":[{"q":"Dokończ zdanie. II wojna światowa rozpoczęła się od ostrzału polskiej placówki wojskowej na Westerplatte przez pancernik „Schleswig-Holstein”. Stało się to","type":"choice","mode":"all","max":1,"rows":[{"label":"","answer":"B"}],"options":[{"v":"A","t":"31 sierpnia 1939 r."},{"v":"B","t":"1 września 1939 r."},{"v":"C","t":"3 września 1939 r."},{"v":"D","t":"17 września 1939 r."}],"msg":"Prawidłowo: B – 1 IX 1939 r., godz. 4.45."},{"q":"Przyporządkuj wydarzeniom kampanii wrześniowej (A–F) właściwe daty (1–7). Jedna data jest zbędna.","pre":"<ul class=\"list\"><li>1. 1 IX 1939 r.</li><li>2. 1–7 IX 1939 r.</li><li>3. 7–10 IX 1939 r.</li><li>4. 9–22 IX 1939 r.</li><li>5. 17 IX 1939 r.</li><li>6. 28 IX 1939 r.</li><li>7. 2–6 X 1939 r.</li></ul>","type":"select","options":["1","2","3","4","5","6","7"],"scale":[[6,3],[4,2],[2,1]],"max":3,"rows":[{"label":"A. obrona Westerplatte","answer":"2"},{"label":"B. bitwa nad Bzurą","answer":"4"},{"label":"C. obrona Wizny","answer":"3"},{"label":"D. wkroczenie Armii Czerwonej do Polski","answer":"5"},{"label":"E. kapitulacja Warszawy","answer":"6"},{"label":"F. bitwa pod Kockiem","answer":"7"}],"msg":"Prawidłowo: A–2, B–4, C–3, D–5, E–6, F–7. Punktacja: 6 dobrze – 3 p., 4–5 – 2 p., 2–3 – 1 p."},{"q":"Przyporządkuj dowódców i obrońców (1–6) do miejsc walk (A–E). Jedna postać jest zbędna.","pre":"<ul class=\"list\"><li>1. gen. Franciszek Kleeberg</li><li>2. mjr Henryk Sucharski</li><li>3. Stefan Starzyński</li><li>4. kpt. Władysław Raginis</li><li>5. gen. Tadeusz Kutrzeba</li><li>6. gen. Władysław Anders</li></ul>","type":"select","options":["1","2","3","4","5","6"],"scale":[[5,2],[3,1]],"max":2,"rows":[{"label":"A. Westerplatte","answer":"2"},{"label":"B. Wizna","answer":"4"},{"label":"C. bitwa nad Bzurą (Armia „Poznań”)","answer":"5"},{"label":"D. Kock","answer":"1"},{"label":"E. obrona Warszawy (prezydent miasta)","answer":"3"}],"msg":"Prawidłowo: A–2, B–4, C–5, D–1, E–3 (zbędny: 6 – Anders). Punktacja: 5 dobrze – 2 p., 3–4 – 1 p."},{"q":"Oceń prawdziwość zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.","type":"pf","scale":[[6,3],[4,2],[2,1]],"max":3,"rows":[{"t":"31 sierpnia 1939 r. Niemcy przebrani w polskie mundury upozorowali atak na radiostację w Gliwicach.","answer":"P"},{"t":"Po wypowiedzeniu wojny Niemcom 3 września 1939 r. Wielka Brytania i Francja natychmiast rozpoczęły wielką ofensywę na zachodzie.","answer":"F"},{"t":"Obronę Wizny nazywa się „polskimi Termopilami”.","answer":"P"},{"t":"Marszałek Edward Rydz-Śmigły rozkazał: „Z bolszewikami walczyć do ostatniego żołnierza”.","answer":"F"},{"t":"Ostatnią polską placówką wojskową, która skapitulowała, był Hel (2 października 1939 r.).","answer":"P"},{"t":"Prezydent Ignacy Mościcki, rząd i naczelny wódz zostali w Rumunii internowani.","answer":"P"}],"msg":"Prawidłowo: P, F, P, F, P, P. Zdanie 2 – to była „dziwna wojna”, alianci nie atakowali. Zdanie 4 – rozkaz brzmiał „Z bolszewikami nie walczyć, chyba w razie natarcia…”."},{"q":"Wymień dwa założenia niemieckiej wojny błyskawicznej (Blitzkrieg).","type":"open","parts":[{"label":"","max":2,"model":"Dwa z: atak na wybranych odcinkach frontu, a nie na całej linii; uderzenie sił pancernych wspieranych przez lotnictwo, by przerwać linie obrony; szybkie wejście piechoty na ciężarówkach w powstałe wyłomy; okrążenie i zniszczenie oddziałów wroga."}]},{"q":"Przeczytaj tekst źródłowy i wykonaj polecenia.","pre":"<div class=\"source\">„Wojna niemiecko-polska ujawniła wewnętrzne bankructwo państwa polskiego. [...] Warszawa, jako stolica Polski, już nie istnieje. Rząd polski uległ rozkładowi i nie okazuje przejawów życia. [...] Dlatego też rząd radziecki nie może [...] pozostać obojętny na fakt, że zamieszkująca terytorium Polski pokrewna ludność ukraińskiego i białoruskiego pochodzenia jest bezbronna [...]. Rząd radziecki polecił [...] Naczelnemu Dowództwu Armii Czerwonej, aby nakazało wojskom przekroczyć granicę [...].”</div>","type":"open","parts":[{"label":"a) Podaj nazwisko autora noty (sowieckiego ministra spraw zagranicznych) i dzień, w którym ją wręczono.","max":1,"model":"Wiaczesław Mołotow, 17 września 1939 r."},{"label":"b) Podaj, jakim pretekstem ZSRS uzasadnił atak na Polskę.","max":1,"model":"Państwo polskie rzekomo przestało istnieć, więc ZSRS musi „ochronić” ludność ukraińską i białoruską (Zachodniej Ukrainy i Zachodniej Białorusi)."},{"label":"c) Podaj nazwę porozumienia z sierpnia 1939 r., w którym Niemcy i ZSRS podzieliły Europę Środkowo-Wschodnią na strefy wpływów.","max":1,"model":"Pakt Ribbentrop–Mołotow (23 VIII 1939)."}]},{"q":"Wyjaśnij, dlaczego społeczeństwo polskie krytykowało ewakuację najwyższych władz wojskowych we wrześniu 1939 r.","type":"open","parts":[{"label":"","max":1,"model":"Marszałek Rydz-Śmigły opuścił kraj, gdy jego żołnierze wciąż walczyli – zostawił armię bez naczelnego dowództwa. (Wyjazd władz politycznych tłumaczono koniecznością utrzymania ciągłości państwa.)"}]},{"q":"Uzupełnij tekst o wojnie zimowej i ekspansji ZSRS. Wpisz brakujące informacje.","type":"fill","scale":[[4,3],[3,2],[2,1]],"max":3,"html":"30 listopada 1939 r. Armia Czerwona zaatakowała {{0}}. Wojna zakończyła się w marcu 1940 r. traktatem pokojowym – zaatakowane państwo straciło ok. {{1}} % terytorium, ale zachowało niepodległość. Latem 1940 r. ZSRS zaanektował trzy państwa bałtyckie: {{2}}, a od Rumunii przejął {{3}}.","blanks":[{"kind":"text","accept":["finlandi"],"w":150},{"kind":"text","accept":["10","dziesiec"],"w":60},{"kind":"text","accept":[["litw","lotw","eston"]],"w":300},{"kind":"text","accept":["besarab","bezarab"],"w":150}],"msg":"Prawidłowo: Finlandię · 10% · Litwę, Łotwę i Estonię · Besarabię. Punktacja: 4 dobrze – 3 p., 3 – 2 p., 2 – 1 p."},{"q":"Uporządkuj wydarzenia chronologicznie. Przy każdym wybierz numer od 1 (najwcześniejsze) do 6 (najpóźniejsze).","type":"select","options":["1","2","3","4","5","6"],"scale":[[6,2],[4,1]],"max":2,"rows":[{"label":"A. kapitulacja Francji i zawieszenie broni","answer":"3"},{"label":"B. atak Niemiec na Danię i Norwegię","answer":"1"},{"label":"C. atak Niemiec na ZSRS (plan „Barbarossa”)","answer":"6"},{"label":"D. bitwa o Anglię","answer":"4"},{"label":"E. atak Niemiec na Holandię, Belgię, Luksemburg i Francję","answer":"2"},{"label":"F. atak Niemiec na Jugosławię i Grecję","answer":"5"}],"msg":"Prawidłowo: B (IV 1940) → E (10 V 1940) → A (22 VI 1940) → D (VII–X 1940) → F (IV 1941) → C (22 VI 1941). Jedna zamiana sąsiednich – 1 p."},{"q":"Przyporządkuj pojęciom (A–F) ich definicje (1–7). Jedna definicja jest zbędna.","pre":"<ul class=\"list\"><li>1. państwo, którego polityka i gospodarka są w pełni zależne od innego kraju</li><li>2. niespodziewany przerzut wojsk na terytorium opanowane przez wroga</li><li>3. współpraca z wrogiem, okupantem</li><li>4. doktryna polityczna USA zakładająca nieangażowanie się w sprawy i konflikty międzynarodowe</li><li>5. przymusowe osadzenie w miejscu odosobnienia osoby uważanej za niebezpieczną z powodów politycznych</li><li>6. osoba szantażująca ukrywających się Żydów lub wydająca ich Niemcom</li><li>7. zorganizowana grupa prowadząca walkę z najeźdźcą</li></ul>","type":"select","options":["1","2","3","4","5","6","7"],"scale":[[6,3],[4,2],[2,1]],"max":3,"rows":[{"label":"A. kolaboracja","answer":"3"},{"label":"B. państwo marionetkowe","answer":"1"},{"label":"C. desant","answer":"2"},{"label":"D. internowanie","answer":"5"},{"label":"E. izolacjonizm","answer":"4"},{"label":"F. szmalcownik","answer":"6"}],"msg":"Prawidłowo: A–3, B–1, C–2, D–5, E–4, F–6 (zbędna: 7 – ruch oporu)."},{"q":"Przyporządkuj postaciom (A–F) właściwe informacje (1–7). Jedna informacja jest zbędna.","pre":"<ul class=\"list\"><li>1. dowodził Korpusem Afrykańskim (Afrika Korps)</li><li>2. premier Wielkiej Brytanii od maja 1940 r., odrzucił propozycje pokojowe Hitlera</li><li>3. utworzył w Wielkiej Brytanii Komitet Wolnej Francji</li><li>4. stał na czele kolaborującego z Niemcami państwa Vichy</li><li>5. norweski faszysta, który pomógł Niemcom opanować Norwegię</li><li>6. amerykański generał, twórca taktyki „żabich skoków” na Pacyfiku</li><li>7. sowiecki generał, który odparł Niemców spod Moskwy</li></ul>","type":"select","options":["1","2","3","4","5","6","7"],"scale":[[6,3],[4,2],[2,1]],"max":3,"rows":[{"label":"A. Winston Churchill","answer":"2"},{"label":"B. Charles de Gaulle","answer":"3"},{"label":"C. Philippe Pétain","answer":"4"},{"label":"D. Vidkun Quisling","answer":"5"},{"label":"E. Erwin Rommel","answer":"1"},{"label":"F. Douglas MacArthur","answer":"6"}],"msg":"Prawidłowo: A–2, B–3, C–4, D–5, E–1, F–6 (zbędna: 7 – Gieorgij Żukow)."},{"q":"Bitwa o Anglię.","type":"open","parts":[{"label":"a) Podaj, w jakich miesiącach i którego roku toczyła się bitwa o Anglię.","max":1,"model":"Od lipca do października 1940 r."},{"label":"b) Wyjaśnij, dlaczego Hitler chciał najpierw zdobyć przewagę w powietrzu, zanim przeprowadzi desant na Wyspy Brytyjskie.","max":1,"model":"Desant był niemożliwy, dopóki na morzu panowała silna flota brytyjska. Niemcy chcieli najpierw zniszczyć lotnictwo RAF, a potem z powietrza zatopić flotę."},{"label":"c) Podaj numer i nazwę polskiego dywizjonu, który zestrzelił najwięcej niemieckich samolotów w bitwie o Anglię.","max":1,"model":"Dywizjon 303 im. Tadeusza Kościuszki (126 zestrzeleń)."}]},{"q":"Wyjaśnij, jaki związek miało złamanie szyfru Enigmy z przebiegiem bitwy o Atlantyk. Podaj nazwiska trzech polskich matematyków, którzy przyczynili się do złamania szyfru.","type":"open","parts":[{"label":"","max":3,"model":"Niemieckie U-booty atakowały konwoje „wilczymi stadami”. Dzięki odczytywaniu meldunków Enigmy alianci znali pozycje okrętów, omijali je i skutecznie je atakowali – w maju 1943 r. Niemcy stracili ok. 40 okrętów i zrezygnowali z większych akcji. Matematycy: Marian Rejewski, Jerzy Różycki, Henryk Zygalski. (1 p. za wyjaśnienie, 2 p. za trzy nazwiska, 1 p. za dwa.)"}]},{"q":"Podaj dwie przyczyny klęski wojsk niemieckich pod Moskwą w 1941 r.","type":"open","parts":[{"label":"","max":2,"model":"Dwie z: jesienne deszcze i błoto, w którym grzęzły czołgi i samochody; mroźna zima, do której armia nie była przygotowana (brak zimowej odzieży i smarów); rozproszenie sił na ogromnym froncie; posiłki sowieckie z Dalekiego Wschodu (Japonia nie zaatakowała ZSRS); kontratak gen. Żukowa 5–6 XII 1941."}]},{"q":"Przyporządkuj bitwy do frontów. Przy każdej bitwie wybierz literę frontu.","pre":"<ul class=\"list\"><li><b>A</b> – front wschodni</li><li><b>B</b> – Afryka Północna</li><li><b>C</b> – Pacyfik</li><li><b>D</b> – Europa Zachodnia i Włochy</li></ul>","type":"select","options":["A","B","C","D"],"scale":[[8,4],[6,3],[4,2],[2,1]],"max":4,"rows":[{"label":"1. El Alamein","answer":"B"},{"label":"2. Stalingrad","answer":"A"},{"label":"3. Midway","answer":"C"},{"label":"4. Monte Cassino","answer":"D"},{"label":"5. Łuk Kurski","answer":"A"},{"label":"6. Tobruk","answer":"B"},{"label":"7. Guadalcanal","answer":"C"},{"label":"8. Arnhem","answer":"D"}],"msg":"Prawidłowo: A – Stalingrad, Łuk Kurski · B – El Alamein, Tobruk · C – Midway, Guadalcanal · D – Monte Cassino, Arnhem."},{"q":"Porównaj politykę niemieckiego okupanta w Europie Środkowo-Wschodniej i w Europie Zachodniej. Podaj po jednym przykładzie.","type":"open","parts":[{"label":"Europa Środkowo-Wschodnia","max":1,"model":"Słowian i Żydów uznano za podludzi: terror, łapanki, egzekucje, obozy, przymusowe roboty, wysiedlenia, kara śmierci za opór, odpowiedzialność zbiorowa."},{"label":"Europa Zachodnia","max":1,"model":"Mieszkańców uznano za spadkobierców Germanów: żołnierze zachowywali się poprawnie, życie toczyło się podobnie jak przed wojną (działały kina, teatry), rządziły marionetkowe rządy kolaborujące z Niemcami."}]},{"q":"Holokaust.","type":"open","parts":[{"label":"a) Podaj nazwę miejscowości pod Berlinem i rok konferencji, na której naziści podjęli decyzję o „ostatecznym rozwiązaniu kwestii żydowskiej”.","max":1,"model":"Wannsee, 1942 (styczeń)."},{"label":"b) Wymień trzy niemieckie obozy zagłady utworzone na okupowanych ziemiach polskich.","max":1,"model":"Trzy z: Auschwitz-Birkenau, Treblinka, Bełżec, Sobibór, Chełmno nad Nerem (uznajemy też Majdanek)."},{"label":"c) Podaj pełną nazwę polskiej organizacji konspiracyjnej pomagającej Żydom oraz nazwisko jej najbardziej znanej działaczki.","max":1,"model":"Rada Pomocy Żydom „Żegota”; Irena Sendlerowa."},{"label":"d) Wyjaśnij, dlaczego Niemcy budowali obozy zagłady poza granicami Rzeszy – na terenie okupowanej Polski.","max":1,"model":"Na ziemiach polskich mieszkało najwięcej Żydów (względy praktyczne – transport); daleko od Niemiec łatwiej było ukryć zbrodnię."}]},{"q":"Uzupełnij zdania.","type":"fill","mode":"each","max":3,"html":"a) 7 grudnia 1941 r. lotnictwo japońskie zaatakowało bazę floty USA w {{0}} na Hawajach.<br>b) Ustawa, na mocy której USA pożyczały lub dzierżawiły broń krajom walczącym z państwami Osi, to {{1}}.<br>c) 14 sierpnia 1941 r. Franklin D. Roosevelt i Winston Churchill podpisali dokument zwany {{2}}.","blanks":[{"kind":"text","accept":["pearl","pear harb","perl harb"],"w":170},{"kind":"text","accept":["lend","pozyczce i dzierzawie","pozyczka i dzierzawa"],"w":200},{"kind":"text","accept":["atlantyck"],"w":190}],"msg":"Prawidłowo: a) Pearl Harbor · b) Lend-Lease Act (ustawa o pożyczce i dzierżawie) · c) Kartą atlantycką."},{"q":"Przyporządkuj postanowienia do konferencji. Wybierz T (Teheran, 1943) albo J (Jałta, 1945).","type":"select","options":["T","J"],"scale":[[4,2],[3,1]],"max":2,"rows":[{"label":"1. Ustalono, że w 1944 r. w północnej Francji zostanie otwarty drugi front.","answer":"T"},{"label":"2. Postanowiono, że Niemcy zostaną podzielone na cztery strefy okupacyjne.","answer":"J"},{"label":"3. Stalin obiecał przystąpić do wojny z Japonią po zakończeniu walk w Europie.","answer":"J"},{"label":"4. Ustalono (bez podania do wiadomości publicznej), że linię podziału Europy między wojska zachodnie i sowieckie wyznaczy Łaba.","answer":"T"}],"msg":"Prawidłowo: 1 T, 2 J, 3 J, 4 T."},{"q":"Spośród wydarzeń A–D wybierz chronologicznie pierwsze i chronologicznie ostatnie.","pre":"<ul class=\"list\"><li>A. zamach Clausa von Stauffenberga na Hitlera</li><li>B. lądowanie aliantów w Normandii</li><li>C. zdobycie Berlina przez Armię Czerwoną</li><li>D. desant aliantów na Sycylię</li></ul>","type":"choice","mode":"each","max":2,"options":["A","B","C","D"],"rows":[{"label":"Wydarzenie chronologicznie pierwsze","answer":"D"},{"label":"Wydarzenie chronologicznie ostatnie","answer":"C"}],"msg":"Prawidłowo: pierwsze D (Sycylia, VII 1943), ostatnie C (Berlin, 2 V 1945). Kolejność: D → B (6 VI 1944) → A (20 VII 1944) → C."},{"q":"Podaj dwie przyczyny kapitulacji Japonii w 1945 r. Odpowiedź uzasadnij.","type":"open","parts":[{"label":"","max":2,"model":"Zrzucenie bomb atomowych na Hiroszimę (6 VIII) i Nagasaki (9 VIII 1945) – ogromne zniszczenia, dalsza walka bez szans; przystąpienie ZSRS do wojny i natarcie Sowietów na Dalekim Wschodzie; utrata kolejnych wysp (Iwo Jima, Okinawa) w wyniku taktyki żabich skoków. (Po 1 p. za przyczynę z uzasadnieniem.)"}]},{"q":"Podaj datę bezwarunkowej kapitulacji Niemiec oraz datę i miejsce podpisania kapitulacji Japonii.","type":"open","parts":[{"label":"","max":2,"model":"Niemcy: noc z 8 na 9 maja 1945 r. Japonia: 2 września 1945 r., na pancerniku „Missouri” w Zatoce Tokijskiej."}]}]},{"id":"hist-ne-iiws-a","grade":{"o":"1","pct":30,"pts":"7/23"},"subject":"Historia","added":"2026-11-08","minutes":40,"title":"II wojna światowa – test Nowej Ery, grupa A","sub":"Test z Generatora Nowej Ery (taki, z jakiego korzystają nauczyciele)","feedback":"<section class=\"fb\" id=\"uwagi\" aria-labelledby=\"uwagi-h\">\n  <h2 id=\"uwagi-h\">Uwagi do Twojego testu z 8 listopada</h2>\n  <div class=\"big\">\n    <div><b>ocena 1</b><span>według skali ze statutu szkoły</span></div>\n    <div><b>7 / 23 p.</b><span>wynik po sprawdzeniu (30%)</span></div>\n    <div><b>13 / 23 p.</b><span>Twoja samoocena</span></div>\n    <div><b>11 min</b><span>z 40 minut</span></div>\n  </div>\n  <p>Zadania zamknięte poszły Ci nieźle. Punkty uciekły głównie w zadaniach otwartych, bo odpowiadałeś jednym krótkim zdaniem. Miałeś jeszcze prawie pół godziny, więc spokojnie mogłeś pisać pełniej.</p>\n\n  <h3>Co było dobrze</h3>\n  <ul>\n    <li><span class=\"ok\">Zad. 1, 3, 8, 9</span> – chronologia i miejsca bitew bez błędu: Westerplatte, Wizna, Kock, Pearl Harbor.</li>\n    <li>W zad. 7 dobrze rozpoznałeś kolaborantów: Quisling, Pétain, Mussolini.</li>\n  </ul>\n\n  <h3>Gdzie straciłeś punkty</h3>\n  <ul>\n    <li><span class=\"bad\">Zad. 2A (0/2)</span> „Zajętych przez Niemcy” to za mało. Rozkaz jest z 29 VI 1941, tydzień po ataku na ZSRS, i mówi o „nowo zajętych obszarach”. Chodzi więc o <b>tereny ZSRS zajęte po 22 VI 1941</b>. Zawsze dopisz uzasadnienie: <i>„bo data…, bo w tekście…”</i>.</li>\n    <li><span class=\"bad\">Zad. 2B (0/1)</span> Dobrze wyczułeś, że chodzi o Żydów i komunistów. Pytanie brzmiało jednak <i>dlaczego rękami miejscowych</i>: Niemcy chcieli, żeby mordy wyglądały na samorzutne pogromy, bez śladów i z winą zrzuconą na miejscowych.</li>\n    <li><span class=\"bad\">Zad. 4A i 4B (0/2)</span> Orzech ma <b>twarz Churchilla</b>, czyli oznacza Wielką Brytanię. Przekaz: Wielka Brytania jest dla Niemiec za twardym orzechem, Hitler jej nie pokona (bitwa o Anglię 1940). Przy rysunku satyrycznym zawsze najpierw ustal, <b>kto jest kim</b>.</li>\n    <li><span class=\"bad\">Zad. 5 (2/6)</span> Przy Stalingradzie opisałeś tylko sytuację przed bitwą, przy Pearl Harbor tylko po ataku. Każda połowa to osobny punkt.</li>\n    <li><span class=\"bad\">Zad. 6 (1/3)</span> Najszybciej do Warszawy dotarła <b>10. Armia</b> niemiecka. Drugą linię polskiej obrony tworzyła armia <b>„Prusy”</b>.</li>\n    <li><span class=\"bad\">Zad. 7 (0/1)</span> <b>De Gaulle walczył z Niemcami</b>: stworzył w Londynie Komitet Wolnej Francji. To Pétain współpracował z Hitlerem.</li>\n    <li><span class=\"bad\">Zad. 10 (0/4)</span> Tu trzeba było po prostu wpisać bitwy. Front zachodni: <b>Normandia, Arnhem, Monte Cassino</b>. Daleki Wschód: <b>Midway, Guadalcanal, Iwo Jima, Okinawa</b>. To 4 łatwe punkty.</li>\n  </ul>\n\n  <h3>Przepis na zadanie „jak zmieniło się położenie”</h3>\n  <div class=\"tip\">Pisz zawsze trzy zdania: <b>1. Przed:</b> kto wygrywał, kto był w ofensywie. <b>2. Wydarzenie:</b> co się stało. <b>3. Po:</b> co się zmieniło, kto przejął inicjatywę.<br>\n  Przykład: <i>„Przed Stalingradem Niemcy byli w ofensywie i doszli nad Wołgę. W lutym 1943 r. armia niemiecka została okrążona i skapitulowała. Był to przełom: od tej pory Armia Czerwona atakowała, a Niemcy się cofali.”</i></div>\n\n  <h3>Do powtórki przed sprawdzianem</h3>\n  <ul>\n    <li>bitwy według frontów (zad. 10 z tej strony);</li>\n    <li>kto współpracował z Niemcami, a kto z nimi walczył;</li>\n    <li>armie z września 1939: niemiecka 10. Armia, polskie „Prusy” i „Kraków” (podręcznik, str. 12);</li>\n    <li>schemat „przed – wydarzenie – po”.</li>\n  </ul>\n  <p class=\"note\">Możesz rozwiązać test jeszcze raz: kliknij „Zacznij od nowa” na dole. Tym razem wykorzystaj czas i pisz pełne odpowiedzi. Zadania otwarte oceni teraz Claude, a nie Ty sam.</p>\n</section>","tasks":[{"q":"Spośród podanych wydarzeń z września 1939 r. wybierz wydarzenie chronologicznie pierwsze i wydarzenie chronologicznie ostatnie.","pre":"<ul class=\"list\"><li>A. przekroczenie granic Polski przez wojska ZSRS</li><li>B. kapitulacja Warszawy</li><li>C. prowokacja gliwicka</li></ul>","type":"choice","mode":"all","max":1,"options":["A","B","C"],"rows":[{"label":"Wydarzenie chronologicznie pierwsze","answer":"C"},{"label":"Wydarzenie chronologicznie ostatnie","answer":"B"}],"msg":"Prawidłowo: pierwsze C (prowokacja gliwicka, 31 VIII 1939), ostatnie B (kapitulacja Warszawy, 28 IX 1939). Wkroczenie ZSRS: 17 IX."},{"q":"Zapoznaj się z fragmentem rozkazu Reinharda Heydricha z 29 czerwca 1941 r., a następnie wykonaj polecenia.","pre":"<div class=\"source\">[...] Nie należy stawiać przeszkód dążeniom do samooczyszczania występującym w antykomunistycznych i antyżydowskich kręgach na nowo zajętych obszarach. Przeciwnie, należy je wywoływać, nie pozostawiając śladów, intensyfikować, jeśli to potrzebne, oraz kierować na odpowiednie tory, w taki sposób, żeby miejscowe „koła samoobrony” nie mogły później powoływać się na rozporządzenia lub udzielone polityczne przyrzeczenia. [...] Tworzenia stałych oddziałów samoobrony z centralnym kierownictwem należy na początku unikać; zamiast nich celowe jest wywoływanie miejscowych pogromów, w sposób wyżej przedłożony.<cite>Źródło: R. Szuchta, P. Trojański, Zrozumieć Holokaust. Książka pomocnicza do nauczania o zagładzie Żydów, Warszawa 2012, s. 203.</cite></div>","type":"open","parts":[{"label":"A. Wskaż, do jakich obszarów odnosił się przytoczony rozkaz. Uzasadnij swoją odpowiedź.","max":2,"model":"Do terenów zajętych przez Niemców po ataku na ZSRS 22 czerwca 1941 r. (dawne wschodnie ziemie Polski, kraje bałtyckie, Białoruś, Ukraina). Uzasadnienie: rozkaz wydano tydzień po rozpoczęciu „Barbarossy”, mówi o „nowo zajętych obszarach” i o kręgach „antykomunistycznych”. (1 p. za obszar, 1 p. za uzasadnienie.)"},{"label":"B. Wyjaśnij, dlaczego Heydrich zezwalał na działania miejscowych kół samoobrony.","max":1,"model":"Niemcy chcieli, żeby mordy na Żydach (i komunistach) wyglądały na samorzutne pogromy ludności miejscowej – zabijanie cudzymi rękami, bez śladów i bez odpowiedzialności Niemców."}]},{"q":"Wskaż, w jakiej kolejności podane państwa zostały zaatakowane przez Niemcy w czasie II wojny światowej. Wybierz cyfry od 1 do 4, zaczynając od państwa zaatakowanego najwcześniej.","type":"select","options":["1","2","3","4"],"mode":"all","max":1,"rows":[{"label":"ZSRS","answer":"4"},{"label":"Polska","answer":"1"},{"label":"Holandia","answer":"2"},{"label":"Wielka Brytania","answer":"3"}],"msg":"Prawidłowo: Polska 1 (IX 1939) → Holandia 2 (V 1940) → Wielka Brytania 3 (bitwa o Anglię, VII 1940) → ZSRS 4 (VI 1941)."},{"q":"Zapoznaj się z rysunkiem z brytyjskiego czasopisma z czasów II wojny światowej, a następnie wykonaj polecenia.","pre":"<figure><img src=\"orzech.jpg\" alt=\"Rysunek satyryczny: ręka trzyma dziadek do orzechów ze swastyką, w którym tkwi orzech z ludzką twarzą\" width=\"380\"><figcaption><b><i>Much Too Tough a Nut!</i></b> – O wiele za twardy orzech do zgryzienia</figcaption></figure>","type":"open","parts":[{"label":"A. Opisz, co przedstawiono na ilustracji.","max":1,"model":"Ręka trzyma dziadek do orzechów ze swastyką (Niemcy, Hitler) i próbuje nim rozgnieść orzech, który ma twarz Winstona Churchilla (Wielka Brytania)."},{"label":"B. Wyjaśnij przekaz tej ilustracji.","max":1,"model":"Wielka Brytania jest dla Niemiec „za twardym orzechem” – Hitler nie zdoła jej pokonać (klęska Niemiec w bitwie o Anglię 1940)."}]},{"q":"Wyjaśnij, w jaki sposób podane wydarzenia zmieniły położenie aliantów i państw osi w trakcie II wojny światowej. W 2–4 zdaniach przedstaw, jak wyglądała sytuacja przed każdym z tych wydarzeń i po nim.","type":"open","parts":[{"label":"bitwa pod Stalingradem","max":3,"model":"Przed: Niemcy byli w ofensywie, zajmowali kolejne tereny ZSRS i doszli nad Wołgę i na Kaukaz. Po: armia niemiecka została okrążona i skapitulowała (luty 1943 r.), Niemcy i sojusznicy stracili ok. 1,5 mln żołnierzy. Przełom – Armia Czerwona przejęła inicjatywę, Niemcy zaczęli się cofać."},{"label":"atak Japonii na Pearl Harbor","max":3,"model":"Przed: USA były neutralne (izolacjonizm), pomagały aliantom tylko sprzętem (Lend-Lease Act), Japonia podbijała Azję. Po: 7 XII 1941 USA przystąpiły do wojny, 11 XII wojnę wypowiedziały im Niemcy i Włochy; powstała Wielka Koalicja z ogromnym potencjałem USA, wojna stała się naprawdę światowa."}]},{"q":"Zapoznaj się z mapą, a następnie uzupełnij tekst. Do każdej luki wybierz właściwe uzupełnienie spośród oznaczonych literami A–C.","pre":"<figure><img src=\"mapa.jpg\" alt=\"Mapa kampanii wrześniowej 1939 r.\" width=\"700\"><figcaption>Kampania wrześniowa 1939 r. Mapa jest zdjęciem ekranu, więc napisy są nieczytelne. Pomóż sobie mapą z podręcznika (str. 12).</figcaption></figure>","type":"fill","mode":"each","max":3,"html":"Zgodnie z mapą oddziały niemieckie, które najszybciej dotarły do Warszawy, wchodziły w skład {{0}}. Oddziały te już {{1}} przebiły się przez pierwszą linię obrony wojsk polskich, a kilka dni później przełamały także jej drugą linię, którą na tym odcinku tworzyła armia {{2}}.","blanks":[{"kind":"select","answer":"B","options":[{"v":"A","t":"A. 8. Armii"},{"v":"B","t":"B. 10. Armii"},{"v":"C","t":"C. Korpusu Słowackiego"}]},{"kind":"select","answer":"A","options":[{"v":"A","t":"A. 1 września"},{"v":"B","t":"B. 5 września"},{"v":"C","t":"C. 8 września"}]},{"kind":"select","answer":"A","options":[{"v":"A","t":"A. „Prusy”"},{"v":"B","t":"B. „Warszawa”"},{"v":"C","t":"C. „Kraków”"}]}],"msg":"Prawidłowo: 2.1 B (10. Armii), 2.2 A (1 września), 2.3 A (armia „Prusy”, która była drugą linią obrony)."},{"q":"Zaznacz te spośród podanych postaci, które w czasie II wojny światowej współpracowały z hitlerowskimi Niemcami.","type":"multi","max":1,"items":[{"t":"Vidkun Quisling","c":1},{"t":"Charles de Gaulle","c":0},{"t":"Winston Churchill","c":0},{"t":"Philippe Pétain","c":1},{"t":"Stefan Starzyński","c":0},{"t":"Benito Mussolini","c":1}],"msg":"Prawidłowo: Quisling (Norwegia), Pétain (państwo Vichy), Mussolini (Włochy, sojusznik Hitlera). De Gaulle, Churchill i Starzyński walczyli z Niemcami."},{"q":"Uszereguj podane wydarzenia w kolejności chronologicznej. Na każde miejsce osi czasu wybierz literę.","pre":"<ul class=\"list\"><li>A. zrzucenie bomby atomowej na Hiroszimę</li><li>B. lądowanie aliantów na Sycylii</li><li>C. wyzwolenie Paryża</li><li>D. kapitulacja Niemiec</li></ul>","type":"select","options":["A","B","C","D"],"mode":"all","max":1,"rows":[{"label":"1. (najwcześniej)","answer":"B"},{"label":"2.","answer":"C"},{"label":"3.","answer":"D"},{"label":"4. (najpóźniej)","answer":"A"}],"msg":"Prawidłowo: B (Sycylia, VII 1943) → C (wyzwolenie Paryża, VIII 1944) → D (kapitulacja Niemiec, V 1945) → A (Hiroszima, VIII 1945)."},{"q":"Przyporządkuj miejscom bitew z okresu II wojny światowej odpowiednie opisy. Jeden opis jest zbędny.","pre":"<ul class=\"list\"><li>A. Miejscowość, w której pobliżu rozegrała się bitwa nazywana „polskimi Termopilami”.</li><li>B. Miejsce bitwy pancernej na froncie wschodnim, stoczonej latem 1943 r.</li><li>C. Polska placówka wojskowa broniona przez Polaków w pierwszych dniach wojny.</li><li>D. Miejscowość, w której okolicy doszło do kapitulacji ostatniej regularnej jednostki polskiej.</li><li>E. Amerykańska baza wojskowa zaatakowana przez Japończyków w 1941 r.</li></ul>","type":"select","options":["A","B","C","D","E"],"mode":"all","max":1,"rows":[{"label":"1. Kock","answer":"D"},{"label":"2. Pearl Harbor","answer":"E"},{"label":"3. Wizna","answer":"A"},{"label":"4. Westerplatte","answer":"C"}],"msg":"Prawidłowo: 1 – D, 2 – E, 3 – A, 4 – C. Opis B dotyczy Łuku Kurskiego (zbędny)."},{"q":"Wpisz po dwie nazwy miejsc bitew z lat 1941–1945 do każdego rejonu walk na świecie.","type":"places","max":4,"groups":[{"label":"Front zachodni","accept":["normand","arnhem","cassino","ardeny","ardenach","sycyli","falaise","caen","remagen","anzio","bastogne","market garden","overlord"]},{"label":"Daleki Wschód","accept":["midway","guadalcanal","iwo","okinaw","pearl","filipin","morze koralowe","morzu koralowym","leyte","singapur","hongkong","hong kong","saipan","tarawa","bataan","hiroszim","nagasak","birm"]}],"msg":"Przykłady. Front zachodni: Normandia, Arnhem, Monte Cassino, Ardeny. Daleki Wschód: Midway, Guadalcanal, Iwo Jima, Okinawa. Literówki mogą nie zostać uznane – Claude to poprawi."}]}];
+const MATERIALS=[{"id":"hist-r1-szkolny","subject":"Historia","added":"2026-11-10","kind":"sprawdzian szkolny","grade":{"o":"3+"},"title":"Sprawdzian w szkole – II wojna światowa (rozdział I)","sub":"Ocena od nauczyciela: 3+","html":"\n<h2>Twoja ocena: 3+</h2>\n<p>To ocena z prawdziwego sprawdzianu w szkole, który pisałeś 10 listopada.</p>\n<div class=\"rule\">Gratulacje! Testy próbne dały Ci zwykle 3 („Nowa Era” gr. A tylko 1), a w szkole masz <b>3+</b>. Powtórki przyniosły efekt.</div>\n<h2>Co dalej</h2>\n<ul>\n<li>Na kolejnym rozdziale ćwiczymy tak samo: tabelki „Powtórzenie” i „Sprawdź, czy wiesz” oraz zadania z mapą.</li>\n<li>Gdy dostaniesz poprawiony sprawdzian, pokaż go tacie. Zobaczymy, gdzie straciłeś punkty, i je dopracujemy.</li>\n</ul>\n"},{"id":"hist-r1-powtorka","subject":"Historia","added":"2026-11-09","kind":"lekcja","title":"Powtórka przed sprawdzianem – II wojna światowa","sub":"To, co myliło Ci się w dwóch testach + oś czasu · ok. 15 minut","html":"\n<h2>1. Twoje pułapki z poprzednich testów</h2>\n<div class=\"tblwrap\"><table class=\"choice\">\n<tr><td><b>de Gaulle</b></td><td>uciekł do Londynu → <b>Komitet Wolnej Francji</b>, walczył z Niemcami. <i>Skojarzenie: de GAULLE = GALL walczy dalej.</i></td></tr>\n<tr><td><b>Pétain</b></td><td>marszałek, szef <b>państwa Vichy</b> – kolaborował z Hitlerem.</td></tr>\n<tr><td><b>Quisling</b></td><td>norweski faszysta, pomógł Niemcom w <b>Norwegii</b> (jego nazwisko = „zdrajca”).</td></tr>\n<tr><td><b>Rommel</b></td><td>dowódca <b>Afrika Korps</b>, „Lis Pustyni”. Pokonany pod El Alamein przez Montgomery'ego.</td></tr>\n<tr><td><b>Churchill</b></td><td>premier Wielkiej Brytanii od V 1940, odrzucił pokój z Hitlerem.</td></tr>\n<tr><td><b>MacArthur</b></td><td>generał USA na Pacyfiku – taktyka <b>żabich skoków</b>.</td></tr>\n<tr><td><b>Eisenhower</b></td><td>dowodził desantem aliantów w Afryce i w <b>Normandii</b>.</td></tr>\n<tr><td><b>Żukow</b></td><td>sowiecki generał – odparł Niemców spod <b>Moskwy</b> (XII 1941).</td></tr>\n</table></div>\n\n<h2>2. Dowódcy września 1939</h2>\n<div class=\"tblwrap\"><table class=\"choice\">\n<tr><td>Westerplatte (1–7 IX)</td><td><b>mjr Henryk Sucharski</b></td><td><i>S jak Sucharski i Schleswig-Holstein</i></td></tr>\n<tr><td>Wizna (7–10 IX)</td><td><b>kpt. Władysław Raginis</b></td><td><i>„polskie Termopile”</i></td></tr>\n<tr><td>Bzura (9–22 IX)</td><td><b>gen. Tadeusz Kutrzeba</b> (Armia „Poznań”)</td><td><i>największa bitwa września</i></td></tr>\n<tr><td>Warszawa (do 28 IX)</td><td><b>Stefan Starzyński</b> – prezydent miasta</td><td></td></tr>\n<tr><td>Kock (2–6 X)</td><td><b>gen. Franciszek Kleeberg</b></td><td><i>K jak Kock i Kleeberg – ostatnia bitwa</i></td></tr>\n</table></div>\n<p>Ostatnia placówka: <b>Hel – 2 X 1939</b>. Rydz-Śmigły rozkazał: <b>„Z bolszewikami nie walczyć”</b>.</p>\n\n<h2>3. Teheran czy Jałta?</h2>\n<div class=\"tblwrap\"><table class=\"choice\">\n<tr><th>Teheran · XI/XII 1943 · wcześniej</th><th>Jałta · II 1945 · później, koniec wojny</th></tr>\n<tr><td>drugi front we Francji w 1944 r.</td><td>Niemcy podzielone na <b>4 strefy</b> okupacyjne</td></tr>\n<tr><td>linia podziału Europy na <b>Łabie</b></td><td>Stalin obiecał <b>wojnę z Japonią</b></td></tr>\n<tr><td>Polska w strefie wpływów ZSRS – <b>tajnie</b></td><td>decyzje o Polsce <b>ogłoszone oficjalnie</b>, bez Polaków</td></tr>\n</table></div>\n<p><i>Skojarzenie: w Teheranie <b>planują</b> wojnę, w Jałcie <b>dzielą</b> pokonane Niemcy.</i></p>\n\n<h2>4. Pojęcia i nazwiska, które musisz umieć napisać</h2>\n<ul>\n<li><b>Lend-Lease Act</b> (ustawa o pożyczce i dzierżawie, 1941) – USA dają broń aliantom, choć jeszcze nie walczą = koniec <b>izolacjonizmu</b>.</li>\n<li><b>Karta atlantycka</b> – 14 VIII 1941, Roosevelt + Churchill: narody same wybierają rząd, granice bez zgody ludzi się nie zmieniają.</li>\n<li><b>Enigma</b> – Marian <b>Rejewski</b>, Jerzy <b>Różycki</b>, Henryk <b>Zygalski</b>. Dzięki odczytanym meldunkom alianci wygrali bitwę o Atlantyk.</li>\n<li><b>Dywizjon 303 im. Tadeusza Kościuszki</b> – najlepszy w bitwie o Anglię (<b>VII–X 1940</b>).</li>\n<li><b>Blitzkrieg</b>: czołgi + lotnictwo przebijają front → piechota na ciężarówkach w wyłom → okrążenie wroga.</li>\n</ul>\n\n<h2>5. Oś czasu</h2>\n<div class=\"tblwrap\"><table class=\"choice\">\n<tr><td>1 IX 1939</td><td>atak Niemiec na Polskę</td></tr><tr><td>17 IX 1939</td><td>atak ZSRS</td></tr>\n<tr><td>IV 1940</td><td>Dania i Norwegia</td></tr><tr><td>10 V 1940</td><td>atak na Francję, Belgię, Holandię</td></tr>\n<tr><td>22 VI 1940</td><td>kapitulacja Francji</td></tr><tr><td>VII–X 1940</td><td>bitwa o Anglię</td></tr>\n<tr><td>22 VI 1941</td><td>„Barbarossa” – atak na ZSRS</td></tr><tr><td>7 XII 1941</td><td>Pearl Harbor → USA w wojnie</td></tr>\n<tr><td>VI 1942</td><td>Midway – przełom na Pacyfiku</td></tr><tr><td>II 1943</td><td>Stalingrad – przełom na wschodzie</td></tr>\n<tr><td>VII 1943</td><td>Kursk · desant na Sycylię</td></tr><tr><td>6 VI 1944</td><td>Normandia (D-Day)</td></tr>\n<tr><td>8/9 V 1945</td><td>kapitulacja Niemiec</td></tr><tr><td>6 i 9 VIII 1945</td><td>Hiroszima, Nagasaki</td></tr>\n<tr><td>2 IX 1945</td><td>kapitulacja Japonii (pancernik „Missouri”)</td></tr>\n</table></div>\n\n<h2>6. Zadanie „przed – po”</h2>\n<div class=\"rule\">Zawsze 3 zdania: <b>1. Przed:</b> kto wygrywał. <b>2. Wydarzenie:</b> co się stało. <b>3. Po:</b> co się zmieniło (przełom, kto przejął inicjatywę).</div>\n<p class=\"note\">Teraz zrób „Sprawdzian próbny 3” w tej samej zakładce.</p>"}];
+var ONLY=["Historia"];
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>(s||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+             del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const SKEY=id=>"testy_"+id, TKEY=id=>"testy_"+id+"_timer", AKEY=id=>"testy_"+id+"_attempts", HKEY=id=>"testy_"+id+"_hist";
+const isOpen=t=>t.type==="open";
+const taskMax=t=>isOpen(t)?t.parts.reduce((a,p)=>a+p.max,0):t.max;
+const sums=T=>{let c=0,o=0;T.tasks.forEach(t=>isOpen(t)?o+=taskMax(t):c+=taskMax(t));return{c,o,all:c+o};};
+const fmtDate=d=>{const [y,m,dd]=d.split("-");return `${+dd}.${m}.${y}`;};
+
+/* ---------------- ocena wg statutu szkoły (+/- w pasie 5 pp.) ---------------- */
+function gradeOf(p){if(p<=30)return"1";if(p<=35)return"2−";if(p<=45)return"2";if(p<=50)return"2+";if(p<=55)return"3−";if(p<=70)return"3";if(p<=75)return"3+";if(p<=80)return"4−";if(p<=84)return"4";if(p<=89)return"4+";if(p<=92)return"5−";if(p<=95)return"5+";return"6";}
+/* ---------------- hub ---------------- */
+function hub(){
+  document.title="Testy online";
+  const opened=store.get("testy_open")||{};
+  let h=`<header><h1>Testy online</h1><p>Kliknij nazwę, żeby rozwinąć listę testów. Najnowszy test jest na górze. Wynik wysyłasz tacie na WhatsApp po zakończeniu testu.</p></header>`;
+  GROUPS.forEach(g=>{
+    const list=TESTS.filter(t=>t.subject===g.key);
+    const mats=(typeof MATERIALS!=="undefined"?MATERIALS:[]).filter(m=>m.subject===g.key);
+    if(!list.length&&!mats.length)return;
+    const fresh=list.filter(t=>!t.grade&&!store.get(SKEY(t.id))&&!store.get(TKEY(t.id))).length;
+    h+=`<details class="grp${g.cert?" cert":""}" data-key="${g.key}"${opened[g.key]?" open":""}><summary><span class="gname">${esc(g.label)}</span>
+      <span class="gmeta">${fresh?`<span class="new">${fresh} do zrobienia</span>`:""}<span class="gcount">${list.length} ${list.length===1?"test":(list.length<5?"testy":"testów")}${mats.length?` + ${mats.length} do pobrania`:""}</span><span class="chev" aria-hidden="true">▾</span></span></summary>
+      ${g.desc?`<p class="gdesc">${g.desc}</p>`:""}<div class="cards">${mats.map(m=>`<a class="card mat${m.grade?" isdone":""}" href="#${m.id}">${m.grade?`<span class="grade${"123".includes(m.grade.o[0])?" low":""}"><small>ocena</small>${esc(m.grade.o)}</span>`:""}<div class="ctop"><span class="new mat${m.kind==="lekcja"?" lesson":""}">${m.kind||"zadanie do pobrania"}</span><span class="date">${fmtDate(m.added)}</span></div><b>${esc(m.title)}</b><span class="csub">${esc(m.sub)}</span></a>`).join("")}${g.plan?`<a class="card plan" href="#${g.plan}"><b>📋 Plan nauki do A2</b><span class="csub">Diagnoza, priorytety i fazy nauki do 31 marca 2027</span></a>`:""}`;
+    list.forEach(t=>{
+      const st=store.get(SKEY(t.id)),tm=store.get(TKEY(t.id)),s=sums(t);
+      let status="Nie rozpoczęty",cls="",gr="";
+      const school=!g.cert;
+      if(t.grade){const G=t.grade;status=`Zakończony · ${G.pts} p. (${G.pct}%)`;cls="done";
+        gr=school?`<span class="grade${"123".includes(G.o[0])?" low":""}"><small>ocena</small>${esc(G.o)}</span>`:`<span class="grade pct"><small>wynik</small>${G.pct}%</span>`;}
+      else if(st&&st.checked){cls="done";
+        if(s.o===0){const pct=Math.round(st.closedScore/s.c*100);status=`Zakończony · ${st.closedScore}/${s.c} p. (${pct}%)`;
+          gr=school?`<span class="grade${"123".includes(gradeOf(pct)[0])?" low":""}"><small>ocena</small>${gradeOf(pct)}</span>`:`<span class="grade pct"><small>wynik</small>${pct}%</span>`;}
+        else{status=`Zakończony · zamknięte ${st.closedScore}/${s.c} p. · otwarte sprawdzi Claude`;gr=`<span class="grade wait"><small>ocena</small>czeka</span>`;}}
+      else if(tm||st){status="W trakcie";cls="prog";}
+      h+=`<a class="card${cls==="done"?" isdone":""}" href="#${t.id}">${gr}
+        <div class="ctop">${!st&&!tm&&!t.grade?'<span class="new">nowy</span>':""}<span class="date">${fmtDate(t.added)}</span></div>
+        <b>${esc(t.title)}</b><span class="csub">${esc(t.sub)}</span>
+        <div class="cmeta"><span>${t.tasks.length} zadań · ${s.all} p. · ${t.minutes} min</span><span class="st ${cls}">${status}</span></div></a>`;
+    });
+    h+=`</div></details>`;
+  });
+  $("app").innerHTML=h;
+  $("bar").hidden=true;
+  document.querySelectorAll("details.grp").forEach(d=>d.addEventListener("toggle",()=>{const o=store.get("testy_open")||{};o[d.dataset.key]=d.open;store.set("testy_open",o);}));
+}
+
+/* ---------------- test ---------------- */
+function runTest(T){
+  document.title=T.title;
+  const S=sums(T);
+  let st=store.get(SKEY(T.id))||{v:{},checked:false,finishedAt:null,timedOut:false};
+  let h=`<a class="back" href="#">← Wszystkie testy</a>
+  <header><h1>${esc(T.title)}</h1><p>${esc(T.sub)}</p>
+   <div class="meta"><span class="chip">${T.subject}</span><span class="chip">${T.tasks.length} zadań</span><span class="chip">${S.all} punktów</span><span class="chip">${T.minutes} minut</span></div>
+   <div class="name"><label for="who">Imię</label><input type="text" id="who" autocomplete="given-name"></div>
+   <p class="note" style="margin-top:10px">Na rozwiązanie masz <b>${T.minutes} minut</b>. Zegar na dole ruszy 5 sekund po otwarciu testu; gdy czas się skończy, test sprawdzi się sam. Zadania zamknięte sprawdzają się automatycznie. Zadania otwarte (${S.o} p.) oceni Claude po wysłaniu wyniku tacie. Po sprawdzeniu nie można już zmieniać odpowiedzi. Odpowiedzi zapisują się w tej przeglądarce na bieżąco.</p>
+  </header>`;
+  if(T.requireOpen)h+=`<div class="must"><b>Uwaga: odpowiedź w każdym zadaniu jest obowiązkowa.</b> Testu nie da się zakończyć, dopóki wszystkie pola nie zostaną wypełnione (przy pisaniu – co najmniej minimalną liczbą słów). Pisz sam, bez tłumacza i bez kopiowania – ten test pokazuje, czego trzeba się jeszcze nauczyć.</div>`;
+  if(T.feedback)h+=T.feedback;
+  T.tasks.forEach((t,i)=>{h+=renderTask(t,i);});
+  h+=`<div class="banner" id="timeup">Czas minął. Test został sprawdzony automatycznie. Wyślij wynik tacie – zadania otwarte oceni Claude.</div>
+  <section class="task" id="summary" hidden>
+    <div class="th"><span class="num">✓</span><h2>Wynik</h2></div>
+    <p id="sumtext"></p>
+    <p class="note">Kliknij zielony przycisk: otworzy się WhatsApp z gotową wiadomością. Wybierz tatę i kliknij „Wyślij”.</p>
+    <div class="row"><a class="wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Wyślij wynik tacie na WhatsApp</a><button id="copy2" type="button">Kopiuj wynik</button><span class="copied" id="copied2"></span></div>
+    <textarea id="report" readonly hidden></textarea>
+  </section>`;
+  $("app").innerHTML=h;
+  $("bar").hidden=false;
+
+  const fields=()=>Array.from(document.querySelectorAll("#app input, #app select, #app textarea")).filter(e=>e.id&&e.id!=="report");
+  // restore
+  fields().forEach(f=>{if(f.id in st.v){if(f.type==="checkbox")f.checked=!!st.v[f.id];else if(f.type!=="radio")f.value=st.v[f.id];}});
+  Object.keys(st.v).filter(k=>k.startsWith("radio:")).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(6)}"][value="${st.v[k]}"]`);if(r)r.checked=true;});
+  function save(){st.v={};fields().forEach(f=>{if(f.type==="radio")return;st.v[f.id]=f.type==="checkbox"?(f.checked?1:0):f.value;});
+    document.querySelectorAll("#app input[type=radio]:checked").forEach(r=>st.v["radio:"+r.name]=r.value);store.set(SKEY(T.id),st);}
+  $("app").addEventListener("input",save);$("app").addEventListener("change",save);
+
+  // listening tasks read aloud by the browser's German voice
+  st.plays=st.plays||{};
+  const synth=window.speechSynthesis;let deVoices=[];
+  const loadVoices=()=>{try{deVoices=(synth?synth.getVoices():[]).filter(v=>/^de(-|_|$)/i.test(v.lang));}catch(e){deVoices=[];}};
+  loadVoices();if(synth&&"onvoiceschanged" in synth)synth.onvoiceschanged=loadVoices;
+  let speaking=false;
+  T.tasks.forEach((t,i)=>{if(!t.audio)return;const btn=$(`t${i+1}_play`),lab=$(`t${i+1}_plays`);
+    const upd=()=>{const n=st.plays[i]||0;lab.textContent=`Odsłuchania: ${n} / ${t.audio.plays}`;btn.disabled=n>=t.audio.plays||st.checked||speaking;};
+    upd();btn._upd=upd;
+    const tr=$(`t${i+1}_tr`),tx=$(`t${i+1}_text`);st.trans=st.trans||{};
+    if(st.trans[i]){tx.hidden=false;tr.hidden=true;}
+    tr.addEventListener("click",()=>{tx.hidden=false;tr.hidden=true;st.trans[i]=true;save();});
+    btn.addEventListener("click",()=>{
+      if(!synth){lab.textContent="Ta przeglądarka nie umie czytać tekstu na głos. Otwórz test w Chrome lub Edge.";return;}
+      loadVoices();
+      if(!deVoices.length){lab.textContent="Brak niemieckiego głosu w tej przeglądarce. Otwórz test w Chrome lub Edge.";return;}
+      if(speaking)return;speaking=true;st.plays[i]=(st.plays[i]||0)+1;save();
+      document.querySelectorAll(".play").forEach(b=>b.disabled=true);btn.textContent="🔊 Słuchaj…";
+      synth.cancel();
+      t.audio.lines.forEach(([who,text],k)=>{const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";
+        const vi=(who==="B"&&deVoices.length>1)?1:0;u.voice=deVoices[vi];u.rate=0.92;u.pitch=(who==="B"&&deVoices.length<2)?1.35:1;
+        if(k===t.audio.lines.length-1)u.onend=u.onerror=()=>{speaking=false;btn.textContent="▶ Odtwórz nagranie";document.querySelectorAll(".play").forEach(b=>b._upd&&b._upd());};
+        synth.speak(u);});
+    });
+  });
+
+  const radio=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value;
+  const mark=(el,ok)=>{if(!el)return;el.classList.remove("right","wrong");if(st.checked)el.classList.add(ok?"right":"wrong");};
+  const pts=(t,c,n)=>{if(t.scale){for(const [th,p] of t.scale)if(c>=th)return p;return 0;}if(t.mode==="all")return c===n?t.max:0;return Math.min(c,t.max);};
+  const okText=(v,acc)=>{v=norm(v);if(!v)return false;return acc.some(a=>Array.isArray(a)?a.every(x=>v.includes(norm(x))):(String(a).startsWith("=")?v.replace(/ /g,"")===norm(String(a).slice(1)).replace(/ /g,""):v.includes(norm(a))));};
+
+  function score(t,i){
+    const id="t"+(i+1);let c=0,n=0;
+    if(t.type==="choice"){t.rows.forEach((r,k)=>{n++;const ok=radio(`${id}_${k}`)===r.answer;if(ok)c++;mark(document.getElementById(`${id}_r${k}`),ok);});}
+    else if(t.type==="select"){t.rows.forEach((r,k)=>{n++;const s=$(`${id}_${k}`);const ok=s.value===r.answer;if(ok)c++;mark(s,ok);});}
+    else if(t.type==="pf"){t.rows.forEach((r,k)=>{n++;const ok=radio(`${id}_${k}`)===r.answer;if(ok)c++;mark(document.getElementById(`${id}_r${k}`),ok);});}
+    else if(t.type==="multi"){let all=true;t.items.forEach((it,k)=>{const ok=$(`${id}_${k}`).checked===!!it.c;all=all&&ok;mark($(`${id}_${k}`).parentElement,ok);});n=1;c=all?1:0;}
+    else if(t.type==="fill"){t.blanks.forEach((b,k)=>{n++;const e=$(`${id}_${k}`);const ok=b.kind==="select"?e.value===b.answer:okText(e.value,b.accept);if(ok)c++;mark(e,ok);});}
+    else if(t.type==="places"){t.groups.forEach((g,gi)=>{const seen=new Set();[0,1].forEach(k=>{n++;const e=$(`${id}_${gi}_${k}`);const v=norm(e.value);
+      const hit=v&&g.accept.find(a=>v.includes(norm(a)));const ok=!!hit&&!seen.has(hit);if(ok){seen.add(hit);c++;}mark(e,ok);});});}
+    return pts(t,c,n);
+  }
+
+  function render(){
+    let closedScore=0;
+    T.tasks.forEach((t,i)=>{
+      const sec=$("t"+(i+1));sec.classList.toggle("checked",st.checked);sec.classList.remove("done-ok","done-bad","done-part");
+      if(isOpen(t))return;
+      const p=score(t,i);const fb=sec.querySelector(".feedback");
+      if(st.checked){closedScore+=p;const s=p===t.max?"ok":(p===0?"bad":"part");sec.classList.add("done-"+s);fb.className="feedback fb-"+s;fb.innerHTML=`<b>${p} / ${t.max} p.</b> ${t.msg||""}`;}
+    });
+    fields().forEach(f=>{if(f.id!=="who")f.disabled=st.checked;});
+    document.querySelectorAll(".play").forEach(b=>b._upd&&b._upd());
+    if(st.checked){
+      st.closedScore=closedScore;store.set(SKEY(T.id),st);
+      $("score").innerHTML=!S.c?`Wysłane do oceny <small>wszystkie zadania (${S.o} p.) oceni Claude</small>`:`${closedScore} / ${S.c} p. <small>${S.o?`zamknięte · otwarte (${S.o} p.) oceni Claude`:Math.round(closedScore/S.c*100)+"%"}</small>`;
+      $("summary").hidden=false;
+      $("sumtext").innerHTML=(S.c?`Zadania zamknięte: <b>${closedScore} / ${S.c} p.</b>`:`Wszystkie zadania są otwarte.`)+(S.o?`<br>Zadania otwarte (razem ${S.o} p.): <b>do sprawdzenia przez Claude</b>.`:"")+` Wyślij wynik tacie, a dostaniesz ocenę i uwagi.`;
+      $("check").textContent="Test zakończony";$("check").disabled=true;
+      report(closedScore);
+    }
+  }
+
+  function report(c){
+    const who=$("who").value.trim()||"(bez imienia)";
+    const tm=store.get(TKEY(T.id));const used=(tm&&st.finishedAt)?Math.max(0,Math.round((st.finishedAt-tm)/1000)):null;
+    const lines=[`Test: ${T.title}`,`Uczeń: ${who}`];if(S.c)lines.push(`Zamknięte: ${c}/${S.c} p.`);if(S.o)lines.push(`Otwarte (${S.o} p.): do sprawdzenia przez Claude`);
+    if(used!=null)lines.push(`Czas: ${Math.floor(used/60)} min ${used%60} s z ${T.minutes} min${st.timedOut?" (czas minął)":""}`);
+    const att=store.get(AKEY(T.id))||1;lines.push(`Podejście: ${att}`);
+    const hist=store.get(HKEY(T.id))||[];
+    if(hist.length)lines.push("Wcześniejsze podejścia: "+hist.map(x=>`#${x.a}: ${x.done?x.s+"/"+S.c+" p.":"nieukończone"}${x.t!=null?`, ${Math.floor(x.t/60)} min ${x.t%60} s`:""}`).join(" · "));
+    lines.push("");
+    const per={},open={};
+    const secs={};let cur="";
+    T.tasks.forEach((t,i)=>{if(t.section)cur=t.section.split(" – ")[0];if(!isOpen(t)){const p=score(t,i);per[i+1]=p;lines.push(`Zad. ${i+1}: ${p}/${t.max}`);
+      if(cur){secs[cur]=secs[cur]||[0,0];secs[cur][0]+=p;secs[cur][1]+=t.max;}}});
+    if(Object.keys(secs).length)lines.push("","Części: "+Object.entries(secs).map(([k,v])=>`${k} ${v[0]}/${v[1]}`).join(" · "));
+    if(S.o)lines.push("","Odpowiedzi otwarte:");
+    T.tasks.forEach((t,i)=>{if(isOpen(t))t.parts.forEach((p,k)=>{const key=`${i+1}${t.parts.length>1?String.fromCharCode(97+k):""}`;const v=$(`t${i+1}_o${k}`).value.trim();open[key]=v;
+      lines.push(`[${key}] (max ${p.max} p.) ${v||"(brak odpowiedzi)"}`);});});
+    const raw={};fields().forEach(f=>{if(f.tagName==="TEXTAREA"||f.id==="who"||f.type==="radio")return;raw[f.id]=f.type==="checkbox"?(f.checked?1:0):f.value;});
+    document.querySelectorAll("#app input[type=radio]:checked").forEach(r=>raw[r.name]=r.value);
+    const data={test:T.id,v:3,who,closedScore:c,closedMax:S.c,openMax:S.o,closed:per,attempt:store.get(AKEY(T.id))||1,history:store.get(HKEY(T.id))||[],sections:secs,plays:st.plays,transcript:st.trans||{},tts:deVoices.length,open,raw,
+      start:tm?new Date(tm).toISOString():null,end:st.finishedAt?new Date(st.finishedAt).toISOString():null,usedSec:used,timedOut:!!st.timedOut};
+    {let h=2166136261;const str=JSON.stringify(data)+"|tw8";for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}data.sig=h.toString(16);}
+    lines.push("","---- DANE DLA CLAUDE (nie zmieniaj) ----",JSON.stringify(data));
+    $("report").value=lines.join("\n");
+    $("wa").href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));
+  }
+
+  $("copy2").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("report").value);$("copied2").textContent="Skopiowano.";}
+    catch(e){$("report").hidden=false;$("report").select();$("copied2").textContent="Zaznacz tekst poniżej i skopiuj ręcznie (Ctrl+C).";}});
+
+  const ABBR=new Set(["zsrs","zsrr","nkwd","pkwn","ss","krn","pzpr","rp","prl","nsdap","pc","sms","www","html","css"]);const words=v=>{const seen={};let n=0;(v||"").toLowerCase().split(/[\s.,;:!?…()\[\]"„”'\-–—]+/).forEach(w=>{const L=(w.match(/\p{L}/gu)||[]).length;if(!(/\d/.test(w)||(L>=2&&(/[aeiouyąęó]/.test(w)||ABBR.has(w)))))return;if(/^(.)\1+$/.test(w))return;seen[w]=(seen[w]||0)+1;if(seen[w]<=3)n++;});return n;};
+  document.querySelectorAll("#app textarea[data-min]").forEach(ta=>{const wc=$(ta.id+"_wc");if(!wc)return;const min=+ta.dataset.min;
+    const u=()=>{const n=words(ta.value);wc.textContent=`${n} ${n===1?"słowo":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"słowa":"słów")} (minimum ${min})`;wc.classList.toggle("short",n<min);};u();ta.addEventListener("input",u);});
+  // buttons
+  const chk=$("check");chk.disabled=false;chk.textContent="Zakończ i sprawdź";
+  chk.onclick=()=>{if(st.checked)return;
+    if(T.requireOpen){const miss=Array.from(document.querySelectorAll("#app textarea[data-min]")).find(ta=>words(ta.value)<+ta.dataset.min);
+      if(miss){const n=$("need");n.textContent="Nie możesz jeszcze zakończyć – każde zadanie wymaga odpowiedzi. Uzupełnij zaznaczone pole (sprawdź też minimalną liczbę słów).";n.hidden=false;
+        miss.classList.add("wrong");miss.scrollIntoView({block:"center"});miss.focus();setTimeout(()=>{n.hidden=true;miss.classList.remove("wrong");},6000);return;}}st.checked=true;if(!st.finishedAt)st.finishedAt=Date.now();save();render();timerStep();
+    const first=document.querySelector(".task.done-bad,.task.done-part");(first||$("summary")).scrollIntoView({block:"start"});};
+  const rs=$("reset");rs.textContent="Zacznij od nowa";
+  const sha=async t=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");};
+  const doReset=()=>{const tm=store.get(TKEY(T.id));const used=(tm&&st.finishedAt)?Math.max(0,Math.round((st.finishedAt-tm)/1000)):null;
+    const hist=store.get(HKEY(T.id))||[];hist.push({a:store.get(AKEY(T.id))||1,done:!!st.checked,s:st.checked?st.closedScore:null,t:used,end:st.finishedAt?new Date(st.finishedAt).toISOString():null});
+    store.set(HKEY(T.id),hist);store.del(SKEY(T.id));store.del(TKEY(T.id));location.reload();};
+  rs.onclick=()=>{const box=$("pinbox");box.hidden=false;$("pin").value="";$("pinmsg").textContent="";$("pin").focus();};
+  $("pincancel").onclick=()=>{$("pinbox").hidden=true;};
+  $("pinok").onclick=async()=>{const v=$("pin").value.trim();const h=RESET_HASH[T.id];
+    if(!h){doReset();return;}
+    let ok=false;try{ok=(await sha(T.id+":"+v))===h;}catch(e){ok=false;}
+    if(ok)doReset();else{$("pinmsg").textContent="Zły kod. Kod do ponownego rozwiązania testu ma tata.";}};
+  $("pin").onkeydown=e=>{if(e.key==="Enter")$("pinok").click();};
+
+  // timer
+  const DELAY=5*1000,LIMIT=T.minutes*60*1000;
+  let startAt=store.get(TKEY(T.id));
+  if(!startAt&&!st.checked){startAt=Date.now()+DELAY;store.set(TKEY(T.id),startAt);store.set(AKEY(T.id),(store.get(AKEY(T.id))||0)+1);}
+  const endAt=(startAt||Date.now())+LIMIT;
+  const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  clearInterval(window.__tick);
+  function timerStep(){
+    const now=Date.now(),t=$("timer");t.classList.remove("wait","soon","over");
+    if(st.checked&&!st.timedOut){$("tlabel").textContent="Zakończono";$("tval").textContent=startAt?fmt(endAt-Math.min(now,st.finishedAt||now)):"–";clearInterval(window.__tick);return;}
+    if(now<startAt){t.classList.add("wait");$("tlabel").textContent="Start za";$("tval").textContent=fmt(startAt-now);return;}
+    if(now<endAt){const left=endAt-now;$("tlabel").textContent="Pozostało";$("tval").textContent=fmt(left);if(left<=5*60*1000)t.classList.add("soon");return;}
+    t.classList.add("over");$("tlabel").textContent="Czas minął";$("tval").textContent="0:00";clearInterval(window.__tick);$("timeup").classList.add("show");
+    if(!st.checked){st.checked=true;st.timedOut=true;st.finishedAt=endAt;save();render();$("timeup").scrollIntoView({block:"start"});}
+  }
+  render();timerStep();
+  window.__tick=setInterval(timerStep,250);
+}
+
+function renderTask(t,i){
+  const id="t"+(i+1);
+  let b="";
+  if(t.type==="choice"){
+    const long=!!(t.options&&t.options[0]&&typeof t.options[0]==="object");
+    if(long||t.rows.some(r=>r.options)){t.rows.forEach((r,k)=>{const opts=r.options||t.options;b+=`<div class="sub" id="${id}_r${k}">${r.label?`<b>${esc(r.label)}</b>`:""}`+opts.map(o=>`<label class="row" for="${id}_${k}_${o.v}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o.v}" value="${o.v}"> ${o.v}) ${esc(o.t)}</label>`).join("")+`</div>`;});}
+    else{b+=`<table class="choice">`+t.rows.map((r,k)=>`<tr id="${id}_r${k}"><td>${esc(r.label)}</td>`+t.options.map(o=>`<td class="opt"><label for="${id}_${k}_${o}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o}" value="${o}">${o}</label></td>`).join("")+`</tr>`).join("")+`</table>`;}
+  }else if(t.type==="select"){
+    b+=`<div class="match">`+t.rows.map((r,k)=>`<select id="${id}_${k}" aria-label="${esc(r.label)}"><option value="">–</option>${t.options.map(o=>`<option value="${o}">${o}</option>`).join("")}</select><span>${esc(r.label)}</span>`).join("")+`</div>`;
+  }else if(t.type==="pf"){
+    b+=`<table class="choice">`+t.rows.map((r,k)=>`<tr id="${id}_r${k}"><td>${k+1}. ${esc(r.t)}</td>`+["P","F"].map(o=>`<td class="opt"><label for="${id}_${k}_${o}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o}" value="${o}">${o}</label></td>`).join("")+`</tr>`).join("")+`</table>`;
+  }else if(t.type==="multi"){
+    b+=`<div class="sub">`+t.items.map((it,k)=>`<label class="row" for="${id}_${k}"><input type="checkbox" id="${id}_${k}"> ${esc(it.t)}</label>`).join("")+`</div>`;
+  }else if(t.type==="fill"){
+    b+=`<p class="fill">`+t.html.replace(/\{\{(\d+)\}\}/g,(m,k)=>{const bl=t.blanks[+k];
+      if(bl.kind==="select")return `<select id="${id}_${k}" aria-label="Luka ${+k+1}"><option value="">…</option>${bl.options.map(o=>`<option value="${o.v}">${esc(o.t)}</option>`).join("")}</select>`;
+      return `<input type="text" id="${id}_${k}" aria-label="Luka ${+k+1}" style="width:min(${bl.w||160}px,100%)" autocomplete="off">`;})+`</p>`;
+  }else if(t.type==="places"){
+    b+=`<div class="cols">`+t.groups.map((g,gi)=>`<div><b>${esc(g.label)}</b>${[0,1].map(k=>`<input type="text" id="${id}_${gi}_${k}" aria-label="${esc(g.label)} ${k+1}" autocomplete="off">`).join("")}</div>`).join("")+`</div>`;
+  }else if(t.type==="open"){
+    b+=t.parts.map((p,k)=>`<div class="sub"><label for="${id}_o${k}">${p.label?`<b>${esc(p.label)}</b> `:""}<span class="pts">(${p.max} p.)</span></label><textarea id="${id}_o${k}" data-min="${p.minWords||1}"></textarea>
+      ${p.minWords?`<span class="wc" id="${id}_o${k}_wc">0 słów (minimum ${p.minWords})</span>`:""}
+      <div class="model">Tę odpowiedź oceni Claude. Omówienie z przykładową odpowiedzią pojawi się nad testem po sprawdzeniu.</div></div>`).join("");
+  }
+  const head=t.section?`<div class="secthead"><h2>${esc(t.section)}</h2>${t.sectionNote?`<p>${t.sectionNote}</p>`:""}</div>`:"";
+  const audio=t.audio?`<div class="player" data-task="${i}"><button type="button" class="play" id="${id}_play">▶ Odtwórz nagranie</button><span class="plays" id="${id}_plays">Odsłuchania: 0 / ${t.audio.plays}</span><button type="button" class="linkbtn" id="${id}_tr">Nie słyszę nagrania – pokaż tekst</button></div><div class="transcript" id="${id}_text" hidden>${t.audio.lines.map(([w,x])=>`<p>${t.audio.lines.length>1?`<b>${w==="A"?"–":"–"}</b> `:""}${esc(x)}</p>`).join("")}</div>`:"";
+  return `${head}<section class="task" id="${id}"><div class="th"><span class="num">${t.num||i+1}</span><h2>${esc(t.q)}</h2><span class="pts">0–${taskMax(t)} p.</span></div>
+    ${audio}${t.pre||""}${b}${isOpen(t)?"":'<div class="feedback"></div>'}</section>`;
+}
+
+function showMaterial(M){
+  document.title=M.title;$("bar").hidden=true;
+  $("app").innerHTML=`<a class="back" href="#">← Wszystkie testy</a><header><h1>${esc(M.title)}</h1><p>${esc(M.sub)}</p></header>
+   ${M.feedback||""}<section class="task lessonbody">${M.html}<div class="dl">${(M.files||[]).map((f,i)=>`<div class="dlrow"><button type="button" class="primary" data-i="${i}">⬇ ${esc(f.label)}</button><span class="note">${esc(f.note||"")}</span></div>`).join("")}</div>
+   <p class="note" id="dlmsg"></p></section>
+   ${M.answers?`<section class="task" id="ans"><div class="th"><h2>Odpowiedzi „na kartkę”</h2></div>
+     <p class="note">Wpisz tu wyniki, które w poleceniu mają być w miejscu kropek. Wyślą się tacie razem z czasem. Po kliknięciu „Skończyłem” nie można ich już zmienić.</p>
+     <div class="anslist">${M.answers.map((a,i)=>`<label for="ans_${i}"><span>${esc(a)}</span><input type="text" id="ans_${i}" autocomplete="off"></label>`).join("")}</div></section>`:""}
+   ${M.minutes?`<section class="task sw" id="sw"><div class="th"><h2>Stoper zadania</h2></div>
+     <p class="note">Kliknij „Zaczynam”, gdy masz otwarty plik i polecenie. Kliknij „Skończyłem”, gdy zapiszesz plik. Czas zobaczy tata i Claude.</p>
+     <div class="swrow"><div class="timer" id="swt"><span id="swl">Gotowy?</span><b id="swv">${M.minutes}:00</b></div>
+     <button type="button" class="primary" id="swstart">▶ Zaczynam</button><button type="button" id="swstop" hidden>■ Skończyłem</button></div>
+     <div id="swdone" hidden><p id="swsum"></p><div class="row"><a class="wa" id="swwa" href="https://wa.me/" target="_blank" rel="noopener">Wyślij czas tacie na WhatsApp</a><button type="button" id="swreset">Zacznij od nowa</button></div></div>
+   </section>`:""}`;
+  let dl=null;
+  const msg=t=>{$("dlmsg").textContent=t;};
+  document.querySelectorAll(".dl button").forEach(b=>b.addEventListener("click",async()=>{
+    const f=M.files[+b.dataset.i];
+    try{if(!dl&&window.claude&&claude.use)dl=await claude.use("downloads");}catch(e){dl=null;}
+    if(!dl){msg("Pobieranie nie działa w tym widoku. Otwórz stronę w przeglądarce na komputerze albo poproś tatę o pliki.");return;}
+    b.disabled=true;msg("Przygotowuję plik…");
+    try{const r=await fetch(f.path);if(!r.ok)throw {code:"fetch"};let blob=await r.blob();
+      if(f.b64){const t=(await blob.text()).trim();const bin=atob(t);const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);blob=new Blob([u]);}
+      await dl.save({filename:f.name,data:blob});msg("Zapisano: "+f.name+". Sprawdź folder Pobrane.");}
+    catch(e){const c=e&&e.code;msg(c==="declined"?"Anulowano pobieranie.":c==="rate_limited"?"Chwilę poczekaj i kliknij jeszcze raz.":"Nie udało się pobrać pliku. Poproś tatę o pliki.");}
+    finally{b.disabled=false;}
+  }));
+  stopwatch(M);
+}
+function stopwatch(M){
+  if(!M.minutes)return;
+  const K="mat_"+M.id,HK="mat_"+M.id+"_hist";
+  let st=store.get(K)||{};
+  const L=M.minutes*60000;
+  const fmt=ms=>{const s=Math.floor(Math.abs(ms)/1000);return (ms<0?"+":"")+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  const hm=t=>new Date(t).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
+  const day=t=>new Date(t).toLocaleDateString("pl-PL");
+  let tick=null;
+  const AK="mat_"+M.id+"_ans";const av=store.get(AK)||{};
+  (M.answers||[]).forEach((a,i)=>{const el=$("ans_"+i);el.value=av[i]||"";el.addEventListener("input",()=>{av[i]=el.value;store.set(AK,av);});});
+  function draw(){
+    (M.answers||[]).forEach((a,i)=>{$("ans_"+i).disabled=!!st.end;});
+    const t=$("swt");t.classList.remove("soon","over","wait");
+    const now=st.end||Date.now();
+    if(!st.start){$("swl").textContent="Gotowy?";$("swv").textContent=M.minutes+":00";$("swstart").hidden=false;$("swstop").hidden=true;$("swdone").hidden=true;return;}
+    const left=st.start+L-now;
+    $("swstart").hidden=true;$("swstop").hidden=!!st.end;
+    if(left>=0){$("swl").textContent=st.end?"Zostało":"Pozostało";$("swv").textContent=fmt(left);if(left<5*60000)t.classList.add("soon");}
+    else{$("swl").textContent="Ponad czas";$("swv").textContent=fmt(left);t.classList.add("over");}
+    if(st.end){clearInterval(tick);const used=Math.round((st.end-st.start)/1000);const mm=Math.floor(used/60),ss=used%60;
+      const hist=store.get(HK)||[];
+      $("swsum").innerHTML=`Zadanie zrobione w <b>${mm} min ${ss} s</b> (limit ${M.minutes} min). Start ${hm(st.start)}, koniec ${hm(st.end)}.`;
+      const lines=[`Zadanie: ${M.title}`,`Data: ${day(st.start)}`,`Start: ${hm(st.start)} · Koniec: ${hm(st.end)}`,`Czas pracy: ${mm} min ${ss} s (limit ${M.minutes} min)${used>M.minutes*60?" – PRZEKROCZONY":""}`,`Podejście: ${hist.length+1}`];
+      if(hist.length)lines.push("Wcześniejsze podejścia: "+hist.map((h,i)=>`#${i+1}: ${h.end?Math.round((h.end-h.start)/60000)+" min":"nieukończone"}`).join(" · "));
+      if(M.answers){lines.push("","Odpowiedzi na kartkę:");M.answers.forEach((a,i)=>lines.push(`${a}: ${(av[i]||"").trim()||"(brak)"}`));}
+      lines.push("","---- DANE DLA CLAUDE (nie zmieniaj) ----",JSON.stringify({task:M.id,answers:av,start:new Date(st.start).toISOString(),end:new Date(st.end).toISOString(),usedSec:used,limitMin:M.minutes,attempt:hist.length+1,history:hist}));
+      $("swwa").href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));$("swdone").hidden=false;}
+  }
+  $("swstart").onclick=()=>{st={start:Date.now()};store.set(K,st);draw();tick=setInterval(draw,500);};
+  let armed=false;
+  $("swstop").onclick=()=>{if(!armed){armed=true;$("swstop").textContent="Na pewno? Kliknij jeszcze raz";setTimeout(()=>{armed=false;$("swstop").textContent="■ Skończyłem";},4000);return;}
+    st.end=Date.now();store.set(K,st);draw();};
+  $("swreset").onclick=()=>{const box=$("pinbox");box.hidden=false;$("pin").value="";$("pinmsg").textContent="";$("pin").focus();
+    $("pincancel").onclick=()=>{box.hidden=true;};
+    $("pinok").onclick=async()=>{const v=$("pin").value.trim();let ok=false;
+      try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(M.id+":"+v));ok=Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")===RESET_HASH[M.id];}catch(e){}
+      if(ok){const h=store.get(HK)||[];h.push(Object.assign({},st,{answers:av}));store.set(HK,h);store.del(K);store.del(AK);location.reload();}else $("pinmsg").textContent="Zły kod. Kod ma tata.";};
+    $("pin").onkeydown=e=>{if(e.key==="Enter")$("pinok").click();};};
+  draw();if(st.start&&!st.end)tick=setInterval(draw,500);
+}
+function route(){
+  const h=location.hash.slice(1);const T=TESTS.find(t=>t.id===h);
+  window.scrollTo(0,0);
+  const M=(typeof MATERIALS!=="undefined"?MATERIALS:[]).find(m=>m.id===h);
+  if(M){clearInterval(window.__tick);showMaterial(M);return;}
+  if(T)runTest(T);else if(h==="plan-a2"&&typeof PLAN_HTML!=="undefined"){clearInterval(window.__tick);document.title="Plan nauki A2";$("app").innerHTML=PLAN_HTML;$("bar").hidden=true;}
+  else{clearInterval(window.__tick);hub();}
+}
+window.addEventListener("hashchange",()=>location.reload());
+route();
+})();
+
+</script>
+</body>
+</html>
