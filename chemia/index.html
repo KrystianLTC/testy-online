@@ -205,6 +205,8 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -296,7 +298,7 @@ code{background:var(--paper);border:1px solid var(--line);border-radius:4px;padd
   <button class="primary" id="check" type="button">Zakończ i sprawdź</button>
 </div></div>
 <script>
-const RESET_HASH={"chem-sole-1": "41f23ca0315dbc357d35418302ccae3db31b613684d566eeb171b6e2390d4257", "chem-sole-2": "d0cf34b58e0037c14957712644d01d3eba364451792fa5ce83ca73b3f7398dff", "chem-sole-3": "7c2de13b35149b40ce5783ab3e41b0725d08c903c1d871c39ca2418c3a139844"};
+const RESET_HASH={"chem-sole-1": "41f23ca0315dbc357d35418302ccae3db31b613684d566eeb171b6e2390d4257", "chem-sole-2": "d0cf34b58e0037c14957712644d01d3eba364451792fa5ce83ca73b3f7398dff", "chem-sole-3": "7c2de13b35149b40ce5783ab3e41b0725d08c903c1d871c39ca2418c3a139844", "chem-sole-trening": "6033c66ed0409ebbd7113e6e88f94badaf625856da7fdffc62326e5dd44780e3"};
 const GROUPS=[{key:"Chemia",label:"Chemia",desc:"Przygotowanie do sprawdzianów z chemii (klasa 8)."}];
 const TESTS=[];
 
@@ -737,6 +739,56 @@ TESTS.unshift({id:"chem-sole-3",subject:"Chemia",added:"2026-12-10",minutes:60,r
 /* wynik sprawdzianów rozwiązanych na kartce (zdjęcia od taty, 10.12.2026) */
 MATERIALS.unshift({"id": "chem-sole-kartka", "subject": "Chemia", "kind": "sprawdzian na kartce", "added": "2026-12-10", "title": "Sole – sprawdziany na kartce (grupa A, B, test wyboru)", "sub": "Wynik i uwagi do sprawdzianów rozwiązanych ręcznie", "grade": {"o": "6", "pct": 98, "pts": "41/42"}, "html": "<section class=\"fb\" id=\"uwagi\">\n<h2>Sprawdziany na kartce – wynik</h2>\n<p class=\"note\">Szkolne sprawdziany z działu „Sole” (grupa A i grupa B) oraz test wyboru, rozwiązane ręcznie na wydruku. Treści zadań tu nie ma – tylko wynik i uwagi.</p>\n<div class=\"big\"><div><b>41/42</b><span>punkty</span></div><div><b>98%</b><span>wynik</span></div><div><b>6</b><span>ocena</span></div></div>\n<div class=\"tblwrap\"><table class=\"choice\"><tr><th>Zestaw</th><th>Punkty</th><th>Ocena</th></tr>\n<tr><td>Grupa A</td><td>11/11 (100%)</td><td><b>6</b></td></tr>\n<tr><td>Grupa B</td><td>10/11 (91%)</td><td><b>5−</b></td></tr>\n<tr><td>Test wyboru (20 zadań)</td><td>20/20 (100%)</td><td><b>6</b></td></tr></table></div>\n<p class=\"ok\">Bardzo dobrze! Wszystkie schematy z odczynnikami (zad. 7 w obu grupach) – bezbłędnie, czyli to, co nie wyszło w teście 3 online, już umiesz. Dysocjacja, równania do probówek, wskaźniki – wszystko dobrze. Żadnego pustego pola.</p>\n<h3>Jedyny błąd</h3>\n<ul><li><b>Grupa B, zad. 1</b>: zaznaczyłeś zestaw z nazwami „<span class=\"bad\">siarczek żelaza(III)</span>” i „<span class=\"bad\">fosforan sodu</span>”.<br>Fe<sub>2</sub>(SO<sub>3</sub>)<sub>3</sub>: reszta SO<sub>3</sub> → <span class=\"ok\">siarczan(IV) żelaza(III)</span> (siarczek to tylko S, bez tlenu). Na<sub>3</sub>PO<sub>4</sub> → <span class=\"ok\">fosforan(V) sodu</span> – numer jest obowiązkowy.<br>W zadaniach „zaznacz zestaw” sprawdzaj <b>każdą</b> z czterech nazw po kolei – wystarczy jeden błąd, żeby zestaw był zły.</li></ul>\n<h3>Mała uwaga do pisania</h3>\n<ul><li>W grupie A, zad. 8, zapisałeś 2NH<sub>4</sub><sup>+</sup> i CO<sub>3</sub><sup>2−</sup> poprawnie, ale nieczytelnie – na sprawdzianie pisz ładunki wyraźnie w górnym rogu.</li>\n<li>W teście wyboru, zad. 9, przy poprawianiu odpowiedzi skreśl wyraźnie złą i zaznacz dobrą – nauczyciel może nie uznać niejasnego zaznaczenia.</li></ul>\n</section>"});
 
+/* Chemia – Sole: krótki trening tylko z błędów z testów 1–3 i kartki */
+TESTS.unshift({id:"chem-sole-trening",subject:"Chemia",added:"2026-12-10",minutes:25,requireOpen:true,
+ title:"Sole – trening z błędów",sub:"Krótki test tylko z tego, co sprawiało kłopot: liczenie wody, metal + niemetal, siarczek/siarczan(IV)/(VI), „nic nie widać ≠ brak reakcji”.",
+ tasks:[
+ {section:"1. Policz wodór – tlenek czy kwas?",q:"Wybierz brakujący substrat. Najpierw policz atomy H po prawej stronie, potem po lewej.",type:"fill",mode:"each",max:4,
+  html:"a) 2KOH + {{0}} → K<sub>2</sub>SO<sub>3</sub> + H<sub>2</sub>O<br>b) 2KOH + {{1}} → K<sub>2</sub>SO<sub>3</sub> + 2H<sub>2</sub>O<br>c) Ba(OH)<sub>2</sub> + {{2}} → BaCO<sub>3</sub>↓ + H<sub>2</sub>O<br>d) Ba(OH)<sub>2</sub> + {{3}} → BaCO<sub>3</sub>↓ + 2H<sub>2</sub>O",
+  blanks:["a","c","e","f"].map(a=>({kind:"select",answer:a,options:OPT("SO₂","SO₃","H₂SO₃","H₂SO₄","CO₂","H₂CO₃")})),
+  msg:"Zasada ma 2 atomy H (2KOH albo Ba(OH)<sub>2</sub>). <b>1 H<sub>2</sub>O</b> = 2 atomy H → wodór pochodzi tylko z zasady → drugi substrat to <b>tlenek</b> (SO<sub>2</sub>, CO<sub>2</sub>). <b>2 H<sub>2</sub>O</b> = 4 atomy H → 2 brakujące H daje <b>kwas</b> (H<sub>2</sub>SO<sub>3</sub>, H<sub>2</sub>CO<sub>3</sub>). Siarczan(<b>IV</b>) → SO<sub>2</sub>/H<sub>2</sub>SO<sub>3</sub>, nie SO<sub>3</sub>/H<sub>2</sub>SO<sub>4</sub>."},
+ {q:"Uzupełnij równanie: Na₂O + ____ → Na₂SO₄ (po prawej nie ma wody).",type:"choice",mode:"each",max:1,options:[],
+  rows:[{label:"",answer:"c",options:OPT("SO₂","H₂SO₄","SO₃","S")}],
+  msg:"Brak wody → tlenek zasadowy + tlenek kwasowy. Siarczan(<b>VI</b>) → tlenek siarki(VI) <b>SO<sub>3</sub></b>. SO<sub>2</sub> dałby siarczan(IV)."},
+
+ {section:"2. Metal + niemetal → tylko sól kwasu BEZTLENOWEGO",q:"Oceń prawdziwość zdań. Zaznacz P albo F.",type:"pf",mode:"each",max:3,
+  rows:[{t:"W reakcji glinu z siarką powstaje siarczek glinu.",answer:"P"},
+        {t:"Z reakcji wapnia z siarką można otrzymać siarczan(VI) wapnia.",answer:"F"},
+        {t:"W reakcji metalu z niemetalem powstaje zawsze sól kwasu beztlenowego (np. chlorek, siarczek).",answer:"P"}],
+  msg:"Metal + niemetal: Ca + S → <b>CaS</b> (siarczek). Do siarczanu potrzebny jest tlen – czyli kwas tlenowy (Ca + H<sub>2</sub>SO<sub>4</sub>) albo tlenek kwasowy (CaO + SO<sub>3</sub>)."},
+ {q:"Wybierz odczynnik do każdej przemiany. Każdego odczynnika użyj tylko raz. Odczynniki: S, SO₃, H₂SO₄, Na₂SO₄.",type:"select",options:["S","SO₃","H₂SO₄","Na₂SO₄"],mode:"each",max:4,
+  rows:[{label:"Fe → FeS",answer:"S"},{label:"Mg → MgSO₄",answer:"H₂SO₄"},{label:"MgO → MgSO₄",answer:"SO₃"},{label:"BaCl₂ → BaSO₄",answer:"Na₂SO₄"}],
+  msg:"Fe + S → FeS (metal + niemetal → siarczek). Mg + H<sub>2</sub>SO<sub>4</sub> → MgSO<sub>4</sub> + H<sub>2</sub>↑ (z metalu siarczan tylko przez <b>kwas</b>). MgO + SO<sub>3</sub> → MgSO<sub>4</sub>. BaCl<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub> → BaSO<sub>4</sub>↓ + 2NaCl (sól + sól)."},
+
+ {section:"3. Siarczek, siarczan(IV), siarczan(VI) – i numery w nazwach",q:"Przyporządkuj wzorom nazwy. Wybierz literę A–F (jedna nazwa zostanie wolna).",type:"select",options:["A","B","C","D","E","F"],max:3,scale:[[5,3],[4,2],[3,1]],
+  pre:`<div class="tblwrap"><table class="choice"><tr><th>A</th><td>siarczan(VI) żelaza(III)</td></tr><tr><th>B</th><td>siarczek sodu</td></tr><tr><th>C</th><td>siarczek żelaza(II)</td></tr><tr><th>D</th><td>siarczan(IV) sodu</td></tr><tr><th>E</th><td>siarczan(IV) żelaza(II)</td></tr><tr><th>F</th><td>siarczan(VI) sodu</td></tr></table></div>`,
+  rows:[{label:"Na₂S",answer:"B"},{label:"Na₂SO₃",answer:"D"},{label:"Na₂SO₄",answer:"F"},{label:"Fe₂(SO₄)₃",answer:"A"},{label:"FeSO₃",answer:"E"}],
+  msg:"S → siarczek; SO<sub>3</sub> → siarczan(IV); SO<sub>4</sub> → siarczan(VI). Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>: 3·II = 6 : 2 = Fe(III). FeSO<sub>3</sub>: Fe(II). Wolna: C (FeS)."},
+ {q:"Zaznacz zestaw, w którym WSZYSTKIE cztery nazwy pasują do wzorów: Al₂(SO₃)₃, K₃PO₄, Cu(NO₃)₂, Na₂S. Sprawdź każdą nazwę po kolei.",type:"choice",mode:"each",max:1,options:[],
+  rows:[{label:"",answer:"d",options:OPT("siarczek glinu, fosforan(V) potasu, azotan(V) miedzi(II), siarczek sodu","siarczan(IV) glinu, fosforan potasu, azotan(V) miedzi(II), siarczek sodu","siarczan(VI) glinu, fosforan(V) potasu, azotan(V) miedzi(II), siarczek sodu","siarczan(IV) glinu, fosforan(V) potasu, azotan(V) miedzi(II), siarczek sodu")}],
+  msg:"SO<sub>3</sub> → siarczan(IV) (nie siarczek, nie (VI)); PO<sub>4</sub> → fosforan(<b>V</b>) – numer obowiązkowy; Cu ma kilka wartościowości → miedzi(II)."},
+ {q:"Uzupełnij równania dysocjacji – wybierz jony.",type:"fill",max:2,scale:[[4,2],[2,1]],
+  html:"a) Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> → {{0}} + {{1}}<br>b) Mg(NO<sub>3</sub>)<sub>2</sub> → {{2}} + {{3}}",
+  blanks:[{kind:"select",answer:"b",options:OPT("Fe₂³⁺","2Fe³⁺","3Fe²⁺","2Fe²⁺")},{kind:"select",answer:"a",options:OPT("3SO₄²⁻","SO₄³⁻","3SO₃²⁻","2SO₄³⁻")},
+          {kind:"select",answer:"c",options:OPT("Mg₂⁺","2Mg⁺","Mg²⁺","Mg⁺")},{kind:"select",answer:"d",options:OPT("NO₃²⁻","(NO₃)₂⁻","2NO₃²⁻","2NO₃⁻")}],
+  msg:"Indeks ze wzoru → współczynnik: Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> → 2Fe<sup>3+</sup> + 3SO<sub>4</sub><sup>2−</sup>; Mg(NO<sub>3</sub>)<sub>2</sub> → Mg<sup>2+</sup> + 2NO<sub>3</sub><sup>−</sup>."},
+
+ {section:"4. Nic nie widać ≠ brak reakcji",q:"Zaznacz WSZYSTKIE pary substancji, które ze sobą reagują – także te, w których bez wskaźnika nie widać żadnej zmiany.",type:"multi",max:1,
+  items:[{t:"roztwór NaOH + kwas solny (bez wskaźnika)",c:1},{t:"miedź + kwas solny"},{t:"cynk + kwas solny",c:1},{t:"srebro + kwas siarkowy(VI)"},{t:"roztwór KOH + roztwór H₂SO₄ (bez wskaźnika)",c:1},{t:"roztwór NaCl + roztwór KNO₃"}],
+  msg:"Zasada + kwas → <b>zawsze</b> zobojętnianie, nawet gdy nic nie widać (dlatego dodaje się wskaźnik). Zn – przed wodorem, wypiera H<sub>2</sub>. Cu, Ag – szlachetne, brak reakcji. NaCl + KNO<sub>3</sub> – wszystkie możliwe produkty rozpuszczalne, brak reakcji."},
+ {q:"Wybierz, co należy dodać, żeby zobojętnić:",type:"choice",mode:"each",max:2,options:[],
+  rows:[{label:"a) kwas solny",answer:"b",options:OPT("wodę destylowaną","roztwór wodorotlenku sodu","roztwór chlorku sodu","roztwór kwasu azotowego(V)")},
+        {label:"b) roztwór wodorotlenku potasu",answer:"a",options:OPT("roztwór kwasu siarkowego(VI)","wodę destylowaną","roztwór wodorotlenku sodu","roztwór siarczanu(VI) potasu")}],
+  msg:"Kwas zobojętnia zasada, a zasadę – kwas (H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O). Woda tylko <b>rozcieńcza</b>."},
+
+ {section:"5. Napisz sam",sectionNote:"Pisz zwykłymi znakami: H2SO4, ->, ↓ albo (osad).",q:"Uczeń zmieszał roztwory NaOH i HCl bez wskaźnika i napisał: „Nic się nie zmieniło, więc reakcja nie zaszła”. Oceń, czy ma rację, i uzasadnij. Napisz równanie reakcji.",type:"open",
+  parts:[{label:"ocena i uzasadnienie",max:1,minWords:8,model:"Nie ma racji. Zaszła reakcja zobojętniania (H+ + OH- -> H2O), ale nie ma widocznych objawów – trzeba dodać wskaźnik, np. fenoloftaleinę."},
+         {label:"równanie (zapis cząsteczkowy)",max:1,model:"NaOH + HCl → NaCl + H2O"}]},
+ {q:"Napisz równania reakcji otrzymywania: a) siarczku magnezu z pierwiastków, b) siarczanu(VI) magnezu z magnezu.",type:"open",
+  parts:[{label:"a) siarczek magnezu",max:1,model:"Mg + S → MgS"},
+         {label:"b) siarczan(VI) magnezu",max:1,model:"Mg + H2SO4 → MgSO4 + H2↑"}]}
+ ]});
+
 /* tylko grupa Chemia */
 GROUPS.splice(0,GROUPS.length,...GROUPS.filter(g=>g.key==="Chemia"));
 
@@ -927,7 +979,7 @@ function runTest(T){
     if(T.requireOpen){const findMiss=()=>{for(const task of document.querySelectorAll("#app .task")){
         for(const el of task.querySelectorAll("textarea[data-min],select,input[type=text],input:not([type])")){
           if(el.disabled)continue;
-          if(el.tagName==="TEXTAREA"?words(el.value)<+el.dataset.min:!String(el.value||"").trim())return el;}
+          if(!String(el.value||"").trim()||(el.tagName==="TEXTAREA"&&words(el.value)<+el.dataset.min))return el;}
         const names=new Set(Array.from(task.querySelectorAll("input[type=radio]")).map(r=>r.name));
         for(const nm of names){const g=task.querySelectorAll(`input[type=radio][name="${nm}"]`);if(!Array.from(g).some(r=>r.checked))return g[0].closest("tr,.row,label,.sub")||task;}
         const cb=task.querySelectorAll("input[type=checkbox]");if(cb.length&&!Array.from(cb).some(c=>c.checked))return task;}
@@ -988,7 +1040,7 @@ function renderTask(t,i){
   }else if(t.type==="places"){
     b+=`<div class="cols">`+t.groups.map((g,gi)=>`<div><b>${esc(g.label)}</b>${[0,1].map(k=>`<input type="text" id="${id}_${gi}_${k}" aria-label="${esc(g.label)} ${k+1}" autocomplete="off">`).join("")}</div>`).join("")+`</div>`;
   }else if(t.type==="open"){
-    b+=t.parts.map((p,k)=>`<div class="sub"><label for="${id}_o${k}">${p.label?`<b>${esc(p.label)}</b> `:""}<span class="pts">(${p.max} p.)</span></label><textarea id="${id}_o${k}" data-min="${p.minWords||1}"></textarea>
+    b+=t.parts.map((p,k)=>`<div class="sub"><label for="${id}_o${k}">${p.label?`<b>${esc(p.label)}</b> `:""}<span class="pts">(${p.max} p.)</span></label><textarea id="${id}_o${k}" data-min="${p.minWords||0}"></textarea>
       ${p.minWords?`<span class="wc" id="${id}_o${k}_wc">0 słów (minimum ${p.minWords})</span>`:""}
       <div class="model">Tę odpowiedź oceni Claude. Omówienie z przykładową odpowiedzią pojawi się nad testem po sprawdzeniu.</div></div>`).join("");
   }
