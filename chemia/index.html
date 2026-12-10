@@ -195,6 +195,8 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -517,6 +519,9 @@ TESTS.unshift({id:"chem-sole-1",subject:"Chemia",added:"2026-12-10",minutes:45,r
  {q:"Magnez reaguje z kwasem solnym: Mg + 2HCl → MgCl₂ + H₂↑. Oblicz, ile gramów chlorku magnezu powstanie z 4,8 g magnezu. Zapisz obliczenia krok po kroku (masy: Mg = 24 u, Cl = 35,5 u).",type:"open",
   parts:[{label:"obliczenia i odpowiedź",max:2,model:"m MgCl2 = 24 + 2·35,5 = 95 u. 24 g Mg – 95 g MgCl2; 4,8 g Mg – x; x = 4,8·95 : 24 = 19 g. Odp.: Powstanie 19 g chlorku magnezu."}]}
  ]});
+
+/* ocena testu chem-sole-1 (raport 10.12.2026, podpis OK) */
+(t=>{t.grade={"o": "4+", "pct": 86, "pts": "31/36"};t.feedback="<section class=\"fb\" id=\"uwagi\">\n<h2>Wynik i uwagi – Sole</h2>\n<div class=\"big\"><div><b>31/36</b><span>punkty</span></div><div><b>86%</b><span>wynik</span></div><div><b>4+</b><span>ocena</span></div><div><b>20 min</b><span>z 45 min</span></div></div>\n<p class=\"ok\">Bardzo dobrze: cała część z doświadczeniami 9/9, szereg aktywności, zobojętnianie i strącanie w zapisie jonowym, obliczenia (19 g – dobrze).</p>\n<h3>Gdzie uciekły punkty (5 p.)</h3>\n<ul><li><b>Zad. 2</b>: <span class=\"bad\">Cu(PO3)2</span> → <span class=\"ok\">Cu(NO<sub>3</sub>)<sub>2</sub></span><br><b>azotan</b> = reszta NO<sub>3</sub> (od HNO<sub>3</sub>). PO<sub>4</sub> to <b>fosforan</b>.</li><li><b>Zad. 3</b>: <span class=\"bad\">siarczan(IV) wapnia</span> → <span class=\"ok\">siarczan(VI) wapnia</span><br>CaSO<sub>4</sub>: reszta SO<sub>4</sub> → (VI); SO<sub>3</sub> → (IV). Patrz na liczbę tlenów.</li><li><b>Zad. 4</b>: <span class=\"bad\">Al₂³⁺</span> → <span class=\"ok\">2Al<sup>3+</sup></span><br>Indeks ze wzoru (Al<sub>2</sub>) staje się <b>współczynnikiem</b> przed jonem: dwa osobne jony Al<sup>3+</sup>.</li><li><b>Zad. 9 d</b>: <span class=\"bad\">H2SO3</span> → <span class=\"ok\">SO<sub>2</sub></span><br>W równaniu jest tylko <b>1</b> cząsteczka wody: Ca(OH)<sub>2</sub> + SO<sub>2</sub> → CaSO<sub>3</sub> + H<sub>2</sub>O. Z H<sub>2</sub>SO<sub>3</sub> wyszłyby 2H<sub>2</sub>O – policz atomy H.</li><li><b>Zad. 15a</b>: <span class=\"bad\">FeCl3 + 3NaOH = …</span> → <span class=\"ok\">Ca(OH)<sub>2</sub> + 2HNO<sub>3</sub> → Ca(NO<sub>3</sub>)<sub>2</sub> + 2H<sub>2</sub>O</span><br>To równanie z zadania 16. W zadaniu 15 chodziło o azotan(V) wapnia z wodorotlenku wapnia i kwasu azotowego(V). Zapisy b) i c) miałeś dobrze.</li></ul>\n<h3>Zadanie 18 – tok rozwiązania</h3>\n<p>Twoje rozwiązanie na molach jest poprawne (2/2). Na sprawdzianie w szkole podstawowej nauczyciel oczekuje zwykle <b>proporcji</b>:</p>\n<ul><li>m<sub>MgCl2</sub> = 24 + 2 · 35,5 = 95 u</li><li>24 g Mg – 95 g MgCl<sub>2</sub><br>4,8 g Mg – x</li><li>x = 4,8 · 95 : 24 = <b>19 g</b></li><li>Sprawdzenie: 19 · 24 : 95 = 4,8 ✓</li></ul>\n<h3>Na następny raz</h3>\n<ul>\n<li>Skończyłeś w 20 minut z 45. Zostało 25 minut – wystarczyłoby, żeby wyłapać zamianę zadań 15 i 16. <b>Zawsze przejrzyj test jeszcze raz przed oddaniem.</b></li>\n<li>W równaniach pisz <b>strzałkę →</b>, nie „=”, i zaznaczaj osad ↓.</li>\n<li>Do powtórzenia: tabela „kwas → reszta → nazwa soli” (lekcja, punkt 2) – szczególnie siarczan(IV) / siarczan(VI) i azotan / fosforan.</li>\n</ul>\n</section>";})(TESTS.find(t=>t.id==="chem-sole-1"));
 
 /* tylko grupa Chemia */
 GROUPS.splice(0,GROUPS.length,...GROUPS.filter(g=>g.key==="Chemia"));
