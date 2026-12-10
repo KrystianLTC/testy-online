@@ -202,6 +202,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -727,6 +728,9 @@ TESTS.unshift({id:"chem-sole-3",subject:"Chemia",added:"2026-12-10",minutes:60,r
  C1("Wybierz wzór sumaryczny tlenku, który reaguje z kwasami.","c",["CO₂","SO₂","MgO","P₄O₁₀"],"Tlenki metali (zasadowe) reagują z kwasami. CO<sub>2</sub>, SO<sub>2</sub>, P<sub>4</sub>O<sub>10</sub> to tlenki kwasowe – reagują z zasadami.")
  ]});
 })();
+
+/* ocena testu chem-sole-3 (raport 10.12.2026, podpis OK) */
+(t=>{t.grade={"o": "4+", "pct": 86, "pts": "36/42"};t.feedback="<section class=\"fb\" id=\"uwagi\">\n<h2>Wynik i uwagi – Sole, sprawdzian 3 (jak w szkole)</h2>\n<div class=\"big\"><div><b>36/42</b><span>punkty</span></div><div><b>86%</b><span>wynik</span></div><div><b>4+</b><span>ocena</span></div><div><b>16 min</b><span>z 60 min</span></div></div>\n<p class=\"ok\">Test wyboru (część 3): 19/20. Dysocjacja, skrócone zapisy jonowe, wskaźniki, równania w zadaniach 10 i 12 – bezbłędnie.</p>\n<div class=\"must\"><b>Najważniejsze: zadanie 9 zostało PUSTE</b>Puste pole to zawsze 0 punktów – a odpowiedź była prosta (probówka 3: Zn + HCl → wodór). Skończyłeś w 16 minut z 60. Przed oddaniem przewiń cały test i sprawdź, czy każde pole jest wypełnione.</div>\n<h3>Gdzie uciekły punkty (6 p.)</h3>\n<ul>\n<li><b>Zad. 7 i 19 – schemat z odczynnikami</b> (ten sam błąd dwa razy):<br>Do reakcji 1 (metal → sól) wybrałeś pierwiastek: <span class=\"bad\">S</span> i <span class=\"bad\">P₄</span>. Ale <b>metal + niemetal daje tylko sól kwasu beztlenowego</b>: Ca + S → CaS (<b>siarczek</b>), a nie CaSO<sub>4</sub> (siarczan). Żeby z metalu powstał siarczan(VI) albo fosforan(V), potrzebny jest <b>kwas</b>: Ca + <span class=\"ok\">H<sub>2</sub>SO<sub>4</sub></span>, Zn + <span class=\"ok\">H<sub>3</sub>PO<sub>4</sub></span>.<br>Wtedy do reakcji 3 (chlorek → siarczan/fosforan) zostaje sól: CaCl<sub>2</sub> + <span class=\"ok\">Na<sub>2</sub>SO<sub>4</sub></span> → CaSO<sub>4</sub>↓ + 2NaCl; 3ZnCl<sub>2</sub> + 2<span class=\"ok\">Na<sub>3</sub>PO<sub>4</sub></span> → Zn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>↓ + 6NaCl.</li>\n<li><b>Zad. 1</b>: wybrałeś „<span class=\"bad\">siarczan amonu</span>” – brakuje numeru. SO<sub>4</sub> → zawsze <span class=\"ok\">siarczan(VI)</span>. Czytaj każdą nazwę w zestawie do końca.</li>\n<li><b>Zad. 11</b>: zaznaczyłeś, że w probówce 2 (NaOH + HCl) reakcja nie zachodzi. Zachodzi – to <b>zobojętnianie</b>, tylko bez wskaźnika nie widać zmian. Sam to napisałeś w zadaniu 12! <b>Brak widocznych objawów ≠ brak reakcji.</b> Reakcja nie zachodzi tylko w 1 (Ag – metal szlachetny) i 4 (Cu słabsza od Mg).</li>\n<li><b>Zad. 24</b>: do zobojętnienia kwasu wybrałeś <span class=\"bad\">wodę</span>. Woda tylko rozcieńcza – kwas dalej jest kwasem. Zobojętnia <span class=\"ok\">zasada</span>: H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O.</li>\n</ul>\n<h3>Na sprawdzian w szkole</h3>\n<ul><li>Masz dużo czasu – wykorzystaj go na drugie czytanie testu.</li><li>Pułapki z tego testu: „sól kwasu tlenowego nie powstanie z metalu i niemetalu” oraz „zobojętnianie zachodzi, nawet gdy nic nie widać”.</li></ul>\n</section>";})(TESTS.find(t=>t.id==="chem-sole-3"));
 
 /* tylko grupa Chemia */
 GROUPS.splice(0,GROUPS.length,...GROUPS.filter(g=>g.key==="Chemia"));
