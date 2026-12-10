@@ -199,6 +199,9 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
+
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -290,7 +293,7 @@ code{background:var(--paper);border:1px solid var(--line);border-radius:4px;padd
   <button class="primary" id="check" type="button">Zakończ i sprawdź</button>
 </div></div>
 <script>
-const RESET_HASH={"chem-sole-1": "41f23ca0315dbc357d35418302ccae3db31b613684d566eeb171b6e2390d4257", "chem-sole-2": "d0cf34b58e0037c14957712644d01d3eba364451792fa5ce83ca73b3f7398dff"};
+const RESET_HASH={"chem-sole-1": "41f23ca0315dbc357d35418302ccae3db31b613684d566eeb171b6e2390d4257", "chem-sole-2": "d0cf34b58e0037c14957712644d01d3eba364451792fa5ce83ca73b3f7398dff", "chem-sole-3": "7c2de13b35149b40ce5783ab3e41b0725d08c903c1d871c39ca2418c3a139844"};
 const GROUPS=[{key:"Chemia",label:"Chemia",desc:"Przygotowanie do sprawdzianów z chemii (klasa 8)."}];
 const TESTS=[];
 
@@ -613,6 +616,117 @@ TESTS.unshift({id:"chem-sole-2",subject:"Chemia",added:"2026-12-10",minutes:45,r
 
 /* ocena testu chem-sole-2 (raport 10.12.2026, podpis OK) */
 (t=>{t.grade={"o": "6", "pct": 98, "pts": "43/44"};t.feedback="<section class=\"fb\" id=\"uwagi\">\n<h2>Wynik i uwagi – Sole, sprawdzian 2</h2>\n<div class=\"big\"><div><b>43/44</b><span>punkty</span></div><div><b>98%</b><span>wynik</span></div><div><b>6</b><span>ocena</span></div><div><b>13 min</b><span>z 45 min</span></div></div>\n<p class=\"ok\">Świetna robota! Wszystkie błędy z testu 1 poprawione: siarczan(IV)/(VI), azotan/fosforan, współczynniki w dysocjacji – bezbłędnie. Równania w trzech zapisach, obserwacja i wniosek pełnymi zdaniami, obliczenia metodą proporcji – wszystko na maksa.</p>\n<h3>Jedyny błąd (1 p.)</h3>\n<ul><li><b>Zad. 8 d</b>: <span class=\"bad\">CO₂</span> → <span class=\"ok\">H<sub>2</sub>CO<sub>3</sub></span><br>Ca(OH)<sub>2</sub> + H<sub>2</sub>CO<sub>3</sub> → CaCO<sub>3</sub>↓ + <b>2</b>H<sub>2</sub>O. Po prawej są 2 cząsteczki wody = <b>4 atomy H</b>. Ca(OH)<sub>2</sub> daje 2 atomy H, więc 2 muszą przyjść z kwasu. Z CO<sub>2</sub> powstałaby tylko <b>1</b> cząsteczka wody.<br>To ten sam typ błędu co w teście 1 (zad. 9 d). <b>Sposób: zanim wybierzesz, policz atomy H po obu stronach.</b></li></ul>\n<h3>Drobiazg do sprawdzianu w szkole</h3>\n<ul><li>W zadaniu 19 odpowiedź pisz pełnym zdaniem, z nazwą substancji: „Powstanie 11,1 g chlorku wapnia.”</li>\n<li>W obserwacji z AgNO<sub>3</sub> możesz dodać: osad jest <b>serowaty</b> i <b>ciemnieje na świetle</b> – to typowe dla AgCl.</li></ul>\n</section>";})(TESTS.find(t=>t.id==="chem-sole-2"));
+
+/* Chemia – Sole, sprawdzian 3: test „lustrzany” – ta sama forma i punktacja co sprawdziany szkolne (gr. A i B) i test wyboru, inne substancje */
+(()=>{
+let K=0;const TG=[2,0,3,1,1,3,0,2,3,1,2,0,0,2,1,3,2,3,0,1,1,0,3,2,3,2,0,1,0,3];
+const C1=(q,ans,opts,msg,extra)=>{const n=opts.length,i="abcdefgh".indexOf(ans),r=(i-TG[K++%TG.length]%n+n)%n;
+  const o=opts.map((_,j)=>opts[(j+r)%n]);const na="abcdefgh"[(i-r+n)%n];
+  return Object.assign({q,type:"choice",mode:"each",max:1,options:[],rows:[{label:"",answer:na,options:OPT(...o)}],msg},extra||{});};
+const SCH=(rows)=>`<div class="tblwrap"><table class="choice">${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table></div>`;
+const PREAG=(opts)=>OPT(...opts);
+TESTS.unshift({id:"chem-sole-3",subject:"Chemia",added:"2026-12-10",minutes:60,requireOpen:true,
+ title:"Sole – sprawdzian 3 (jak w szkole)",sub:"Takie same typy zadań jak na szkolnym sprawdzianie (grupa A i B) oraz w teście wyboru. Korzystaj z układu okresowego i tabeli rozpuszczalności.",
+ tasks:[
+ /* ---------- Część 1 – jak grupa A ---------- */
+ C1("Zaznacz zestaw, w którym znajdują się nazwy soli o wzorach: (NH₄)₂SO₄, K₂S, Fe(NO₃)₃, Mg₃(PO₄)₂.","c",
+  ["siarczan amonu, siarczek potasu, azotan(V) żelaza(III), fosforan(V) magnezu","siarczan(IV) amonu, siarczan potasu, azotan(V) żelaza(III), fosforan(V) magnezu","siarczan(VI) amonu, siarczek potasu, azotan(V) żelaza(III), fosforan(V) magnezu","siarczan(VI) amonu, siarczek potasu, azotan(V) żelaza(II), fosforan(V) magnezu(II)"],
+  "SO<sub>4</sub> → siarczan(<b>VI</b>) – numer trzeba podać; S → siarczek; w Fe(NO<sub>3</sub>)<sub>3</sub> żelazo ma III; magnez – bez nawiasu.",
+  {section:"Część 1 – zestaw jak grupa A"}),
+ C1("Zaznacz sposób, którym NIE można otrzymać siarczku potasu.","c",
+  ["metal + niemetal → sól","kwas + wodorotlenek → sól + woda","tlenek metalu + tlenek niemetalu → sól","metal + kwas → sól + wodór"],
+  "Siarczek to sól kwasu <b>beztlenowego</b> (H<sub>2</sub>S). Z dwóch tlenków powstaje zawsze sól kwasu <b>tlenowego</b>."),
+ C1("Zaznacz skrócony zapis jonowy reakcji Pb(NO₃)₂ z H₂SO₄.","b",
+  ["Pb²⁺ + 2NO₃⁻ + 2H⁺ + SO₄²⁻ → PbSO₄ + 2H⁺ + 2NO₃⁻","Pb²⁺ + SO₄²⁻ → PbSO₄","Pb²⁺ + SO₄²⁻ → Pb²⁺ + SO₄²⁻","NO₃⁻ + H⁺ → HNO₃"],
+  "PbSO<sub>4</sub> jest trudno rozpuszczalny (osad). H<sup>+</sup> i NO<sub>3</sub><sup>−</sup> się nie zmieniają → <b>Pb<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup> → PbSO<sub>4</sub>↓</b>."),
+ C1("Zaznacz równanie reakcji zobojętniania.","b",
+  ["Fe + H₂SO₄ → FeSO₄ + H₂↑","Ca(OH)₂ + 2HCl → CaCl₂ + 2H₂O","MgO + SO₃ → MgSO₄","ZnO + 2HNO₃ → Zn(NO₃)₂ + H₂O"],
+  "Zobojętnianie: <b>zasada + kwas → sól + woda</b>. Reakcja ZnO z kwasem to tlenek metalu + kwas – też powstaje woda, ale to nie zobojętnianie."),
+ {q:"Oceń prawdziwość podanych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",type:"pf",mode:"all",max:1,
+  rows:[{t:"Węglan sodu wykorzystuje się do produkcji szkła.",answer:"P"},{t:"Azotany(V) stosuje się zimą do posypywania dróg, bo tworzą z lodem mieszaniny oziębiające.",answer:"F"}],
+  msg:"Na<sub>2</sub>CO<sub>3</sub> – produkcja szkła (P). Drogi posypuje się <b>chlorkami</b> (NaCl, CaCl<sub>2</sub>), azotany(V) to nawozy (F). Punkt za oba."},
+ C1("Do probówki 1 z kwasem siarkowym(VI) i oranżem metylowym dodano roztwór wodorotlenku sodu (do zobojętnienia). Do probówki 2 z wodą wapienną Ca(OH)₂ i fenoloftaleiną dodano kwas solny. Zaznacz poprawny opis obserwacji.","b",
+  ["W obu probówkach roztwory odbarwiają się.","W probówce 1. barwa zmienia się z czerwonej na pomarańczową, a w probówce 2. roztwór odbarwia się.","W probówce 1. barwa zmienia się z pomarańczowej na czerwoną, a w probówce 2. roztwór odbarwia się.","W probówce 1. barwa zmienia się z czerwonej na żółtą, a w probówce 2. roztwór przyjmuje malinowe zabarwienie."],
+  "Oranż metylowy: kwas – <b>czerwony</b>, obojętny – <b>pomarańczowy</b>, zasada – żółty. Fenoloftaleina: zasada – malinowa, po zobojętnieniu – <b>bezbarwna</b>."),
+ {q:"Wybierz spośród podanych odczynników te, których należy użyć do przeprowadzenia reakcji oznaczonych na schemacie cyframi 1–3. Każdego odczynnika możesz użyć tylko raz.",type:"fill",mode:"all",max:1,
+  pre:`<p>Odczynniki: S, SO<sub>2</sub>, SO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, Na<sub>2</sub>SO<sub>4</sub></p>`+SCH([["1","Ca → CaSO<sub>4</sub>"],["2","CaO → CaSO<sub>4</sub>"],["3","CaCl<sub>2</sub> → CaSO<sub>4</sub>"]]),
+  html:"reakcja 1: {{0}} &nbsp; reakcja 2: {{1}} &nbsp; reakcja 3: {{2}}",
+  blanks:[0,1,2].map(i=>({kind:"select",answer:["d","c","e"][i],options:PREAG(["S","SO₂","SO₃","H₂SO₄","Na₂SO₄"])})),
+  msg:"1: metal + kwas: Ca + <b>H<sub>2</sub>SO<sub>4</sub></b>. 2: tlenek zasadowy + tlenek kwasowy: CaO + <b>SO<sub>3</sub></b> (siarczan(VI), więc SO<sub>3</sub>, nie SO<sub>2</sub>). 3: sól + sól: CaCl<sub>2</sub> + <b>Na<sub>2</sub>SO<sub>4</sub></b> → CaSO<sub>4</sub>↓ + 2NaCl. Punkt za wszystkie trzy."},
+ {q:"Uzupełnij i uzgodnij równania reakcji dysocjacji jonowej soli – wybierz właściwe jony.",type:"fill",max:2,scale:[[4,2],[2,1]],
+  html:"a) (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> → {{0}} + {{1}}<br>b) K<sub>2</sub>S → {{2}} + {{3}}",
+  blanks:[{kind:"select",answer:"b",options:OPT("NH₄²⁺","2NH₄⁺","(NH₄)₂⁺","2NH₄²⁺")},{kind:"select",answer:"a",options:OPT("SO₄²⁻","2SO₄⁻","SO₄⁻","SO₃²⁻")},
+          {kind:"select",answer:"c",options:OPT("K₂⁺","K²⁺","2K⁺","2K²⁺")},{kind:"select",answer:"d",options:OPT("S⁻","2S⁻","S²⁺","S²⁻")}],
+  msg:"(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> → <b>2NH<sub>4</sub><sup>+</sup> + SO<sub>4</sub><sup>2−</sup></b>; K<sub>2</sub>S → <b>2K<sup>+</sup> + S<sup>2−</sup></b>."},
+ {q:"Przeprowadzono doświadczenie przedstawione w tabeli. Podaj numer probówki, w której powstał gazowy produkt.",type:"select",options:["1","2","3","4","5"],max:1,mode:"each",
+  pre:`<div class="tblwrap"><table class="choice conj"><tr><th>Nr</th><th>W probówce</th><th>Dodano</th></tr><tr><td>1</td><td>H<sub>2</sub>SO<sub>4(aq)</sub></td><td>Ag</td></tr><tr><td>2</td><td>NaOH<sub>(aq)</sub></td><td>HCl<sub>(aq)</sub></td></tr><tr><td>3</td><td>HCl<sub>(aq)</sub></td><td>Zn</td></tr><tr><td>4</td><td>Mg(NO<sub>3</sub>)<sub>2(aq)</sub></td><td>Cu</td></tr><tr><td>5</td><td>HCl<sub>(aq)</sub></td><td>AgNO<sub>3(aq)</sub></td></tr></table></div><p class="note">Ta tabela dotyczy zadań 9–12.</p>`,
+  rows:[{label:"gazowy produkt powstał w probówce nr",answer:"3"}],
+  msg:"Zn + 2HCl → ZnCl<sub>2</sub> + H<sub>2</sub>↑ – cynk jest przed wodorem w szeregu aktywności."},
+ {q:"Podaj numer probówki z zadania 9, w której strącił się osad. Napisz odpowiednie równanie reakcji w zapisie cząsteczkowym.",type:"open",
+  parts:[{label:"numer probówki i równanie",max:1,model:"Probówka 5: AgNO3 + HCl → AgCl↓ + HNO3"}]},
+
+ /* ---------- Część 2 – jak grupa B ---------- */
+ {section:"Część 2 – zestaw jak grupa B",q:"Podaj numery probówek z zadania 9, w których reakcja chemiczna NIE zachodzi (zaznacz wszystkie).",type:"multi",max:1,
+  items:[{t:"probówka 1",c:1},{t:"probówka 2"},{t:"probówka 3"},{t:"probówka 4",c:1},{t:"probówka 5"}],
+  msg:"1: srebro to metal szlachetny – nie wypiera wodoru z kwasu. 4: miedź jest mniej aktywna niż magnez – nie wypiera go z soli."},
+ {q:"Podaj numer probówki z zadania 9, w której zaszła reakcja zobojętniania. Napisz odpowiednie równanie reakcji w zapisie cząsteczkowym.",type:"open",
+  parts:[{label:"numer probówki i równanie",max:1,model:"Probówka 2: NaOH + HCl → NaCl + H2O"}]},
+ C1("Zaznacz zestaw, w którym znajdują się nazwy soli o wzorach: LiBr, Al₂(SO₃)₃, K₃PO₄, Ca(NO₃)₂.","a",
+  ["bromek litu, siarczan(IV) glinu, fosforan(V) potasu, azotan(V) wapnia","bromek litu, siarczek glinu, fosforan(V) potasu, azotan(V) wapnia","bromek litu, siarczan(IV) glinu, fosforan potasu, azotan(V) wapnia","bromek litu(I), siarczan(IV) glinu(III), fosforan(V) potasu, azotan(III) wapnia"],
+  "SO<sub>3</sub> → siarczan(IV); PO<sub>4</sub> → fosforan(V) – numer trzeba podać; NO<sub>3</sub> → azotan(V). Li, Al, K, Ca mają jedną wartościowość – bez nawiasu."),
+ C1("Zaznacz sposób, którym NIE można otrzymać chlorku potasu.","d",
+  ["tlenek metalu + kwas → sól + woda","kwas + wodorotlenek → sól + woda","metal + kwas → sól + wodór","tlenek metalu + tlenek niemetalu → sól"],
+  "Chlorek – sól kwasu beztlenowego (HCl). Z tlenków powstają tylko sole kwasów tlenowych."),
+ C1("Zaznacz skrócony zapis jonowy reakcji Ba(NO₃)₂ z Na₂SO₄.","c",
+  ["Ba²⁺ + 2NO₃⁻ + 2Na⁺ + SO₄²⁻ → BaSO₄ + 2Na⁺ + 2NO₃⁻","Na⁺ + NO₃⁻ → NaNO₃","Ba²⁺ + SO₄²⁻ → BaSO₄","Ba²⁺ + SO₄²⁻ → Ba²⁺ + SO₄²⁻"],
+  "Ba<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup> → BaSO<sub>4</sub>↓. Na<sup>+</sup> i NO<sub>3</sub><sup>−</sup> skreślamy."),
+ C1("Zaznacz równanie reakcji strąceniowej.","c",
+  ["Zn + 2HCl → ZnCl₂ + H₂↑","NaOH + HNO₃ → NaNO₃ + H₂O","AgNO₃ + NaBr → AgBr + NaNO₃","MgO + 2HCl → MgCl₂ + H₂O"],
+  "AgBr jest trudno rozpuszczalny (sprawdź w tabeli) – strąca się osad."),
+ {q:"Oceń prawdziwość podanych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",type:"pf",mode:"all",max:1,
+  rows:[{t:"Węglan wapnia jest głównym składnikiem kamienia kotłowego.",answer:"P"},{t:"Siarczan(VI) wapnia jest głównym składnikiem minerału halitu.",answer:"F"}],
+  msg:"Kamień kotłowy – CaCO<sub>3</sub> (P). Halit to NaCl; CaSO<sub>4</sub> tworzy anhydryt i gips (F). Punkt za oba."},
+ C1("Do probówki 1 z roztworem wodorotlenku potasu i fenoloftaleiną dodano kwas solny. Do probówki 2 z kwasem azotowym(V) i oranżem metylowym dodano roztwór wodorotlenku sodu (do zobojętnienia). Zaznacz poprawny opis obserwacji.","d",
+  ["W probówce 1. roztwór przyjmuje malinowe zabarwienie, a w probówce 2. barwa zmienia się z żółtej na czerwoną.","W obu probówkach roztwory odbarwiają się.","W probówce 1. roztwór odbarwia się, a w probówce 2. barwa zmienia się z pomarańczowej na czerwoną.","W probówce 1. roztwór odbarwia się, a w probówce 2. barwa zmienia się z czerwonej na pomarańczową."],
+  "1: zasada z fenoloftaleiną (malinowa) + kwas → <b>odbarwia się</b>. 2: kwas z oranżem (czerwony) + zasada do zobojętnienia → <b>pomarańczowy</b>."),
+ {q:"Wybierz spośród podanych odczynników te, których należy użyć do przeprowadzenia reakcji oznaczonych na schemacie cyframi 1–3. Każdego odczynnika możesz użyć tylko raz.",type:"fill",mode:"all",max:1,
+  pre:`<p>Odczynniki: P<sub>4</sub>, P<sub>2</sub>O<sub>3</sub>, P<sub>4</sub>O<sub>10</sub>, H<sub>3</sub>PO<sub>4</sub>, Na<sub>3</sub>PO<sub>4</sub></p>`+SCH([["1","Zn → Zn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>"],["2","ZnO → Zn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>"],["3","ZnCl<sub>2</sub> → Zn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>"]]),
+  html:"reakcja 1: {{0}} &nbsp; reakcja 2: {{1}} &nbsp; reakcja 3: {{2}}",
+  blanks:[0,1,2].map(i=>({kind:"select",answer:["d","c","e"][i],options:PREAG(["P₄","P₂O₃","P₄O₁₀","H₃PO₄","Na₃PO₄"])})),
+  msg:"1: metal + kwas: Zn + <b>H<sub>3</sub>PO<sub>4</sub></b>. 2: tlenek zasadowy + tlenek kwasowy: ZnO + <b>P<sub>4</sub>O<sub>10</sub></b> (fosforan(V) → fosfor V-wartościowy). 3: sól + sól: ZnCl<sub>2</sub> + <b>Na<sub>3</sub>PO<sub>4</sub></b> → Zn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>↓. Punkt za wszystkie trzy."},
+ {q:"Uzupełnij i uzgodnij równania reakcji dysocjacji jonowej soli – wybierz właściwe jony.",type:"fill",max:2,scale:[[4,2],[2,1]],
+  html:"a) Na<sub>3</sub>PO<sub>4</sub> → {{0}} + {{1}}<br>b) Fe(NO<sub>3</sub>)<sub>3</sub> → {{2}} + {{3}}",
+  blanks:[{kind:"select",answer:"c",options:OPT("Na₃⁺","Na³⁺","3Na⁺","3Na³⁺")},{kind:"select",answer:"a",options:OPT("PO₄³⁻","3PO₄⁻","PO₄³⁺","PO₄⁻")},
+          {kind:"select",answer:"b",options:OPT("Fe²⁺","Fe³⁺","3Fe⁺","Fe⁺")},{kind:"select",answer:"d",options:OPT("NO₃³⁻","(NO₃)₃⁻","3NO₃³⁻","3NO₃⁻")}],
+  msg:"Na<sub>3</sub>PO<sub>4</sub> → <b>3Na<sup>+</sup> + PO<sub>4</sub><sup>3−</sup></b>; Fe(NO<sub>3</sub>)<sub>3</sub> → <b>Fe<sup>3+</sup> + 3NO<sub>3</sub><sup>−</sup></b>."},
+
+ /* ---------- Część 3 – test wyboru ---------- */
+ C1("Dokończ zdanie. Sole to związki chemiczne zbudowane z:","b",
+  ["kationów metali i anionów wodorotlenkowych","kationów metali (lub NH₄⁺) i anionów reszt kwasowych","kationów wodoru i anionów reszt kwasowych","atomów metalu i atomów niemetalu"],
+  "Sól = kation metalu (lub NH<sub>4</sub><sup>+</sup>) + anion reszty kwasowej.",{section:"Część 3 – test wyboru (po 1 p.)"}),
+ C1("Zaznacz zbiór, w którym znajdują się tylko nazwy soli.","b",
+  ["chlorek potasu, kwas siarkowy(VI), węglan wapnia, azotan(V) sodu","siarczan(IV) sodu, bromek magnezu, fosforan(V) potasu, siarczek cynku","tlenek glinu, chlorek miedzi(II), azotan(V) srebra(I), węglan sodu","wodorotlenek wapnia, jodek potasu, siarczan(VI) żelaza(III), chlorowodór"],
+  "W pozostałych zbiorach są: kwas, tlenek, wodorotlenek, chlorowodór."),
+ C1("Dokończ zdanie. Azotany(V), siarczany(VI) i fosforany(V) to sole:","b",["kwasów beztlenowych","kwasów tlenowych"],"Reszty NO<sub>3</sub>, SO<sub>4</sub>, PO<sub>4</sub> zawierają tlen."),
+ C1("Dokończ zdanie. Do zobojętnienia kwasu należy użyć:","c",["roztworu innego kwasu","wody","roztworu zasady","roztworu cukru"],"Kwas + zasada → sól + woda."),
+ C1("Wzór sumaryczny siarczanu(IV) potasu to:","c",["KSO₃","K₂SO₄","K₂SO₃","K₂S"],"K(I) + SO<sub>3</sub>(II) → K<sub>2</sub>SO<sub>3</sub>. K<sub>2</sub>SO<sub>4</sub> to siarczan(VI)."),
+ C1("Wskaż prawidłową nazwę związku o wzorze FeCO₃.","a",["węglan żelaza(II)","węglan żelaza(III)","węglan żelaza","węglan(IV) żelaza(II)"],"CO<sub>3</sub> jest II-wartościowa, jedna reszta → Fe(II). Żelazo ma 2 wartościowości – numer obowiązkowy."),
+ C1("Który z podanych wzorów przedstawia chlorek wapnia?","c",["CaCl","Ca₂Cl","CaCl₂","ClCa₂"],"Ca(II) + Cl(I) → CaCl<sub>2</sub>. Metal piszemy pierwszy."),
+ C1("Zaznacz sposób, którym NIE można otrzymać chlorku cynku.","c",["kwas + wodorotlenek → sól + woda","metal + niemetal → sól","tlenek metalu + tlenek niemetalu → sól","metal + kwas → sól + wodór"],"Chlorek – sól kwasu beztlenowego, nie powstaje z tlenków."),
+ C1("Zaznacz nazwy jonów powstających w wyniku dysocjacji jonowej MgBr₂.","a",["kationy magnezu i aniony bromkowe","aniony magnezu i kationy bromkowe","kationy manganu i aniony bromkowe","kationy magnezu i aniony bromianowe"],"MgBr<sub>2</sub> → Mg<sup>2+</sup> + 2Br<sup>−</sup>. Mg to magnez (Mn – mangan)."),
+ C1("Zaznacz skrócony zapis jonowy reakcji BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl.","b",["H⁺ + Cl⁻ → HCl","Ba²⁺ + SO₄²⁻ → BaSO₄↓","Ba²⁺ + 2Cl⁻ + 2H⁺ + SO₄²⁻ → BaSO₄↓ + 2H⁺ + 2Cl⁻","Ba²⁺ + SO₄²⁻ → Ba²⁺ + SO₄²⁻"],"Skreślamy H<sup>+</sup> i Cl<sup>−</sup>."),
+ C1("Zmieszano roztwór soli z roztworem kwasu i zaobserwowano powstanie trudno rozpuszczalnego osadu. Jaka reakcja zaszła?","b",["zobojętniania","strąceniowa","syntezy","dysocjacji"],"Powstanie osadu = reakcja strąceniowa."),
+ C1("Zaznacz równanie reakcji zobojętniania.","c",["CaO + 2HCl → CaCl₂ + H₂O","Na₂O + CO₂ → Na₂CO₃","2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O","Zn + 2HCl → ZnCl₂ + H₂↑"],"Zasada + kwas."),
+ C1("W probówce umieszczono granulki cynku. Jaką substancję należy do nich dodać, aby otrzymać siarczan(VI) cynku?","b",["wodę","roztwór kwasu siarkowego(VI)","roztwór wodorotlenku sodu","roztwór siarczanu(VI) sodu"],"Zn + H<sub>2</sub>SO<sub>4</sub> → ZnSO<sub>4</sub> + H<sub>2</sub>↑."),
+ C1("Zaznacz brakujący produkt reakcji: CuO + 2HNO₃ → ____ + H₂O","b",["Cu(OH)₂","Cu(NO₃)₂","CuNO₃","Cu(NO₂)₂"],"Tlenek metalu + kwas → sól + woda: azotan(V) miedzi(II) Cu(NO<sub>3</sub>)<sub>2</sub>."),
+ C1("Sól kamienna (minerał halit), wydobywana m.in. w polskich kopalniach i stosowana w przemyśle spożywczym, to:","b",["KCl","NaCl","CaCO₃","MgSO₄"],"Halit = NaCl."),
+ C1("Skorzystaj z tabeli rozpuszczalności. Solą praktycznie nierozpuszczalną w wodzie jest:","c",["NaNO₃","K₂SO₄","BaSO₄","KBr"],"BaSO<sub>4</sub> – T. Sole sodu, potasu i azotany(V) są rozpuszczalne."),
+ C1("Zaznacz produkty reakcji: Zn + H₂SO₄ → ____ + ____","a",["ZnSO₄ + H₂","ZnSO₄ + H₂O","ZnS + H₂O","ZnSO₃ + H₂"],"Metal aktywny + kwas → sól + wodór."),
+ C1("W wyniku reakcji tlenku zasadowego z tlenkiem kwasowym powstaje:","b",["sól + woda","sól","sól + wodór","sól + wodorotlenek"],"Synteza: jedynym produktem jest sól."),
+ C1("W wyniku reakcji metalu aktywnego z kwasem powstaje:","a",["sól + wodór","sól + sól","sól + woda","sól + zasada"],"np. Mg + 2HCl → MgCl<sub>2</sub> + H<sub>2</sub>↑."),
+ C1("Wybierz wzór sumaryczny tlenku, który reaguje z kwasami.","c",["CO₂","SO₂","MgO","P₄O₁₀"],"Tlenki metali (zasadowe) reagują z kwasami. CO<sub>2</sub>, SO<sub>2</sub>, P<sub>4</sub>O<sub>10</sub> to tlenki kwasowe – reagują z zasadami.")
+ ]});
+})();
 
 /* tylko grupa Chemia */
 GROUPS.splice(0,GROUPS.length,...GROUPS.filter(g=>g.key==="Chemia"));
