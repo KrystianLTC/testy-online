@@ -204,6 +204,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -923,9 +924,17 @@ function runTest(T){
   // buttons
   const chk=$("check");chk.disabled=false;chk.textContent="Zakończ i sprawdź";
   chk.onclick=()=>{if(st.checked)return;
-    if(T.requireOpen){const miss=Array.from(document.querySelectorAll("#app textarea[data-min]")).find(ta=>words(ta.value)<+ta.dataset.min);
-      if(miss){const n=$("need");n.textContent="Nie możesz jeszcze zakończyć – każde zadanie wymaga odpowiedzi. Uzupełnij zaznaczone pole (sprawdź też minimalną liczbę słów).";n.hidden=false;
-        miss.classList.add("wrong");miss.scrollIntoView({block:"center"});miss.focus();setTimeout(()=>{n.hidden=true;miss.classList.remove("wrong");},6000);return;}}st.checked=true;if(!st.finishedAt)st.finishedAt=Date.now();save();render();timerStep();
+    if(T.requireOpen){const findMiss=()=>{for(const task of document.querySelectorAll("#app .task")){
+        for(const el of task.querySelectorAll("textarea[data-min],select,input[type=text],input:not([type])")){
+          if(el.disabled)continue;
+          if(el.tagName==="TEXTAREA"?words(el.value)<+el.dataset.min:!String(el.value||"").trim())return el;}
+        const names=new Set(Array.from(task.querySelectorAll("input[type=radio]")).map(r=>r.name));
+        for(const nm of names){const g=task.querySelectorAll(`input[type=radio][name="${nm}"]`);if(!Array.from(g).some(r=>r.checked))return g[0].closest("tr,.row,label,.sub")||task;}
+        const cb=task.querySelectorAll("input[type=checkbox]");if(cb.length&&!Array.from(cb).some(c=>c.checked))return task;}
+        return null;};
+      const miss=findMiss();
+      if(miss){const n=$("need");n.textContent="Nie możesz jeszcze zakończyć – każde zadanie wymaga odpowiedzi. Uzupełnij zaznaczone na czerwono pole – puste pole lub niezaznaczona odpowiedź (przy pisaniu sprawdź też minimalną liczbę słów).";n.hidden=false;
+        miss.classList.add("wrong");const ol=miss.style.outline;miss.style.outline="3px solid #c0392b";miss.style.outlineOffset="2px";miss.scrollIntoView({block:"center"});if(miss.focus)miss.focus();setTimeout(()=>{n.hidden=true;miss.classList.remove("wrong");miss.style.outline=ol;},6000);return;}}st.checked=true;if(!st.finishedAt)st.finishedAt=Date.now();save();render();timerStep();
     const first=document.querySelector(".task.done-bad,.task.done-part");(first||$("summary")).scrollIntoView({block:"start"});};
   const rs=$("reset");rs.textContent="Zacznij od nowa";
   const sha=async t=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");};
