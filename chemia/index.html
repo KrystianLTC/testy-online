@@ -198,6 +198,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -609,6 +610,9 @@ TESTS.unshift({id:"chem-sole-2",subject:"Chemia",added:"2026-12-10",minutes:45,r
  {q:"Do roztworu azotanu(V) srebra(I) dodano kwasu solnego. Opisz pełnymi zdaniami obserwację i wniosek z tego doświadczenia.",type:"open",
   parts:[{label:"obserwacja i wniosek",max:2,minWords:10,model:"Obserwacja: strąca się biały, serowaty osad, który po pewnym czasie ciemnieje na świetle. Wniosek: zaszła reakcja strąceniowa, powstał trudno rozpuszczalny chlorek srebra(I) AgCl."}]}
  ]});
+
+/* ocena testu chem-sole-2 (raport 10.12.2026, podpis OK) */
+(t=>{t.grade={"o": "6", "pct": 98, "pts": "43/44"};t.feedback="<section class=\"fb\" id=\"uwagi\">\n<h2>Wynik i uwagi – Sole, sprawdzian 2</h2>\n<div class=\"big\"><div><b>43/44</b><span>punkty</span></div><div><b>98%</b><span>wynik</span></div><div><b>6</b><span>ocena</span></div><div><b>13 min</b><span>z 45 min</span></div></div>\n<p class=\"ok\">Świetna robota! Wszystkie błędy z testu 1 poprawione: siarczan(IV)/(VI), azotan/fosforan, współczynniki w dysocjacji – bezbłędnie. Równania w trzech zapisach, obserwacja i wniosek pełnymi zdaniami, obliczenia metodą proporcji – wszystko na maksa.</p>\n<h3>Jedyny błąd (1 p.)</h3>\n<ul><li><b>Zad. 8 d</b>: <span class=\"bad\">CO₂</span> → <span class=\"ok\">H<sub>2</sub>CO<sub>3</sub></span><br>Ca(OH)<sub>2</sub> + H<sub>2</sub>CO<sub>3</sub> → CaCO<sub>3</sub>↓ + <b>2</b>H<sub>2</sub>O. Po prawej są 2 cząsteczki wody = <b>4 atomy H</b>. Ca(OH)<sub>2</sub> daje 2 atomy H, więc 2 muszą przyjść z kwasu. Z CO<sub>2</sub> powstałaby tylko <b>1</b> cząsteczka wody.<br>To ten sam typ błędu co w teście 1 (zad. 9 d). <b>Sposób: zanim wybierzesz, policz atomy H po obu stronach.</b></li></ul>\n<h3>Drobiazg do sprawdzianu w szkole</h3>\n<ul><li>W zadaniu 19 odpowiedź pisz pełnym zdaniem, z nazwą substancji: „Powstanie 11,1 g chlorku wapnia.”</li>\n<li>W obserwacji z AgNO<sub>3</sub> możesz dodać: osad jest <b>serowaty</b> i <b>ciemnieje na świetle</b> – to typowe dla AgCl.</li></ul>\n</section>";})(TESTS.find(t=>t.id==="chem-sole-2"));
 
 /* tylko grupa Chemia */
 GROUPS.splice(0,GROUPS.length,...GROUPS.filter(g=>g.key==="Chemia"));
