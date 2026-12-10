@@ -207,6 +207,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -788,6 +789,9 @@ TESTS.unshift({id:"chem-sole-trening",subject:"Chemia",added:"2026-12-10",minute
   parts:[{label:"a) siarczek magnezu",max:1,model:"Mg + S → MgS"},
          {label:"b) siarczan(VI) magnezu",max:1,model:"Mg + H2SO4 → MgSO4 + H2↑"}]}
  ]});
+
+/* ocena testu chem-sole-trening (raport 10.12.2026, podpis OK) */
+(t=>{t.grade={"o": "4+", "pct": 88, "pts": "22/25"};t.feedback="<section class=\"fb\" id=\"uwagi\">\n<h2>Wynik i uwagi – trening z błędów</h2>\n<div class=\"big\"><div><b>22/25</b><span>punkty</span></div><div><b>88%</b><span>wynik</span></div><div><b>4+</b><span>ocena</span></div><div><b>10 min</b><span>z 25 min</span></div></div>\n<p class=\"ok\">Duży postęp! Metal + niemetal → siarczek: 7/7. Liczenie wodoru (tlenek czy kwas) – zrozumiane: we wszystkich 4 przykładach dobrze rozpoznałeś, kiedy tlenek, a kiedy kwas. „Nic nie widać ≠ brak reakcji” i zobojętnianie – bezbłędnie. Zadania otwarte 4/4.</p>\n<h3>Gdzie uciekły punkty (3 p.)</h3>\n<ul>\n<li><b>Zad. 1 c i d</b>: dobrze rozpoznałeś „1 woda → tlenek”, „2 wody → kwas”, ale wybrałeś związki <b>siarki</b>: <span class=\"bad\">SO₂</span>, <span class=\"bad\">H₂SO₃</span>. Tam powstaje BaCO<sub>3</sub> – <b>węglan</b>, czyli związki <b>węgla</b>: <span class=\"ok\">CO<sub>2</sub></span> i <span class=\"ok\">H<sub>2</sub>CO<sub>3</sub></span>.<br><b>Zanim wybierzesz z listy – sprawdź, jaki pierwiastek jest w reszcie produktu</b> (SO<sub>3</sub> → siarka, CO<sub>3</sub> → węgiel, PO<sub>4</sub> → fosfor).</li>\n<li><b>Zad. 6</b>: znowu „<span class=\"bad\">fosforan potasu</span>” bez numeru – trzeci raz ten sam błąd (test 3, kartka gr. B, teraz). Zapamiętaj: <span class=\"ok\">fosforan(V)</span>, <span class=\"ok\">siarczan(IV)/(VI)</span>, <span class=\"ok\">azotan(V)</span> – <b>numer w nawiasie jest częścią nazwy</b>. Bez numeru nazwa jest błędna. Tylko węglan, chlorek, siarczek, bromek nie mają numeru.</li>\n</ul>\n<h3>Do zadania 10</h3>\n<p>Odpowiedź dobra (1 p.). Pełniej: „Nie ma racji. Zaszła reakcja zobojętniania (H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O), ale nie ma widocznych objawów – żeby ją zobaczyć, trzeba dodać <b>wskaźnik</b>, np. fenoloftaleinę.”</p>\n</section>";})(TESTS.find(t=>t.id==="chem-sole-trening"));
 
 /* tylko grupa Chemia */
 GROUPS.splice(0,GROUPS.length,...GROUPS.filter(g=>g.key==="Chemia"));
