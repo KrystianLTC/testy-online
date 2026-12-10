@@ -207,6 +207,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -839,15 +840,15 @@ GROUPS.splice(GROUPS.findIndex(g=>g.key==="A2")+1,0,{key:"ADV",label:"Der Advent
 var ONLY=["A2","ADV"];
 /* ---------------- A2 – KALENDARZ ADWENTOWY (wiersz, dopisywany codziennie) ---------------- */
 MATERIALS.unshift(
-{id:"a2-advent",subject:"ADV",added:"2026-12-09",kind:"lekcja",
+{id:"a2-advent",subject:"ADV",added:"2026-12-10",kind:"lekcja",
  title:"Der Adventskalender – wiersz dzień po dniu",
  sub:"Codziennie nowy wers z kalendarza na Trello · tłumaczenie i słówka",
  html:`
 <p>Każdego dnia w kalendarzu adwentowym pojawia się kolejny wers wiersza. Tutaj zbieramy wersy, tłumaczenie i nowe słówka. Przeczytaj cały wiersz na głos – od początku.</p>
 
 <h2>Wiersz do dziś</h2>
-<div class="source de">Leise fällt der weiße Schnee,<br>auf die Häuser und den See.<br>Alle Straßen werden weiß,<br>draußen ist es kalt wie Eis.<br><br>In den Fenstern Kerzen stehen,<br>Kinder durch die Straßen gehen.<br>Überall erklingt ein Lied,<br>weil die Weihnachtszeit beginnt.<br><br>Bunte Kugeln, heller Schein,</div>
-<p><i>Cicho pada biały śnieg<br>na domy i na jezioro.<br>Wszystkie ulice robią się białe,<br>na dworze jest zimno jak lód.<br><br>W oknach stoją świece,<br>dzieci idą ulicami.<br>Wszędzie rozbrzmiewa piosenka,<br>bo zaczyna się czas Bożego Narodzenia.<br><br>Kolorowe bombki, jasny blask,</i></p>
+<div class="source de">Leise fällt der weiße Schnee,<br>auf die Häuser und den See.<br>Alle Straßen werden weiß,<br>draußen ist es kalt wie Eis.<br><br>In den Fenstern Kerzen stehen,<br>Kinder durch die Straßen gehen.<br>Überall erklingt ein Lied,<br>weil die Weihnachtszeit beginnt.<br><br>Bunte Kugeln, heller Schein,<br>unser Baum soll festlich sein.</div>
+<p><i>Cicho pada biały śnieg<br>na domy i na jezioro.<br>Wszystkie ulice robią się białe,<br>na dworze jest zimno jak lód.<br><br>W oknach stoją świece,<br>dzieci idą ulicami.<br>Wszędzie rozbrzmiewa piosenka,<br>bo zaczyna się czas Bożego Narodzenia.<br><br>Kolorowe bombki, jasny blask,<br>nasza choinka ma być odświętna.</i></p>
 
 <h2>1.12 – Leise fällt der weiße Schnee,</h2>
 <p><i>Cicho pada biały śnieg,</i></p>
@@ -945,7 +946,20 @@ Spróbuj sam (napisz w głowie, potem sprawdź): „Cieszę się, bo zaczynają 
 </ul>
 <div class="rule"><b>Przymiotnik bez rodzajnika</b> pokazuje rodzaj końcówką:<br>
 <b>heller</b> Schein (der → <b>-er</b>) · <b>bunte</b> Kugeln (liczba mnoga → <b>-e</b>)<br>
-Porównaj: <i>der weiße Schnee</i> z 1.12 – z rodzajnikiem końcówka jest krótsza.</div>`}
+Porównaj: <i>der weiße Schnee</i> z 1.12 – z rodzajnikiem końcówka jest krótsza.</div>
+
+<h2>10.12 – unser Baum soll festlich sein.</h2>
+<p><i>nasza choinka ma być odświętna.</i></p>
+<ul>
+<li><b>unser</b> – nasz (jak w szkole: ich → mein, wir → <b>unser</b>)</li>
+<li><b>der Baum</b> – drzewo; tu: choinka (<i>der Weihnachtsbaum</i>)</li>
+<li><b>sollen</b> – mieć (coś zrobić), powinien → <b>er/es soll</b></li>
+<li><b>festlich</b> – odświętny, uroczysty (<i>das Fest</i> – święto)</li>
+</ul>
+<div class="rule"><b>soll + bezokolicznik na końcu</b> – tak jak <i>Ich möchte Arzt <b>werden</b></i>:<br>
+<i>Unser Baum <b>soll</b> festlich <b>sein</b>.</i> · <i>Du <b>sollst</b> Hausaufgaben <b>machen</b>.</i><br>
+<b>unser Baum</b> bez końcówki, bo <i>der Baum</i> (rodzaj męski, mianownik).</div>
+<p class="note">Rym: <b>Schein – sein</b>.</p>`}
 );
 
 /* ---------------- NIEMIECKI SZKOŁA – Maximal 2, Kapitel 1 „Das ist meine Familie!” ---------------- */
