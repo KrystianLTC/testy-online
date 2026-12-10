@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testy online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* exam sheet: one centered column, task cards ruled like a school test, slate-blue accent */
+  --paper:#f6f7f9; --card:#ffffff; --ink:#1b2230; --muted:#5b6475; --line:#d8dce4;
+  --accent:#2f5d8a; --accent-soft:#e6eef7;
+  --ok:#1f7a4a; --ok-soft:#e3f3ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --display:"Source Serif 4", Georgia, serif; --body:"IBM Plex Sans", system-ui, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12161d; --card:#1a2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542;
+    --accent:#86b3e0; --accent-soft:#1f2c3b;
+    --ok:#6cc999; --ok-soft:#15291f; --bad:#f08a80; --bad-soft:#341a18; --warn:#e2b55a; --warn-soft:#30260f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12161d; --card:#1a2029; --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542;
+  --accent:#86b3e0; --accent-soft:#1f2c3b;
+  --ok:#6cc999; --ok-soft:#15291f; --bad:#f08a80; --bad-soft:#341a18; --warn:#e2b55a; --warn-soft:#30260f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 120px;display:grid;gap:18px}
+header h1{font:700 1.75rem/1.2 var(--display);margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:500}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.name label{font-weight:500}
+input[type=text],textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+input[type=text]:focus,textarea:focus,select:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.name input{flex:1;min-width:200px}
+textarea{width:100%;min-height:92px;resize:vertical;line-height:1.5}
+.task{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px;display:grid;gap:12px;border-left:4px solid var(--line)}
+.task.done-ok{border-left-color:var(--ok)} .task.done-bad{border-left-color:var(--bad)} .task.done-part{border-left-color:var(--warn)}
+.th{display:flex;gap:12px;align-items:flex-start}
+.num{font:700 1.15rem/1 var(--display);color:var(--accent);min-width:1.6em;padding-top:3px}
+.th h2{font:600 1rem/1.45 var(--body);margin:0;flex:1}
+.pts{font-size:.85rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.list{margin:0;padding-left:0;list-style:none;display:grid;gap:4px}
+.source{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 6px 6px 0;font-style:italic}
+.source cite{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:6px}
+.sub{display:grid;gap:6px}
+.sub b{font-weight:600}
+table.choice{border-collapse:collapse;width:100%}
+table.choice td{border:1px solid var(--line);padding:8px 10px}
+table.choice td.opt{width:64px;text-align:center}
+.opt label{display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row select{min-width:70px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figure img{max-width:100%;border-radius:4px;border:1px solid var(--line)}
+figcaption{font-size:.88rem;color:var(--muted);text-align:center}
+.fill{line-height:2.3}
+.fill select{margin:0 4px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;padding-bottom:14px}
+.timeline::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--accent);border-radius:2px}
+.timeline div{display:grid;gap:4px;justify-items:center;font-size:.8rem;color:var(--muted)}
+.match{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols div{display:grid;gap:6px}
+@media (max-width:480px){.cols{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}}
+.feedback{display:none;border-radius:6px;padding:10px 12px;font-size:.93rem}
+.checked .feedback{display:block}
+.fb-ok{background:var(--ok-soft);color:var(--ok)} .fb-bad{background:var(--bad-soft);color:var(--bad)} .fb-part{background:var(--warn-soft);color:var(--warn)}
+.model{display:none;background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-size:.93rem}
+.checked .model{display:block}
+.model strong{color:var(--accent)}
+.self{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.self button{min-width:38px}
+.self button.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button{font:500 .95rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+.bar .in{max-width:780px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.score{font:700 1.2rem var(--display);font-variant-numeric:tabular-nums;margin-right:auto}
+.score small{font:400 .85rem var(--body);color:var(--muted);display:block}
+.wrong{outline:2px solid var(--bad);outline-offset:1px}
+.right{outline:2px solid var(--ok);outline-offset:1px}
+.note{font-size:.85rem;color:var(--muted)}
+.copied{font-size:.85rem;color:var(--ok)}
+.timer{display:grid;line-height:1.05;padding:4px 16px;border:2px solid var(--line);border-radius:8px;min-width:150px;text-align:center}
+.timer span{font-size:.85rem;color:var(--muted);font-weight:500}
+.timer b{font:700 2.4rem var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer.soon{border-color:var(--warn);background:var(--warn-soft)} .timer.soon b{color:var(--warn)}
+.timer.over{border-color:var(--bad);background:var(--bad-soft)} .timer.over b{color:var(--bad)}
+.timer.wait b{color:var(--accent)}
+.banner{display:none;background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:12px 14px;font-weight:600}
+.banner.show{display:block}
+.fb{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:18px;display:grid;gap:12px}
+.fb h2{font:700 1.3rem/1.25 var(--display);margin:0;text-wrap:balance}
+.fb h3{font:600 1rem var(--body);margin:6px 0 0}
+.fb p{margin:0}
+.fb .big{display:flex;gap:10px;flex-wrap:wrap}
+.fb .big div{border:1px solid var(--line);border-radius:6px;padding:8px 12px;display:grid;line-height:1.2}
+.fb .big b{font:700 1.4rem var(--display);font-variant-numeric:tabular-nums}
+.fb .big span{font-size:.8rem;color:var(--muted)}
+.fb ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.fb .ok{color:var(--ok);font-weight:600}.fb .bad{color:var(--bad);font-weight:600}
+.fb .tip{background:var(--accent-soft);border-radius:6px;padding:10px 12px}
+
+.wa{display:inline-flex;align-items:center;gap:8px;background:#1f8f4e;color:#fff;font-weight:600;text-decoration:none;border-radius:6px;padding:10px 16px}
+.wa:hover{background:#18763f}
+.wa:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.back{color:var(--accent);text-decoration:none;font-weight:500;justify-self:start}
+.back:hover{text-decoration:underline}
+.subject{display:grid;gap:10px}
+.subject h2{font:700 1.25rem var(--display);margin:8px 0 0;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.cards{display:grid;gap:10px}
+.card{display:grid;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--ink);text-decoration:none;border-left:4px solid var(--accent)}
+.card:hover{border-color:var(--accent)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card b{font:600 1.05rem/1.35 var(--body)}
+.csub{color:var(--muted);font-size:.9rem}
+.ctop{display:flex;gap:8px;align-items:center}
+.new{background:var(--accent);color:var(--card);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:1px 7px}
+.date{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.85rem;color:var(--muted);margin-top:4px}
+.st{font-weight:500}.st.done{color:var(--ok)}.st.prog{color:var(--warn)}
+.match select{min-width:64px}
+.fill input[type=text]{margin:0 4px}
+#app{display:grid;gap:18px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*EXTRA2*/
+.grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.gname{font:700 1.2rem var(--display)}
+.gmeta{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.chev{transition:transform .15s;font-size:1rem}
+.grp[open] .chev{transform:rotate(180deg)}
+.grp .cards{padding:0 12px 12px}
+.gdesc{margin:0;padding:0 16px 12px;color:var(--muted);font-size:.9rem}
+.grp.cert{border:2px solid var(--accent);background:var(--accent-soft)}
+.grp.cert .card{background:var(--card)}
+.secthead{border-bottom:2px solid var(--accent);padding:8px 2px 6px;display:grid;gap:4px}
+.secthead h2{font:700 1.3rem var(--display);margin:0;color:var(--accent)}
+.secthead p{margin:0;color:var(--muted);font-size:.9rem}
+.player{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.play{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:600}
+.play:disabled{opacity:.5;cursor:not-allowed}
+.plays{font-size:.88rem;color:var(--muted)}
+.source.de{font-style:normal}
+.ads p{margin:0 0 6px}
+.cards4{display:flex;flex-wrap:wrap;gap:8px;background:none;border:0;padding:0}
+.cards4 span{border:2px solid var(--accent);border-radius:8px;padding:10px 16px;font-weight:600;background:var(--card)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px;font-size:.85rem}
+.transcript{border:1px dashed var(--line);border-radius:6px;padding:10px 12px;font-size:.95rem}
+.transcript p{margin:0 0 6px}
+.wc{font-size:.82rem;color:var(--ok)}.wc.short{color:var(--warn)}
+.must{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:12px 14px}
+.must b{display:block;margin-bottom:4px}
+.card.plan{border-left-color:var(--ok)}
+.card.mat{border-left-color:var(--warn)}
+.new.mat{background:var(--warn)}
+.steps{margin:0;padding-left:22px;display:grid;gap:6px}
+.dl{display:grid;gap:10px}
+.dlrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.swrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sw .timer{min-width:140px}
+#swdone{display:grid;gap:8px}#swdone[hidden]{display:none}
+.lessonbody h2{font:700 1.15rem var(--display);margin:10px 0 0;color:var(--accent)}
+.lessonbody p,.lessonbody ul{margin:0}
+.lessonbody ul{padding-left:20px;display:grid;gap:5px}
+.rule{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 12px}
+.tblwrap{overflow-x:auto}
+.conj td,.conj th{text-align:center;padding:5px 6px;font-size:.92rem}
+.choice th{background:var(--accent-soft);padding:6px 8px;text-align:left;border:1px solid var(--line)}
+.new.lesson{background:var(--ok)}
+.anslist{display:grid;gap:8px}
+.anslist label{display:grid;grid-template-columns:1fr minmax(140px,220px);gap:10px;align-items:center}
+@media (max-width:520px){.anslist label{grid-template-columns:1fr}}
+code{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.9em}
+#pinbox{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:9;padding:16px}
+#pinbox[hidden]{display:none}
+.pinin{background:var(--card);border-radius:10px;padding:18px;max-width:360px;width:100%;display:grid;gap:8px}
+.pinin p{margin:0}
+#pin{width:90px;font-size:1.3rem;letter-spacing:.3em;text-align:center}
+.pinmsg{color:var(--bad);font-size:.9rem}
+.phase{border-top:1px solid var(--line);padding-top:8px}
+.phase h3{font:600 1.02rem var(--body);margin:4px 0}
+.phase ul{margin:0;padding-left:20px;display:grid;gap:4px}
+#need{position:fixed;left:16px;right:16px;bottom:92px;max-width:748px;margin:0 auto;background:var(--bad);color:#fff;border-radius:8px;padding:12px 14px;font-weight:600;z-index:5}
+:root{--dn-bg:#e9f3ec;--dn-line:#c3dccb;--dn-left:#6aa57f;--dn-ink:#22392b;--dn-mut:#4d6656;--dn-ok:#2f6b44;--gr-bg:#fbfaf6;--gr-line:#6aa57f;--gr-ink:#22392b;--lo-bg:#fdf1ef;--lo-ink:#b8382b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dn-bg:#26332c;--dn-line:#3c5246;--dn-left:#7fb894;--dn-ink:#e3eee7;--dn-mut:#b4c8bb;--dn-ok:#9fd8b2;--gr-bg:#1d2722;--gr-line:#7fb894;--gr-ink:#e3eee7;--lo-bg:#3a2826;--lo-ink:#ff9a8f}}
+:root[data-theme="dark"]{--dn-bg:#26332c;--dn-line:#3c5246;--dn-left:#7fb894;--dn-ink:#e3eee7;--dn-mut:#b4c8bb;--dn-ok:#9fd8b2;--gr-bg:#1d2722;--gr-line:#7fb894;--gr-ink:#e3eee7;--lo-bg:#3a2826;--lo-ink:#ff9a8f}
+.card{position:relative}
+.card.isdone{background:var(--dn-bg) !important;border-color:var(--dn-line);border-left-color:var(--dn-left);padding-right:104px;color:var(--dn-ink)}
+.card.isdone b{color:var(--dn-ink)}
+.card.isdone .csub,.card.isdone .date,.card.isdone .cmeta,.card.isdone .st{color:var(--dn-mut)}
+.card.isdone .st.done{color:var(--dn-ok);font-weight:700}
+.grade{position:absolute;top:12px;right:12px;min-width:76px;display:grid;justify-items:center;background:var(--gr-bg);border:2px solid var(--gr-line);border-radius:10px;padding:4px 8px 6px;font:700 2.1rem/1 var(--display);color:var(--gr-ink)}
+.grade small{font:600 .7rem var(--body);text-transform:uppercase;letter-spacing:.04em;color:var(--dn-mut);margin-bottom:3px}
+.grade.low{color:var(--lo-ink);border-color:var(--lo-ink);background:var(--lo-bg)}
+.grade.low small{color:var(--lo-ink)}
+.grade.pct{font-size:1.5rem}
+.grade.wait{font-size:1rem;color:#b07a10;border-color:#d8a23a}
+@media (max-width:520px){.card.isdone{padding-right:92px}.grade{min-width:66px;font-size:1.8rem}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div id="need" role="alert" hidden></div>
+<div id="pinbox" hidden><div class="pinin"><b>Ponowne rozwiązanie testu</b><p>Żeby zacząć od nowa, wpisz kod od taty.</p>
+<div class="row"><input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Kod od taty"><button type="button" class="primary" id="pinok">Zacznij od nowa</button><button type="button" id="pincancel">Anuluj</button></div><p id="pinmsg" class="pinmsg"></p></div></div>
+<div class="bar" id="bar" hidden><div class="in">
+  <div class="timer" id="timer" role="timer" aria-live="off"><span id="tlabel">Start za</span><b id="tval">0:05</b></div>
+  <div class="score" id="score">Rozwiązuj zadania<small>wynik pojawi się po sprawdzeniu</small></div>
+  <button id="reset" type="button">Zacznij od nowa</button>
+  <button class="primary" id="check" type="button">Zakończ i sprawdź</button>
+</div></div>
+<script>
+const RESET_HASH={"chem-sole-1": "41f23ca0315dbc357d35418302ccae3db31b613684d566eeb171b6e2390d4257"};
+const GROUPS=[{key:"Chemia",label:"Chemia",desc:"Przygotowanie do sprawdzianów z chemii (klasa 8)."}];
+const TESTS=[];
+
+const ABC=(a,b,c)=>[{v:"a",t:a},{v:"b",t:b},{v:"c",t:c}];
+
+const PLAN_HTML="";
+
+
+
+const MATERIALS=[];
+
+
+
+const OPT=(...a)=>a.map((t,i)=>({v:"abcdefgh"[i],t}));
+
+const OPTU=(...a)=>a.map((t,k)=>({v:"ABCDEF"[k],t}));
+
+
+
+
+
+
+
+
+
+/* Chemia – dział 2 „Sole” (lekcje 8–16): lekcja-powtórka + test */
+MATERIALS.unshift({id:"chem-sole-lekcja",subject:"Chemia",kind:"lekcja",added:"2026-12-10",
+ title:"Sole – powtórka przed sprawdzianem",sub:"Dział 2, lekcje 8–16: wzory i nazwy, dysocjacja, sposoby otrzymywania, strącanie, szereg aktywności, zastosowania",
+ html:`<style>.lessonbody .tblwrap td,.lessonbody .tblwrap th{white-space:nowrap;padding:6px 10px;vertical-align:middle}.lessonbody .tblwrap{border:1px solid var(--line);border-radius:6px}</style>
+<p class="note">Szerokie tabele przesuwaj palcem w bok.</p>
+<div class="must"><b>Jak pracować z tą lekcją</b>Przeczytaj po kolei. Przy każdej tabeli zakryj prawą kolumnę i sprawdź, czy umiesz ją powiedzieć sam. Potem zrób test „Sole – sprawdzian”.</div>
+
+<h2>1. Co to jest sól</h2>
+<p class="rule"><b>Sól</b> = <b>kation metalu</b> (lub NH<sub>4</sub><sup>+</sup>) + <b>anion reszty kwasowej</b>. Wzór ogólny: M<sub>m</sub>R<sub>n</sub>.</p>
+<p>Sole kwasów <b>beztlenowych</b>: chlorki, siarczki, bromki, jodki (np. NaCl). Sole kwasów <b>tlenowych</b>: siarczany, azotany, węglany, fosforany (np. Na<sub>2</sub>SO<sub>4</sub>).</p>
+
+<h2>2. Kwas → reszta → nazwa soli</h2>
+<div class="tblwrap"><table class="choice conj">
+<tr><th>Kwas</th><th>Reszta (anion)</th><th>Wartościowość</th><th>Nazwa soli</th><th>Przykład</th></tr>
+<tr><td>HCl</td><td>Cl<sup>−</sup></td><td>I</td><td>chlorek</td><td>NaCl – chlorek sodu</td></tr>
+<tr><td>HBr</td><td>Br<sup>−</sup></td><td>I</td><td>bromek</td><td>KBr – bromek potasu</td></tr>
+<tr><td>H<sub>2</sub>S</td><td>S<sup>2−</sup></td><td>II</td><td>siarczek</td><td>Na<sub>2</sub>S – siarczek sodu</td></tr>
+<tr><td>H<sub>2</sub>SO<sub>3</sub></td><td>SO<sub>3</sub><sup>2−</sup></td><td>II</td><td>siarczan(IV)</td><td>K<sub>2</sub>SO<sub>3</sub> – siarczan(IV) potasu</td></tr>
+<tr><td>H<sub>2</sub>SO<sub>4</sub></td><td>SO<sub>4</sub><sup>2−</sup></td><td>II</td><td>siarczan(VI)</td><td>CaSO<sub>4</sub> – siarczan(VI) wapnia</td></tr>
+<tr><td>HNO<sub>3</sub></td><td>NO<sub>3</sub><sup>−</sup></td><td>I</td><td>azotan(V)</td><td>KNO<sub>3</sub> – azotan(V) potasu</td></tr>
+<tr><td>H<sub>2</sub>CO<sub>3</sub></td><td>CO<sub>3</sub><sup>2−</sup></td><td>II</td><td>węglan</td><td>CaCO<sub>3</sub> – węglan wapnia</td></tr>
+<tr><td>H<sub>3</sub>PO<sub>4</sub></td><td>PO<sub>4</sub><sup>3−</sup></td><td>III</td><td>fosforan(V)</td><td>K<sub>3</sub>PO<sub>4</sub> – fosforan(V) potasu</td></tr>
+</table></div>
+<ul>
+<li>Sole kwasów beztlenowych mają końcówkę <b>-ek</b>, tlenowych – <b>-an</b>.</li>
+<li>Jeśli metal ma kilka wartościowości (Fe, Cu, Pb, Sn), piszemy ją w nawiasie: FeCl<sub>3</sub> – chlorek <b>żelaza(III)</b>, Cu(NO<sub>3</sub>)<sub>2</sub> – azotan(V) <b>miedzi(II)</b>.</li>
+<li>Na, K, Ca, Mg, Al, Zn, Ag mają jedną wartościowość – <b>bez</b> nawiasu (nie piszemy „sodu(I)”).</li>
+</ul>
+
+<h2>3. Jak ułożyć wzór soli (krok po kroku)</h2>
+<p class="rule">Reguła: <b>wartościowość metalu × liczba atomów metalu = wartościowość reszty × liczba reszt</b>.</p>
+<div class="tblwrap"><table class="choice conj">
+<tr><th>Nazwa</th><th>Metal</th><th>Reszta</th><th>„Na krzyż”</th><th>Wzór</th></tr>
+<tr><td>siarczek glinu</td><td>Al (III)</td><td>S (II)</td><td>Al<sub>2</sub>S<sub>3</sub></td><td><b>Al<sub>2</sub>S<sub>3</sub></b></td></tr>
+<tr><td>fosforan(V) wapnia</td><td>Ca (II)</td><td>PO<sub>4</sub> (III)</td><td>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></td><td><b>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></b></td></tr>
+<tr><td>siarczan(VI) ołowiu(IV)</td><td>Pb (IV)</td><td>SO<sub>4</sub> (II)</td><td>Pb<sub>2</sub>(SO<sub>4</sub>)<sub>4</sub> → skracamy przez 2</td><td><b>Pb(SO<sub>4</sub>)<sub>2</sub></b></td></tr>
+</table></div>
+<p>Resztę z kilku atomów (SO<sub>4</sub>, NO<sub>3</sub>, PO<sub>4</sub>, CO<sub>3</sub>) bierzemy w nawias, gdy jest jej więcej niż 1.</p>
+
+<h2>4. Dysocjacja elektrolityczna soli</h2>
+<p class="rule">Sole <b>dobrze rozpuszczalne</b> w wodzie rozpadają się pod wpływem cząsteczek wody na <b>kationy metalu</b> i <b>aniony reszty kwasowej</b>. Ładunek jonu = wartościowość. Roztwory soli przewodzą prąd (są elektrolitami).</p>
+<div class="tblwrap"><table class="choice conj">
+<tr><th>Sól</th><th>Równanie dysocjacji</th></tr>
+<tr><td>NaCl</td><td>NaCl → Na<sup>+</sup> + Cl<sup>−</sup></td></tr>
+<tr><td>Ca(NO<sub>3</sub>)<sub>2</sub></td><td>Ca(NO<sub>3</sub>)<sub>2</sub> → Ca<sup>2+</sup> + 2NO<sub>3</sub><sup>−</sup></td></tr>
+<tr><td>K<sub>2</sub>SO<sub>4</sub></td><td>K<sub>2</sub>SO<sub>4</sub> → 2K<sup>+</sup> + SO<sub>4</sub><sup>2−</sup></td></tr>
+<tr><td>(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub></td><td>(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub> → 2NH<sub>4</sub><sup>+</sup> + CO<sub>3</sub><sup>2−</sup></td></tr>
+<tr><td>Fe(NO<sub>3</sub>)<sub>3</sub></td><td>Fe(NO<sub>3</sub>)<sub>3</sub> → Fe<sup>3+</sup> + 3NO<sub>3</sub><sup>−</sup></td></tr>
+</table></div>
+<p>(nad strzałką piszemy H<sub>2</sub>O). Sprawdzenie: suma ładunków + = suma ładunków −.</p>
+
+<h2>5. Rozpuszczalność – co zapamiętać z tabeli</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th>Zawsze dobrze rozpuszczalne (R)</th><td>sole <b>sodu, potasu, amonu</b> oraz wszystkie <b>azotany(V)</b></td></tr>
+<tr><th>Chlorki</th><td>R, ale <b>AgCl – T</b> (biały, serowaty osad), PbCl<sub>2</sub> – S</td></tr>
+<tr><th>Siarczany(VI)</th><td>R, ale <b>BaSO<sub>4</sub> – T</b>, PbSO<sub>4</sub> – T, CaSO<sub>4</sub> – S</td></tr>
+<tr><th>Węglany, fosforany(V)</th><td>w większości <b>T</b> (CaCO<sub>3</sub>, Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>, BaCO<sub>3</sub>, Ag<sub>3</sub>PO<sub>4</sub>)</td></tr>
+</table></div>
+<p>R – dobrze rozpuszczalna, S – średnio, T – trudno rozpuszczalna. Na sprawdzianie zawsze korzystaj z tabeli rozpuszczalności.</p>
+
+<h2>6. Sposoby otrzymywania soli (najważniejsza tabela!)</h2>
+<div class="tblwrap"><table class="choice conj">
+<tr><th>Nr</th><th>Schemat</th><th>Przykład</th></tr>
+<tr><td>1</td><td>kwas + zasada → sól + woda <br>(zobojętnianie)</td><td>HCl + NaOH → NaCl + H<sub>2</sub>O</td></tr>
+<tr><td>2</td><td>metal + kwas → sól + wodór↑ <br>(tylko metal aktywniejszy od wodoru)</td><td>Zn + H<sub>2</sub>SO<sub>4</sub> → ZnSO<sub>4</sub> + H<sub>2</sub>↑</td></tr>
+<tr><td>3</td><td>tlenek metalu + kwas → sól + woda</td><td>MgO + 2HCl → MgCl<sub>2</sub> + H<sub>2</sub>O</td></tr>
+<tr><td>4</td><td>wodorotlenek + tlenek niemetalu → sól + woda</td><td>2NaOH + CO<sub>2</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O</td></tr>
+<tr><td>5</td><td>sól 1 + kwas 1 → sól 2↓ + kwas 2</td><td>AgNO<sub>3</sub> + HCl → AgCl↓ + HNO<sub>3</sub></td></tr>
+<tr><td>6</td><td>sól 1 + zasada → sól 2↓ + wodorotlenek</td><td>Na<sub>2</sub>SO<sub>4</sub> + Ca(OH)<sub>2</sub> → CaSO<sub>4</sub>↓ + 2NaOH</td></tr>
+<tr><td>7</td><td>sól 1 + sól 2 → sól 3↓ + sól 4</td><td>Na<sub>2</sub>SO<sub>4</sub> + BaCl<sub>2</sub> → BaSO<sub>4</sub>↓ + 2NaCl</td></tr>
+<tr><td>8</td><td>metal + niemetal → sól kwasu beztlenowego</td><td>2Na + Cl<sub>2</sub> → 2NaCl</td></tr>
+<tr><td>9</td><td>tlenek zasadowy + tlenek kwasowy → sól kwasu tlenowego</td><td>K<sub>2</sub>O + SO<sub>2</sub> → K<sub>2</sub>SO<sub>3</sub></td></tr>
+</table></div>
+<p class="rule">Sposoby 5, 6, 7 to <b>reakcje strąceniowe</b>: powstaje produkt <b>trudno lub średnio rozpuszczalny</b> – osad (↓). Sposoby 8 i 9 to reakcje <b>syntezy</b> – jedynym produktem jest sól.</p>
+
+<h2>7. Trzy zapisy równania (cząsteczkowy, jonowy, skrócony jonowy)</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th>cząsteczkowy</th><td>2NaOH + H<sub>2</sub>SO<sub>4</sub> → Na<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O</td></tr>
+<tr><th>jonowy</th><td>2Na<sup>+</sup> + 2OH<sup>−</sup> + 2H<sup>+</sup> + SO<sub>4</sub><sup>2−</sup> → 2Na<sup>+</sup> + SO<sub>4</sub><sup>2−</sup> + 2H<sub>2</sub>O</td></tr>
+<tr><th>skrócony jonowy</th><td>H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O</td></tr>
+</table></div>
+<ul>
+<li>Na jony rozpisujemy tylko substancje <b>rozpuszczalne</b> (kwasy, zasady, sole R). <b>Osadu, wody i gazu NIE rozpisujemy</b>.</li>
+<li>W skróconym zapisie skreślamy jony, które są po obu stronach bez zmian.</li>
+<li>Zobojętnianie zawsze skraca się do: <b>H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O</b>.</li>
+<li>Strącanie, np. BaCl<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub>: skrócony zapis <b>Ba<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup> → BaSO<sub>4</sub>↓</b>.</li>
+</ul>
+
+<h2>8. Szereg aktywności metali</h2>
+<p class="rule"><b>Li K Ca Na Mg Al Zn Fe Sn Pb</b> | H | <b>Cu Ag Hg Pt Au</b><br>Na lewo od wodoru – metale <b>aktywne</b>: wypierają wodór z kwasów (metal + kwas → sól + H<sub>2</sub>↑). Na prawo – metale <b>szlachetne</b>: <b>nie reagują</b> z kwasami w ten sposób (Cu + HCl → reakcja nie zachodzi).</p>
+
+<h2>9. Doświadczenia: obserwacje → wnioski</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th>Doświadczenie</th><th>Obserwacja</th><th>Wniosek</th></tr>
+<tr><td>Zasada z fenoloftaleiną + kwas kroplami</td><td>malinowy roztwór <b>odbarwia się</b></td><td>zaszła reakcja zobojętniania</td></tr>
+<tr><td>Mg + HCl</td><td>wydzielają się pęcherzyki gazu, probówka się ogrzewa</td><td>Mg wypiera wodór z kwasu; reakcja egzotermiczna</td></tr>
+<tr><td>Cu + HCl</td><td>brak objawów reakcji</td><td>miedź to metal szlachetny – nie wypiera wodoru</td></tr>
+<tr><td>AgNO<sub>3</sub> + HCl</td><td>biały, serowaty osad (ciemnieje na świetle)</td><td>powstał trudno rozpuszczalny AgCl</td></tr>
+<tr><td>CO<sub>2</sub> przez wodę wapienną</td><td>roztwór mętnieje</td><td>powstał CaCO<sub>3</sub>↓ (wykrywanie CO<sub>2</sub>)</td></tr>
+<tr><td>CuO + HCl (ogrzewanie)</td><td>czarny proszek znika, roztwór niebieski</td><td>tlenki metali reagują z kwasami</td></tr>
+<tr><td>Lód + NaCl lub CaCl<sub>2</sub></td><td>lód się topi, temperatura spada poniżej 0°C</td><td>mieszanina oziębiająca; zjawisko endotermiczne</td></tr>
+</table></div>
+<p>Pisz pełnym zdaniem: <b>co widać</b> (obserwacja) i <b>co z tego wynika</b> (wniosek).</p>
+
+<h2>10. Zastosowania soli</h2>
+<div class="tblwrap"><table class="choice">
+<tr><th>Chlorki (NaCl)</th><td>sól kuchenna, sól fizjologiczna w medycynie, posypywanie dróg zimą, przemysł chemiczny</td></tr>
+<tr><th>Węglany (CaCO<sub>3</sub>, Na<sub>2</sub>CO<sub>3</sub>)</th><td>budownictwo (wapień), produkcja szkła, leki na nadkwasotę, kosmetyki</td></tr>
+<tr><th>Siarczany(VI) (CaSO<sub>4</sub> – gips)</th><td>bandaże gipsowe usztywniające złamania, budownictwo, nawozy</td></tr>
+<tr><th>Fosforany(V)</th><td>nawozy fosforowe, środki zmiękczające wodę, proszki do prania</td></tr>
+<tr><th>Azotany(V) (saletry)</th><td>nawozy sztuczne, pirotechnika, konserwowanie żywności</td></tr>
+</table></div>
+
+<h2>11. Obliczenia – dwa typy</h2>
+<p><b>A. Zawartość procentowa pierwiastka</b> (masy atomowe: Na 23, Cl 35,5, O 16, S 32, Ca 40, C 12, Mg 24, H 1).</p>
+<ul><li>Przykład: % sodu w NaCl. m<sub>NaCl</sub> = 23 + 35,5 = 58,5 u. %Na = 23 : 58,5 · 100% ≈ <b>39,3%</b>.</li></ul>
+<p><b>B. Proporcja z równania reakcji</b></p>
+<ul><li>Zn + 2HCl → ZnCl<sub>2</sub> + H<sub>2</sub>. Ile gramów ZnCl<sub>2</sub> powstanie z 13 g cynku? (Zn 65, ZnCl<sub>2</sub> = 65 + 2·35,5 = 136 u)</li>
+<li>65 g Zn – 136 g ZnCl<sub>2</sub><br>13 g Zn – x &nbsp;&nbsp;→ x = 13 · 136 : 65 = <b>27,2 g</b></li>
+<li><b>Na końcu sprawdź rachunek</b> (np. 27,2 · 65 : 136 powinno dać 13) i dopisz jednostkę.</li></ul>
+
+<h2>12. Gdzie najczęściej traci się punkty</h2>
+<ul>
+<li>Pytają o <b>nazwę</b> – piszesz nazwę, nie wzór (i odwrotnie).</li>
+<li>Zapomniany <b>współczynnik</b> w równaniu – policz atomy po obu stronach.</li>
+<li>Rozpisany na jony <b>osad lub woda</b> – tego się nie rozpisuje.</li>
+<li>Puste pole = 0 punktów. Wypełnij wszystko i przejrzyj test jeszcze raz przed oddaniem.</li>
+</ul>`});
+
+TESTS.unshift({id:"chem-sole-1",subject:"Chemia",added:"2026-12-10",minutes:45,requireOpen:true,
+ title:"Sole – sprawdzian",sub:"Dział 2 (lekcje 8–16). Możesz korzystać z układu okresowego i tabeli rozpuszczalności.",
+ tasks:[
+ {section:"Część 1 – nazwy, wzory, dysocjacja",q:"Zaznacz zestaw, w którym są poprawne nazwy soli o wzorach: K₂SO₃, FeCl₃, Mg₃(PO₄)₂, Pb(NO₃)₂.",type:"choice",mode:"each",max:1,options:[],
+  rows:[{label:"",answer:"a",options:OPT("siarczan(IV) potasu, chlorek żelaza(III), fosforan(V) magnezu, azotan(V) ołowiu(II)","siarczan(VI) potasu, chlorek żelaza(III), fosforan(V) magnezu, azotan(V) ołowiu(II)","siarczan(IV) potasu, chlorek żelaza(II), fosforan magnezu, azotan(V) ołowiu","siarczek potasu, chlorek żelaza(III), fosforan(V) magnezu(II), azotan(III) ołowiu(II)")}],
+  msg:"K<sub>2</sub>SO<sub>3</sub> – reszta SO<sub>3</sub> pochodzi z H<sub>2</sub>SO<sub>3</sub>, więc <b>siarczan(IV)</b>. W FeCl<sub>3</sub> żelazo ma wartościowość III (3 × Cl). Magnez ma tylko jedną wartościowość – bez nawiasu. W Pb(NO<sub>3</sub>)<sub>2</sub> ołów jest II-wartościowy."},
+ {q:"Napisz wzory sumaryczne soli o podanych nazwach (bez indeksów dolnych, np. H2SO4).",type:"fill",mode:"each",max:4,
+  html:"siarczek glinu: {{0}}<br>węglan sodu: {{1}}<br>azotan(V) miedzi(II): {{2}}<br>fosforan(V) wapnia: {{3}}",
+  blanks:[{accept:["=Al2S3"],w:120},{accept:["=Na2CO3"],w:120},{accept:["=Cu(NO3)2"],w:120},{accept:["=Ca3(PO4)2"],w:120}],
+  msg:"Al(III) i S(II) → Al<sub>2</sub>S<sub>3</sub>; Na(I) i CO<sub>3</sub>(II) → Na<sub>2</sub>CO<sub>3</sub>; Cu(II) i NO<sub>3</sub>(I) → Cu(NO<sub>3</sub>)<sub>2</sub>; Ca(II) i PO<sub>4</sub>(III) → Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>. Reszta z kilku atomów idzie w nawias, gdy jest jej więcej niż 1."},
+ {q:"Napisz NAZWY soli o podanych wzorach (nie wzory!).",type:"fill",mode:"each",max:3,
+  html:"CaSO<sub>4</sub>: {{0}}<br>ZnBr<sub>2</sub>: {{1}}<br>Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>: {{2}}",
+  blanks:[{accept:["=siarczan(VI) wapnia","=siarczan 6 wapnia"],w:240},{accept:["=bromek cynku"],w:240},{accept:["=siarczan(VI) żelaza(III)","=siarczan 6 zelaza 3"],w:240}],
+  msg:"CaSO<sub>4</sub> – <b>siarczan(VI) wapnia</b>; ZnBr<sub>2</sub> – <b>bromek cynku</b> (cynk ma jedną wartościowość, bez nawiasu); Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> – <b>siarczan(VI) żelaza(III)</b>: 3 reszty × II = 6, podzielone na 2 atomy Fe → III."},
+ {q:"Uzupełnij równania dysocjacji elektrolitycznej soli – wybierz właściwe jony.",type:"fill",max:2,scale:[[4,2],[2,1]],
+  html:"a) Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> → {{0}} + {{1}}<br>b) K<sub>3</sub>PO<sub>4</sub> → {{2}} + {{3}}",
+  blanks:[{kind:"select",answer:"a",options:OPT("2Al³⁺","Al₂³⁺","3Al²⁺","2Al⁺")},{kind:"select",answer:"c",options:OPT("SO₄²⁻","3SO₄⁻","3SO₄²⁻","2SO₄³⁻")},
+          {kind:"select",answer:"b",options:OPT("K₃⁺","3K⁺","3K³⁺","K³⁺")},{kind:"select",answer:"a",options:OPT("PO₄³⁻","3PO₄⁻","PO₄³⁺","3PO₄³⁻")}],
+  msg:"Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> → <b>2Al<sup>3+</sup> + 3SO<sub>4</sub><sup>2−</sup></b> (ładunki: 2·3+ = 6+, 3·2− = 6−). K<sub>3</sub>PO<sub>4</sub> → <b>3K<sup>+</sup> + PO<sub>4</sub><sup>3−</sup></b>. Indeks ze wzoru staje się współczynnikiem przed jonem."},
+ {q:"Oceń prawdziwość zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",type:"pf",max:2,scale:[[3,2],[2,1]],
+  rows:[{t:"W roztworze wodnym azotanu(V) magnezu Mg(NO₃)₂ jest dwa razy więcej anionów niż kationów.",answer:"P"},
+        {t:"Dysocjacji elektrolitycznej ulegają sole trudno rozpuszczalne w wodzie, np. CaCO₃.",answer:"F"},
+        {t:"Wodne roztwory soli przewodzą prąd elektryczny, ponieważ zawierają jony.",answer:"P"}],
+  msg:"1. Mg(NO<sub>3</sub>)<sub>2</sub> → Mg<sup>2+</sup> + 2NO<sub>3</sub><sup>−</sup> – P. 2. Dysocjują sole <b>dobrze</b> rozpuszczalne – F. 3. Jony to nośniki ładunku – P."},
+
+ {section:"Część 2 – otrzymywanie soli",q:"Zaznacz sposób, którym NIE można otrzymać siarczanu(VI) miedzi(II) CuSO₄.",type:"choice",mode:"each",max:1,options:[],
+  rows:[{label:"",answer:"c",options:OPT("wodorotlenek + kwas → sól + woda","tlenek metalu + kwas → sól + woda","metal + kwas → sól + wodór","tlenek metalu + tlenek niemetalu → sól")}],
+  msg:"Miedź leży w szeregu aktywności <b>za wodorem</b> (metal szlachetny) – nie wypiera wodoru z kwasu, więc Cu + H<sub>2</sub>SO<sub>4</sub> nie da CuSO<sub>4</sub> + H<sub>2</sub>. Pozostałe sposoby są możliwe: Cu(OH)<sub>2</sub> + H<sub>2</sub>SO<sub>4</sub>, CuO + H<sub>2</sub>SO<sub>4</sub>, CuO + SO<sub>3</sub>."},
+ {q:"Spośród równań A–D wybierz równanie reakcji: a) zobojętniania, b) strąceniowej.",type:"choice",mode:"each",max:2,options:[],
+  pre:`<div class="tblwrap"><table class="choice"><tr><th>A</th><td>Zn + 2HCl → ZnCl<sub>2</sub> + H<sub>2</sub>↑</td></tr><tr><th>B</th><td>2KOH + H<sub>2</sub>SO<sub>4</sub> → K<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O</td></tr><tr><th>C</th><td>BaCl<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub> → BaSO<sub>4</sub>↓ + 2NaCl</td></tr><tr><th>D</th><td>Na<sub>2</sub>O + SO<sub>3</sub> → Na<sub>2</sub>SO<sub>4</sub></td></tr></table></div>`,
+  rows:[{label:"a) zobojętnianie",answer:"b",options:OPT("A","B","C","D")},{label:"b) strącanie",answer:"c",options:OPT("A","B","C","D")}],
+  msg:"Zobojętnianie: <b>kwas + zasada → sól + woda</b> (B). Strącanie: powstaje trudno rozpuszczalny osad BaSO<sub>4</sub>↓ (C). A – metal + kwas, D – synteza z tlenków."},
+ {q:"Zaznacz skrócony zapis jonowy reakcji chlorku baru z węglanem potasu: BaCl₂ + K₂CO₃ → BaCO₃↓ + 2KCl.",type:"choice",mode:"each",max:1,options:[],
+  rows:[{label:"",answer:"b",options:OPT("Ba²⁺ + 2Cl⁻ + 2K⁺ + CO₃²⁻ → BaCO₃↓ + 2K⁺ + 2Cl⁻","Ba²⁺ + CO₃²⁻ → BaCO₃↓","2K⁺ + 2Cl⁻ → 2KCl","Ba²⁺ + CO₃²⁻ → Ba²⁺ + CO₃²⁻")}],
+  msg:"Jony K<sup>+</sup> i Cl<sup>−</sup> są po obu stronach bez zmian – skreślamy je. Zostaje <b>Ba<sup>2+</sup> + CO<sub>3</sub><sup>2−</sup> → BaCO<sub>3</sub>↓</b>. Odpowiedź a) to zapis jonowy (pełny), nie skrócony."},
+ {q:"Uzupełnij równania – wybierz brakujący substrat.",type:"fill",max:2,scale:[[4,2],[2,1]],
+  html:"a) K<sub>2</sub>O + {{0}} → K<sub>2</sub>SO<sub>3</sub><br>b) 2KOH + {{1}} → K<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O<br>c) Mg + {{2}} → MgSO<sub>4</sub> + H<sub>2</sub>↑<br>d) Ca(OH)<sub>2</sub> + {{3}} → CaSO<sub>3</sub>↓ + H<sub>2</sub>O",
+  blanks:[{kind:"select",answer:"a",options:OPT("SO₂","SO₃","H₂SO₃","H₂SO₄","H₂O")},{kind:"select",answer:"d",options:OPT("SO₂","SO₃","H₂SO₃","H₂SO₄","H₂O")},
+          {kind:"select",answer:"d",options:OPT("SO₂","SO₃","H₂SO₃","H₂SO₄","H₂O")},{kind:"select",answer:"a",options:OPT("SO₂","SO₃","H₂SO₃","H₂SO₄","H₂O")}],
+  msg:"a) tlenek zasadowy + tlenek kwasowy: K<sub>2</sub>O + <b>SO<sub>2</sub></b> → siarczan(<b>IV</b>). b) zobojętnianie: siarczan(VI) → <b>H<sub>2</sub>SO<sub>4</sub></b>. c) metal + kwas: <b>H<sub>2</sub>SO<sub>4</sub></b>. d) zasada + tlenek niemetalu: siarczan(IV) i tylko 1 cząsteczka wody → <b>SO<sub>2</sub></b> (z H<sub>2</sub>SO<sub>3</sub> powstałyby 2H<sub>2</sub>O)."},
+
+ {section:"Część 3 – doświadczenia",q:"Przeprowadzono doświadczenie przedstawione w tabeli. Wybierz numer probówki, w której:",type:"select",options:["1","2","3","4","5"],max:3,mode:"each",
+  pre:`<div class="tblwrap"><table class="choice conj"><tr><th>Nr</th><th>W probówce</th><th>Dodano</th></tr><tr><td>1</td><td>HCl<sub>(aq)</sub></td><td>Cu</td></tr><tr><td>2</td><td>KOH<sub>(aq)</sub> + fenoloftaleina</td><td>HNO<sub>3(aq)</sub></td></tr><tr><td>3</td><td>H<sub>2</sub>SO<sub>4(aq)</sub></td><td>Mg</td></tr><tr><td>4</td><td>HCl<sub>(aq)</sub></td><td>Ag</td></tr><tr><td>5</td><td>Na<sub>2</sub>SO<sub>4(aq)</sub></td><td>BaCl<sub>2(aq)</sub></td></tr></table></div><p class="note">Ta tabela dotyczy też zadań 11 i 17.</p>`,
+  rows:[{label:"wydziela się gaz (wodór)",answer:"3"},{label:"strąca się biały osad",answer:"5"},{label:"malinowy roztwór odbarwia się (zobojętnianie)",answer:"2"}],
+  msg:"3: Mg jest przed wodorem – wypiera H<sub>2</sub> z kwasu. 5: Ba<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup> → BaSO<sub>4</sub>↓ (biały osad). 2: kwas zobojętnia zasadę – fenoloftaleina się odbarwia."},
+ {q:"Zaznacz WSZYSTKIE probówki z zadania 10, w których reakcja chemiczna NIE zachodzi.",type:"multi",max:1,
+  items:[{t:"probówka 1 (Cu + HCl)",c:1},{t:"probówka 2 (KOH + HNO₃)"},{t:"probówka 3 (Mg + H₂SO₄)"},{t:"probówka 4 (Ag + HCl)",c:1},{t:"probówka 5 (Na₂SO₄ + BaCl₂)"}],
+  msg:"Cu i Ag to metale <b>szlachetne</b> (w szeregu aktywności za wodorem) – nie wypierają wodoru z kwasu. Punkt tylko za zaznaczenie obu i żadnej innej."},
+ {q:"Do roztworu wodorotlenku sodu z fenoloftaleiną dodawano kroplami kwas solny, aż do zmiany barwy. Wybierz obserwację i jej uzasadnienie.",type:"choice",mode:"all",max:1,options:[],
+  rows:[{label:"Obserwacja:",answer:"b",options:OPT("bezbarwny roztwór zabarwia się na malinowo","malinowy roztwór odbarwia się","wydziela się bezbarwny gaz","strąca się biały osad")},
+        {label:"Ponieważ:",answer:"a",options:OPT("jony H⁺ z kwasu połączyły się z jonami OH⁻ w wodę – zasada została zobojętniona","powstał kwas, w którym fenoloftaleina jest malinowa","fenoloftaleina rozłożyła się pod wpływem soli")}],
+  msg:"Fenoloftaleina jest malinowa w zasadzie. Kwas zobojętnia zasadę (H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O), roztwór staje się obojętny i <b>odbarwia się</b>. Punkt za obie części."},
+ {q:"Oceń prawdziwość zdań o występowaniu i zastosowaniu soli.",type:"pf",max:2,scale:[[3,2],[2,1]],
+  rows:[{t:"Siarczan(VI) wapnia (gips) stosuje się do bandaży usztywniających złamane kości.",answer:"P"},
+        {t:"Węglan wapnia CaCO₃ jest głównym składnikiem soli kamiennej (halitu).",answer:"F"},
+        {t:"Azotany(V) wykorzystuje się głównie jako nawozy sztuczne.",answer:"P"}],
+  msg:"Halit to <b>NaCl</b>; CaCO<sub>3</sub> to kalcyt (skały wapienne). Gips – CaSO<sub>4</sub> – bandaże gipsowe. Azotany(V) – nawozy, pirotechnika."},
+ {q:"Oblicz masę cząsteczkową węglanu wapnia CaCO₃ oraz zawartość procentową (procent masowy) wapnia w tym związku. Masy: Ca = 40 u, C = 12 u, O = 16 u.",type:"fill",mode:"each",max:2,
+  html:"masa cząsteczkowa CaCO<sub>3</sub> = {{0}} u &nbsp;&nbsp; zawartość wapnia = {{1}} %",
+  blanks:[{accept:["=100"],w:80},{accept:["=40"],w:80}],
+  msg:"m<sub>CaCO3</sub> = 40 + 12 + 3·16 = <b>100 u</b>. %Ca = 40 u : 100 u · 100% = <b>40%</b>."},
+
+ {section:"Część 4 – zadania otwarte",sectionNote:"Pisz równania bez indeksów dolnych, np. H2SO4, Ca(NO3)2. Ładunki zapisuj po symbolu: Ca2+, NO3-, H+, OH-. Osad oznacz strzałką w dół (↓) albo słowem „osad”.",
+  q:"Napisz równania reakcji otrzymywania azotanu(V) wapnia metodą zobojętniania (wodorotlenek wapnia + kwas azotowy(V)).",type:"open",
+  parts:[{label:"a) zapis cząsteczkowy",max:1,model:"Ca(OH)2 + 2HNO3 → Ca(NO3)2 + 2H2O"},
+         {label:"b) zapis jonowy",max:1,model:"Ca2+ + 2OH- + 2H+ + 2NO3- → Ca2+ + 2NO3- + 2H2O"},
+         {label:"c) skrócony zapis jonowy",max:1,model:"H+ + OH- → H2O"}]},
+ {q:"Do roztworu chlorku żelaza(III) FeCl₃ dodano roztwór wodorotlenku sodu. Strącił się brunatny osad wodorotlenku żelaza(III). Napisz równanie tej reakcji.",type:"open",
+  parts:[{label:"a) zapis cząsteczkowy",max:1,model:"FeCl3 + 3NaOH → Fe(OH)3↓ + 3NaCl"},
+         {label:"b) skrócony zapis jonowy",max:1,model:"Fe3+ + 3OH- → Fe(OH)3↓"}]},
+ {q:"Napisz w zapisie cząsteczkowym równania reakcji, które zaszły w probówkach 3 i 5 z zadania 10.",type:"open",
+  parts:[{label:"probówka 3",max:1,model:"Mg + H2SO4 → MgSO4 + H2↑"},
+         {label:"probówka 5",max:1,model:"Na2SO4 + BaCl2 → BaSO4↓ + 2NaCl"}]},
+ {q:"Magnez reaguje z kwasem solnym: Mg + 2HCl → MgCl₂ + H₂↑. Oblicz, ile gramów chlorku magnezu powstanie z 4,8 g magnezu. Zapisz obliczenia krok po kroku (masy: Mg = 24 u, Cl = 35,5 u).",type:"open",
+  parts:[{label:"obliczenia i odpowiedź",max:2,model:"m MgCl2 = 24 + 2·35,5 = 95 u. 24 g Mg – 95 g MgCl2; 4,8 g Mg – x; x = 4,8·95 : 24 = 19 g. Odp.: Powstanie 19 g chlorku magnezu."}]}
+ ]});
+
+/* tylko grupa Chemia */
+GROUPS.splice(0,GROUPS.length,...GROUPS.filter(g=>g.key==="Chemia"));
+
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>(s||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+             del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const SKEY=id=>"testy_"+id, TKEY=id=>"testy_"+id+"_timer", AKEY=id=>"testy_"+id+"_attempts", HKEY=id=>"testy_"+id+"_hist";
+const isOpen=t=>t.type==="open";
+const taskMax=t=>isOpen(t)?t.parts.reduce((a,p)=>a+p.max,0):t.max;
+const sums=T=>{let c=0,o=0;T.tasks.forEach(t=>isOpen(t)?o+=taskMax(t):c+=taskMax(t));return{c,o,all:c+o};};
+const fmtDate=d=>{const [y,m,dd]=d.split("-");return `${+dd}.${m}.${y}`;};
+
+/* ---------------- ocena wg statutu szkoły (+/- w pasie 5 pp.) ---------------- */
+function gradeOf(p){if(p<=30)return"1";if(p<=35)return"2−";if(p<=45)return"2";if(p<=50)return"2+";if(p<=55)return"3−";if(p<=70)return"3";if(p<=75)return"3+";if(p<=80)return"4−";if(p<=84)return"4";if(p<=89)return"4+";if(p<=92)return"5−";if(p<=95)return"5+";return"6";}
+/* ---------------- hub ---------------- */
+function hub(){
+  document.title="Testy online";
+  const opened=store.get("testy_open")||{};
+  let h=`<header><h1>Testy online</h1><p>Kliknij nazwę, żeby rozwinąć listę testów. Najnowszy test jest na górze. Wynik wysyłasz tacie na WhatsApp po zakończeniu testu.</p></header>`;
+  GROUPS.forEach(g=>{
+    const list=TESTS.filter(t=>t.subject===g.key);
+    const mats=(typeof MATERIALS!=="undefined"?MATERIALS:[]).filter(m=>m.subject===g.key);
+    if(!list.length&&!mats.length)return;
+    const fresh=list.filter(t=>!t.grade&&!store.get(SKEY(t.id))&&!store.get(TKEY(t.id))).length;
+    h+=`<details class="grp${g.cert?" cert":""}" data-key="${g.key}"${opened[g.key]?" open":""}><summary><span class="gname">${esc(g.label)}</span>
+      <span class="gmeta">${fresh?`<span class="new">${fresh} do zrobienia</span>`:""}<span class="gcount">${list.length} ${list.length===1?"test":(list.length<5?"testy":"testów")}${mats.length?` + ${mats.length} do pobrania`:""}</span><span class="chev" aria-hidden="true">▾</span></span></summary>
+      ${g.desc?`<p class="gdesc">${g.desc}</p>`:""}<div class="cards">${mats.map(m=>`<a class="card mat${m.grade?" isdone":""}" href="#${m.id}">${m.grade?`<span class="grade${"123".includes(m.grade.o[0])?" low":""}"><small>ocena</small>${esc(m.grade.o)}</span>`:""}<div class="ctop"><span class="new mat${m.kind==="lekcja"?" lesson":""}">${m.kind||"zadanie do pobrania"}</span><span class="date">${fmtDate(m.added)}</span></div><b>${esc(m.title)}</b><span class="csub">${esc(m.sub)}</span></a>`).join("")}${g.plan?`<a class="card plan" href="#${g.plan}"><b>📋 Plan nauki do A2</b><span class="csub">Diagnoza, priorytety i fazy nauki do 31 marca 2027</span></a>`:""}`;
+    list.forEach(t=>{
+      const st=store.get(SKEY(t.id)),tm=store.get(TKEY(t.id)),s=sums(t);
+      let status="Nie rozpoczęty",cls="",gr="";
+      const school=!g.cert;
+      if(t.grade){const G=t.grade;status=`Zakończony · ${G.pts} p. (${G.pct}%)`;cls="done";
+        gr=school?`<span class="grade${"123".includes(G.o[0])?" low":""}"><small>ocena</small>${esc(G.o)}</span>`:`<span class="grade pct"><small>wynik</small>${G.pct}%</span>`;}
+      else if(st&&st.checked){cls="done";
+        if(s.o===0){const pct=Math.round(st.closedScore/s.c*100);status=`Zakończony · ${st.closedScore}/${s.c} p. (${pct}%)`;
+          gr=school?`<span class="grade${"123".includes(gradeOf(pct)[0])?" low":""}"><small>ocena</small>${gradeOf(pct)}</span>`:`<span class="grade pct"><small>wynik</small>${pct}%</span>`;}
+        else{status=`Zakończony · zamknięte ${st.closedScore}/${s.c} p. · otwarte sprawdzi Claude`;gr=`<span class="grade wait"><small>ocena</small>czeka</span>`;}}
+      else if(tm||st){status="W trakcie";cls="prog";}
+      h+=`<a class="card${cls==="done"?" isdone":""}" href="#${t.id}">${gr}
+        <div class="ctop">${!st&&!tm&&!t.grade?'<span class="new">nowy</span>':""}<span class="date">${fmtDate(t.added)}</span></div>
+        <b>${esc(t.title)}</b><span class="csub">${esc(t.sub)}</span>
+        <div class="cmeta"><span>${t.tasks.length} zadań · ${s.all} p. · ${t.minutes} min</span><span class="st ${cls}">${status}</span></div></a>`;
+    });
+    h+=`</div></details>`;
+  });
+  $("app").innerHTML=h;
+  $("bar").hidden=true;
+  document.querySelectorAll("details.grp").forEach(d=>d.addEventListener("toggle",()=>{const o=store.get("testy_open")||{};o[d.dataset.key]=d.open;store.set("testy_open",o);}));
+}
+
+/* ---------------- test ---------------- */
+function runTest(T){
+  document.title=T.title;
+  const S=sums(T);
+  let st=store.get(SKEY(T.id))||{v:{},checked:false,finishedAt:null,timedOut:false};
+  let h=`<a class="back" href="#">← Wszystkie testy</a>
+  <header><h1>${esc(T.title)}</h1><p>${esc(T.sub)}</p>
+   <div class="meta"><span class="chip">${T.subject}</span><span class="chip">${T.tasks.length} zadań</span><span class="chip">${S.all} punktów</span><span class="chip">${T.minutes} minut</span></div>
+   <div class="name"><label for="who">Imię</label><input type="text" id="who" autocomplete="given-name"></div>
+   <p class="note" style="margin-top:10px">Na rozwiązanie masz <b>${T.minutes} minut</b>. Zegar na dole ruszy 5 sekund po otwarciu testu; gdy czas się skończy, test sprawdzi się sam. Zadania zamknięte sprawdzają się automatycznie. Zadania otwarte (${S.o} p.) oceni Claude po wysłaniu wyniku tacie. Po sprawdzeniu nie można już zmieniać odpowiedzi. Odpowiedzi zapisują się w tej przeglądarce na bieżąco.</p>
+  </header>`;
+  if(T.requireOpen)h+=`<div class="must"><b>Uwaga: odpowiedź w każdym zadaniu jest obowiązkowa.</b> Testu nie da się zakończyć, dopóki wszystkie pola nie zostaną wypełnione (przy pisaniu – co najmniej minimalną liczbą słów). Pisz sam, bez tłumacza i bez kopiowania – ten test pokazuje, czego trzeba się jeszcze nauczyć.</div>`;
+  if(T.feedback)h+=T.feedback;
+  T.tasks.forEach((t,i)=>{h+=renderTask(t,i);});
+  h+=`<div class="banner" id="timeup">Czas minął. Test został sprawdzony automatycznie. Wyślij wynik tacie – zadania otwarte oceni Claude.</div>
+  <section class="task" id="summary" hidden>
+    <div class="th"><span class="num">✓</span><h2>Wynik</h2></div>
+    <p id="sumtext"></p>
+    <p class="note">Kliknij zielony przycisk: otworzy się WhatsApp z gotową wiadomością. Wybierz tatę i kliknij „Wyślij”.</p>
+    <div class="row"><a class="wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Wyślij wynik tacie na WhatsApp</a><button id="copy2" type="button">Kopiuj wynik</button><span class="copied" id="copied2"></span></div>
+    <textarea id="report" readonly hidden></textarea>
+  </section>`;
+  $("app").innerHTML=h;
+  $("bar").hidden=false;
+
+  const fields=()=>Array.from(document.querySelectorAll("#app input, #app select, #app textarea")).filter(e=>e.id&&e.id!=="report");
+  // restore
+  fields().forEach(f=>{if(f.id in st.v){if(f.type==="checkbox")f.checked=!!st.v[f.id];else if(f.type!=="radio")f.value=st.v[f.id];}});
+  Object.keys(st.v).filter(k=>k.startsWith("radio:")).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(6)}"][value="${st.v[k]}"]`);if(r)r.checked=true;});
+  function save(){st.v={};fields().forEach(f=>{if(f.type==="radio")return;st.v[f.id]=f.type==="checkbox"?(f.checked?1:0):f.value;});
+    document.querySelectorAll("#app input[type=radio]:checked").forEach(r=>st.v["radio:"+r.name]=r.value);store.set(SKEY(T.id),st);}
+  $("app").addEventListener("input",save);$("app").addEventListener("change",save);
+
+  // listening tasks read aloud by the browser's German voice
+  st.plays=st.plays||{};
+  const synth=window.speechSynthesis;let deVoices=[];
+  const loadVoices=()=>{try{deVoices=(synth?synth.getVoices():[]).filter(v=>/^de(-|_|$)/i.test(v.lang));}catch(e){deVoices=[];}};
+  loadVoices();if(synth&&"onvoiceschanged" in synth)synth.onvoiceschanged=loadVoices;
+  let speaking=false;
+  T.tasks.forEach((t,i)=>{if(!t.audio)return;const btn=$(`t${i+1}_play`),lab=$(`t${i+1}_plays`);
+    const upd=()=>{const n=st.plays[i]||0;lab.textContent=`Odsłuchania: ${n} / ${t.audio.plays}`;btn.disabled=n>=t.audio.plays||st.checked||speaking;};
+    upd();btn._upd=upd;
+    const tr=$(`t${i+1}_tr`),tx=$(`t${i+1}_text`);st.trans=st.trans||{};
+    if(st.trans[i]){tx.hidden=false;tr.hidden=true;}
+    tr.addEventListener("click",()=>{tx.hidden=false;tr.hidden=true;st.trans[i]=true;save();});
+    btn.addEventListener("click",()=>{
+      if(!synth){lab.textContent="Ta przeglądarka nie umie czytać tekstu na głos. Otwórz test w Chrome lub Edge.";return;}
+      loadVoices();
+      if(!deVoices.length){lab.textContent="Brak niemieckiego głosu w tej przeglądarce. Otwórz test w Chrome lub Edge.";return;}
+      if(speaking)return;speaking=true;st.plays[i]=(st.plays[i]||0)+1;save();
+      document.querySelectorAll(".play").forEach(b=>b.disabled=true);btn.textContent="🔊 Słuchaj…";
+      synth.cancel();
+      t.audio.lines.forEach(([who,text],k)=>{const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";
+        const vi=(who==="B"&&deVoices.length>1)?1:0;u.voice=deVoices[vi];u.rate=0.92;u.pitch=(who==="B"&&deVoices.length<2)?1.35:1;
+        if(k===t.audio.lines.length-1)u.onend=u.onerror=()=>{speaking=false;btn.textContent="▶ Odtwórz nagranie";document.querySelectorAll(".play").forEach(b=>b._upd&&b._upd());};
+        synth.speak(u);});
+    });
+  });
+
+  const radio=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value;
+  const mark=(el,ok)=>{if(!el)return;el.classList.remove("right","wrong");if(st.checked)el.classList.add(ok?"right":"wrong");};
+  const pts=(t,c,n)=>{if(t.scale){for(const [th,p] of t.scale)if(c>=th)return p;return 0;}if(t.mode==="all")return c===n?t.max:0;return Math.min(c,t.max);};
+  const okText=(v,acc)=>{v=norm(v);if(!v)return false;return acc.some(a=>Array.isArray(a)?a.every(x=>v.includes(norm(x))):(String(a).startsWith("=")?v.replace(/ /g,"")===norm(String(a).slice(1)).replace(/ /g,""):v.includes(norm(a))));};
+
+  function score(t,i){
+    const id="t"+(i+1);let c=0,n=0;
+    if(t.type==="choice"){t.rows.forEach((r,k)=>{n++;const ok=radio(`${id}_${k}`)===r.answer;if(ok)c++;mark(document.getElementById(`${id}_r${k}`),ok);});}
+    else if(t.type==="select"){t.rows.forEach((r,k)=>{n++;const s=$(`${id}_${k}`);const ok=s.value===r.answer;if(ok)c++;mark(s,ok);});}
+    else if(t.type==="pf"){t.rows.forEach((r,k)=>{n++;const ok=radio(`${id}_${k}`)===r.answer;if(ok)c++;mark(document.getElementById(`${id}_r${k}`),ok);});}
+    else if(t.type==="multi"){let all=true;t.items.forEach((it,k)=>{const ok=$(`${id}_${k}`).checked===!!it.c;all=all&&ok;mark($(`${id}_${k}`).parentElement,ok);});n=1;c=all?1:0;}
+    else if(t.type==="fill"){t.blanks.forEach((b,k)=>{n++;const e=$(`${id}_${k}`);const ok=b.kind==="select"?e.value===b.answer:okText(e.value,b.accept);if(ok)c++;mark(e,ok);});}
+    else if(t.type==="places"){t.groups.forEach((g,gi)=>{const seen=new Set();[0,1].forEach(k=>{n++;const e=$(`${id}_${gi}_${k}`);const v=norm(e.value);
+      const hit=v&&g.accept.find(a=>v.includes(norm(a)));const ok=!!hit&&!seen.has(hit);if(ok){seen.add(hit);c++;}mark(e,ok);});});}
+    return pts(t,c,n);
+  }
+
+  function render(){
+    let closedScore=0;
+    T.tasks.forEach((t,i)=>{
+      const sec=$("t"+(i+1));sec.classList.toggle("checked",st.checked);sec.classList.remove("done-ok","done-bad","done-part");
+      if(isOpen(t))return;
+      const p=score(t,i);const fb=sec.querySelector(".feedback");
+      if(st.checked){closedScore+=p;const s=p===t.max?"ok":(p===0?"bad":"part");sec.classList.add("done-"+s);fb.className="feedback fb-"+s;fb.innerHTML=`<b>${p} / ${t.max} p.</b> ${t.msg||""}`;}
+    });
+    fields().forEach(f=>{if(f.id!=="who")f.disabled=st.checked;});
+    document.querySelectorAll(".play").forEach(b=>b._upd&&b._upd());
+    if(st.checked){
+      st.closedScore=closedScore;store.set(SKEY(T.id),st);
+      $("score").innerHTML=!S.c?`Wysłane do oceny <small>wszystkie zadania (${S.o} p.) oceni Claude</small>`:`${closedScore} / ${S.c} p. <small>${S.o?`zamknięte · otwarte (${S.o} p.) oceni Claude`:Math.round(closedScore/S.c*100)+"%"}</small>`;
+      $("summary").hidden=false;
+      $("sumtext").innerHTML=(S.c?`Zadania zamknięte: <b>${closedScore} / ${S.c} p.</b>`:`Wszystkie zadania są otwarte.`)+(S.o?`<br>Zadania otwarte (razem ${S.o} p.): <b>do sprawdzenia przez Claude</b>.`:"")+` Wyślij wynik tacie, a dostaniesz ocenę i uwagi.`;
+      $("check").textContent="Test zakończony";$("check").disabled=true;
+      report(closedScore);
+    }
+  }
+
+  function report(c){
+    const who=$("who").value.trim()||"(bez imienia)";
+    const tm=store.get(TKEY(T.id));const used=(tm&&st.finishedAt)?Math.max(0,Math.round((st.finishedAt-tm)/1000)):null;
+    const lines=[`Test: ${T.title}`,`Uczeń: ${who}`];if(S.c)lines.push(`Zamknięte: ${c}/${S.c} p.`);if(S.o)lines.push(`Otwarte (${S.o} p.): do sprawdzenia przez Claude`);
+    if(used!=null)lines.push(`Czas: ${Math.floor(used/60)} min ${used%60} s z ${T.minutes} min${st.timedOut?" (czas minął)":""}`);
+    const att=store.get(AKEY(T.id))||1;lines.push(`Podejście: ${att}`);
+    const hist=store.get(HKEY(T.id))||[];
+    if(hist.length)lines.push("Wcześniejsze podejścia: "+hist.map(x=>`#${x.a}: ${x.done?x.s+"/"+S.c+" p.":"nieukończone"}${x.t!=null?`, ${Math.floor(x.t/60)} min ${x.t%60} s`:""}`).join(" · "));
+    lines.push("");
+    const per={},open={};
+    const secs={};let cur="";
+    T.tasks.forEach((t,i)=>{if(t.section)cur=t.section.split(" – ")[0];if(!isOpen(t)){const p=score(t,i);per[i+1]=p;lines.push(`Zad. ${i+1}: ${p}/${t.max}`);
+      if(cur){secs[cur]=secs[cur]||[0,0];secs[cur][0]+=p;secs[cur][1]+=t.max;}}});
+    if(Object.keys(secs).length)lines.push("","Części: "+Object.entries(secs).map(([k,v])=>`${k} ${v[0]}/${v[1]}`).join(" · "));
+    if(S.o)lines.push("","Odpowiedzi otwarte:");
+    T.tasks.forEach((t,i)=>{if(isOpen(t))t.parts.forEach((p,k)=>{const key=`${i+1}${t.parts.length>1?String.fromCharCode(97+k):""}`;const v=$(`t${i+1}_o${k}`).value.trim();open[key]=v;
+      lines.push(`[${key}] (max ${p.max} p.) ${v||"(brak odpowiedzi)"}`);});});
+    const raw={};fields().forEach(f=>{if(f.tagName==="TEXTAREA"||f.id==="who"||f.type==="radio")return;raw[f.id]=f.type==="checkbox"?(f.checked?1:0):f.value;});
+    document.querySelectorAll("#app input[type=radio]:checked").forEach(r=>raw[r.name]=r.value);
+    const data={test:T.id,v:3,who,closedScore:c,closedMax:S.c,openMax:S.o,closed:per,attempt:store.get(AKEY(T.id))||1,history:store.get(HKEY(T.id))||[],sections:secs,plays:st.plays,transcript:st.trans||{},tts:deVoices.length,open,raw,
+      start:tm?new Date(tm).toISOString():null,end:st.finishedAt?new Date(st.finishedAt).toISOString():null,usedSec:used,timedOut:!!st.timedOut};
+    {let h=2166136261;const str=JSON.stringify(data)+"|tw8";for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}data.sig=h.toString(16);}
+    lines.push("","---- DANE DLA CLAUDE (nie zmieniaj) ----",JSON.stringify(data));
+    $("report").value=lines.join("\n");
+    $("wa").href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));
+  }
+
+  $("copy2").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("report").value);$("copied2").textContent="Skopiowano.";}
+    catch(e){$("report").hidden=false;$("report").select();$("copied2").textContent="Zaznacz tekst poniżej i skopiuj ręcznie (Ctrl+C).";}});
+
+  const ABBR=new Set(["zsrs","zsrr","nkwd","pkwn","ss","krn","pzpr","rp","prl","nsdap","pc","sms","www","html","css"]);const words=v=>{const seen={};let n=0;(v||"").toLowerCase().split(/[\s.,;:!?…()\[\]"„”'\-–—]+/).forEach(w=>{const L=(w.match(/\p{L}/gu)||[]).length;if(!(/\d/.test(w)||(L>=2&&(/[aeiouyąęó]/.test(w)||ABBR.has(w)))))return;if(/^(.)\1+$/.test(w))return;seen[w]=(seen[w]||0)+1;if(seen[w]<=3)n++;});return n;};
+  document.querySelectorAll("#app textarea[data-min]").forEach(ta=>{const wc=$(ta.id+"_wc");if(!wc)return;const min=+ta.dataset.min;
+    const u=()=>{const n=words(ta.value);wc.textContent=`${n} ${n===1?"słowo":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"słowa":"słów")} (minimum ${min})`;wc.classList.toggle("short",n<min);};u();ta.addEventListener("input",u);});
+  // buttons
+  const chk=$("check");chk.disabled=false;chk.textContent="Zakończ i sprawdź";
+  chk.onclick=()=>{if(st.checked)return;
+    if(T.requireOpen){const miss=Array.from(document.querySelectorAll("#app textarea[data-min]")).find(ta=>words(ta.value)<+ta.dataset.min);
+      if(miss){const n=$("need");n.textContent="Nie możesz jeszcze zakończyć – każde zadanie wymaga odpowiedzi. Uzupełnij zaznaczone pole (sprawdź też minimalną liczbę słów).";n.hidden=false;
+        miss.classList.add("wrong");miss.scrollIntoView({block:"center"});miss.focus();setTimeout(()=>{n.hidden=true;miss.classList.remove("wrong");},6000);return;}}st.checked=true;if(!st.finishedAt)st.finishedAt=Date.now();save();render();timerStep();
+    const first=document.querySelector(".task.done-bad,.task.done-part");(first||$("summary")).scrollIntoView({block:"start"});};
+  const rs=$("reset");rs.textContent="Zacznij od nowa";
+  const sha=async t=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");};
+  const doReset=()=>{const tm=store.get(TKEY(T.id));const used=(tm&&st.finishedAt)?Math.max(0,Math.round((st.finishedAt-tm)/1000)):null;
+    const hist=store.get(HKEY(T.id))||[];hist.push({a:store.get(AKEY(T.id))||1,done:!!st.checked,s:st.checked?st.closedScore:null,t:used,end:st.finishedAt?new Date(st.finishedAt).toISOString():null});
+    store.set(HKEY(T.id),hist);store.del(SKEY(T.id));store.del(TKEY(T.id));location.reload();};
+  rs.onclick=()=>{const box=$("pinbox");box.hidden=false;$("pin").value="";$("pinmsg").textContent="";$("pin").focus();};
+  $("pincancel").onclick=()=>{$("pinbox").hidden=true;};
+  $("pinok").onclick=async()=>{const v=$("pin").value.trim();const h=RESET_HASH[T.id];
+    if(!h){doReset();return;}
+    let ok=false;try{ok=(await sha(T.id+":"+v))===h;}catch(e){ok=false;}
+    if(ok)doReset();else{$("pinmsg").textContent="Zły kod. Kod do ponownego rozwiązania testu ma tata.";}};
+  $("pin").onkeydown=e=>{if(e.key==="Enter")$("pinok").click();};
+
+  // timer
+  const DELAY=5*1000,LIMIT=T.minutes*60*1000;
+  let startAt=store.get(TKEY(T.id));
+  if(!startAt&&!st.checked){startAt=Date.now()+DELAY;store.set(TKEY(T.id),startAt);store.set(AKEY(T.id),(store.get(AKEY(T.id))||0)+1);}
+  const endAt=(startAt||Date.now())+LIMIT;
+  const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  clearInterval(window.__tick);
+  function timerStep(){
+    const now=Date.now(),t=$("timer");t.classList.remove("wait","soon","over");
+    if(st.checked&&!st.timedOut){$("tlabel").textContent="Zakończono";$("tval").textContent=startAt?fmt(endAt-Math.min(now,st.finishedAt||now)):"–";clearInterval(window.__tick);return;}
+    if(now<startAt){t.classList.add("wait");$("tlabel").textContent="Start za";$("tval").textContent=fmt(startAt-now);return;}
+    if(now<endAt){const left=endAt-now;$("tlabel").textContent="Pozostało";$("tval").textContent=fmt(left);if(left<=5*60*1000)t.classList.add("soon");return;}
+    t.classList.add("over");$("tlabel").textContent="Czas minął";$("tval").textContent="0:00";clearInterval(window.__tick);$("timeup").classList.add("show");
+    if(!st.checked){st.checked=true;st.timedOut=true;st.finishedAt=endAt;save();render();$("timeup").scrollIntoView({block:"start"});}
+  }
+  render();timerStep();
+  window.__tick=setInterval(timerStep,250);
+}
+
+function renderTask(t,i){
+  const id="t"+(i+1);
+  let b="";
+  if(t.type==="choice"){
+    const long=!!(t.options&&t.options[0]&&typeof t.options[0]==="object");
+    if(long||t.rows.some(r=>r.options)){t.rows.forEach((r,k)=>{const opts=r.options||t.options;b+=`<div class="sub" id="${id}_r${k}">${r.label?`<b>${esc(r.label)}</b>`:""}`+opts.map(o=>`<label class="row" for="${id}_${k}_${o.v}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o.v}" value="${o.v}"> ${o.v}) ${esc(o.t)}</label>`).join("")+`</div>`;});}
+    else{b+=`<table class="choice">`+t.rows.map((r,k)=>`<tr id="${id}_r${k}"><td>${esc(r.label)}</td>`+t.options.map(o=>`<td class="opt"><label for="${id}_${k}_${o}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o}" value="${o}">${o}</label></td>`).join("")+`</tr>`).join("")+`</table>`;}
+  }else if(t.type==="select"){
+    b+=`<div class="match">`+t.rows.map((r,k)=>`<select id="${id}_${k}" aria-label="${esc(r.label)}"><option value="">–</option>${t.options.map(o=>`<option value="${o}">${o}</option>`).join("")}</select><span>${esc(r.label)}</span>`).join("")+`</div>`;
+  }else if(t.type==="pf"){
+    b+=`<table class="choice">`+t.rows.map((r,k)=>`<tr id="${id}_r${k}"><td>${k+1}. ${esc(r.t)}</td>`+["P","F"].map(o=>`<td class="opt"><label for="${id}_${k}_${o}"><input type="radio" name="${id}_${k}" id="${id}_${k}_${o}" value="${o}">${o}</label></td>`).join("")+`</tr>`).join("")+`</table>`;
+  }else if(t.type==="multi"){
+    b+=`<div class="sub">`+t.items.map((it,k)=>`<label class="row" for="${id}_${k}"><input type="checkbox" id="${id}_${k}"> ${esc(it.t)}</label>`).join("")+`</div>`;
+  }else if(t.type==="fill"){
+    b+=`<p class="fill">`+t.html.replace(/\{\{(\d+)\}\}/g,(m,k)=>{const bl=t.blanks[+k];
+      if(bl.kind==="select")return `<select id="${id}_${k}" aria-label="Luka ${+k+1}"><option value="">…</option>${bl.options.map(o=>`<option value="${o.v}">${esc(o.t)}</option>`).join("")}</select>`;
+      return `<input type="text" id="${id}_${k}" aria-label="Luka ${+k+1}" style="width:min(${bl.w||160}px,100%)" autocomplete="off">`;})+`</p>`;
+  }else if(t.type==="places"){
+    b+=`<div class="cols">`+t.groups.map((g,gi)=>`<div><b>${esc(g.label)}</b>${[0,1].map(k=>`<input type="text" id="${id}_${gi}_${k}" aria-label="${esc(g.label)} ${k+1}" autocomplete="off">`).join("")}</div>`).join("")+`</div>`;
+  }else if(t.type==="open"){
+    b+=t.parts.map((p,k)=>`<div class="sub"><label for="${id}_o${k}">${p.label?`<b>${esc(p.label)}</b> `:""}<span class="pts">(${p.max} p.)</span></label><textarea id="${id}_o${k}" data-min="${p.minWords||1}"></textarea>
+      ${p.minWords?`<span class="wc" id="${id}_o${k}_wc">0 słów (minimum ${p.minWords})</span>`:""}
+      <div class="model">Tę odpowiedź oceni Claude. Omówienie z przykładową odpowiedzią pojawi się nad testem po sprawdzeniu.</div></div>`).join("");
+  }
+  const head=t.section?`<div class="secthead"><h2>${esc(t.section)}</h2>${t.sectionNote?`<p>${t.sectionNote}</p>`:""}</div>`:"";
+  const audio=t.audio?`<div class="player" data-task="${i}"><button type="button" class="play" id="${id}_play">▶ Odtwórz nagranie</button><span class="plays" id="${id}_plays">Odsłuchania: 0 / ${t.audio.plays}</span><button type="button" class="linkbtn" id="${id}_tr">Nie słyszę nagrania – pokaż tekst</button></div><div class="transcript" id="${id}_text" hidden>${t.audio.lines.map(([w,x])=>`<p>${t.audio.lines.length>1?`<b>${w==="A"?"–":"–"}</b> `:""}${esc(x)}</p>`).join("")}</div>`:"";
+  return `${head}<section class="task" id="${id}"><div class="th"><span class="num">${t.num||i+1}</span><h2>${esc(t.q)}</h2><span class="pts">0–${taskMax(t)} p.</span></div>
+    ${audio}${t.pre||""}${b}${isOpen(t)?"":'<div class="feedback"></div>'}</section>`;
+}
+
+function showMaterial(M){
+  document.title=M.title;$("bar").hidden=true;
+  $("app").innerHTML=`<a class="back" href="#">← Wszystkie testy</a><header><h1>${esc(M.title)}</h1><p>${esc(M.sub)}</p></header>
+   ${M.feedback||""}<section class="task lessonbody">${M.html}<div class="dl">${(M.files||[]).map((f,i)=>`<div class="dlrow"><button type="button" class="primary" data-i="${i}">⬇ ${esc(f.label)}</button><span class="note">${esc(f.note||"")}</span></div>`).join("")}</div>
+   <p class="note" id="dlmsg"></p></section>
+   ${M.answers?`<section class="task" id="ans"><div class="th"><h2>Odpowiedzi „na kartkę”</h2></div>
+     <p class="note">Wpisz tu wyniki, które w poleceniu mają być w miejscu kropek. Wyślą się tacie razem z czasem. Po kliknięciu „Skończyłem” nie można ich już zmienić.</p>
+     <div class="anslist">${M.answers.map((a,i)=>`<label for="ans_${i}"><span>${esc(a)}</span><input type="text" id="ans_${i}" autocomplete="off"></label>`).join("")}</div></section>`:""}
+   ${M.minutes?`<section class="task sw" id="sw"><div class="th"><h2>Stoper zadania</h2></div>
+     <p class="note">Kliknij „Zaczynam”, gdy masz otwarty plik i polecenie. Kliknij „Skończyłem”, gdy zapiszesz plik. Czas zobaczy tata i Claude.</p>
+     <div class="swrow"><div class="timer" id="swt"><span id="swl">Gotowy?</span><b id="swv">${M.minutes}:00</b></div>
+     <button type="button" class="primary" id="swstart">▶ Zaczynam</button><button type="button" id="swstop" hidden>■ Skończyłem</button></div>
+     <div id="swdone" hidden><p id="swsum"></p><div class="row"><a class="wa" id="swwa" href="https://wa.me/" target="_blank" rel="noopener">Wyślij czas tacie na WhatsApp</a><button type="button" id="swreset">Zacznij od nowa</button></div></div>
+   </section>`:""}`;
+  let dl=null;
+  const msg=t=>{$("dlmsg").textContent=t;};
+  document.querySelectorAll(".dl button").forEach(b=>b.addEventListener("click",async()=>{
+    const f=M.files[+b.dataset.i];
+    try{if(!dl&&window.claude&&claude.use)dl=await claude.use("downloads");}catch(e){dl=null;}
+    if(!dl){msg("Pobieranie nie działa w tym widoku. Otwórz stronę w przeglądarce na komputerze albo poproś tatę o pliki.");return;}
+    b.disabled=true;msg("Przygotowuję plik…");
+    try{const r=await fetch(f.path);if(!r.ok)throw {code:"fetch"};let blob=await r.blob();
+      if(f.b64){const t=(await blob.text()).trim();const bin=atob(t);const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);blob=new Blob([u]);}
+      await dl.save({filename:f.name,data:blob});msg("Zapisano: "+f.name+". Sprawdź folder Pobrane.");}
+    catch(e){const c=e&&e.code;msg(c==="declined"?"Anulowano pobieranie.":c==="rate_limited"?"Chwilę poczekaj i kliknij jeszcze raz.":"Nie udało się pobrać pliku. Poproś tatę o pliki.");}
+    finally{b.disabled=false;}
+  }));
+  stopwatch(M);
+}
+function stopwatch(M){
+  if(!M.minutes)return;
+  const K="mat_"+M.id,HK="mat_"+M.id+"_hist";
+  let st=store.get(K)||{};
+  const L=M.minutes*60000;
+  const fmt=ms=>{const s=Math.floor(Math.abs(ms)/1000);return (ms<0?"+":"")+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  const hm=t=>new Date(t).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
+  const day=t=>new Date(t).toLocaleDateString("pl-PL");
+  let tick=null;
+  const AK="mat_"+M.id+"_ans";const av=store.get(AK)||{};
+  (M.answers||[]).forEach((a,i)=>{const el=$("ans_"+i);el.value=av[i]||"";el.addEventListener("input",()=>{av[i]=el.value;store.set(AK,av);});});
+  function draw(){
+    (M.answers||[]).forEach((a,i)=>{$("ans_"+i).disabled=!!st.end;});
+    const t=$("swt");t.classList.remove("soon","over","wait");
+    const now=st.end||Date.now();
+    if(!st.start){$("swl").textContent="Gotowy?";$("swv").textContent=M.minutes+":00";$("swstart").hidden=false;$("swstop").hidden=true;$("swdone").hidden=true;return;}
+    const left=st.start+L-now;
+    $("swstart").hidden=true;$("swstop").hidden=!!st.end;
+    if(left>=0){$("swl").textContent=st.end?"Zostało":"Pozostało";$("swv").textContent=fmt(left);if(left<5*60000)t.classList.add("soon");}
+    else{$("swl").textContent="Ponad czas";$("swv").textContent=fmt(left);t.classList.add("over");}
+    if(st.end){clearInterval(tick);const used=Math.round((st.end-st.start)/1000);const mm=Math.floor(used/60),ss=used%60;
+      const hist=store.get(HK)||[];
+      $("swsum").innerHTML=`Zadanie zrobione w <b>${mm} min ${ss} s</b> (limit ${M.minutes} min). Start ${hm(st.start)}, koniec ${hm(st.end)}.`;
+      const lines=[`Zadanie: ${M.title}`,`Data: ${day(st.start)}`,`Start: ${hm(st.start)} · Koniec: ${hm(st.end)}`,`Czas pracy: ${mm} min ${ss} s (limit ${M.minutes} min)${used>M.minutes*60?" – PRZEKROCZONY":""}`,`Podejście: ${hist.length+1}`];
+      if(hist.length)lines.push("Wcześniejsze podejścia: "+hist.map((h,i)=>`#${i+1}: ${h.end?Math.round((h.end-h.start)/60000)+" min":"nieukończone"}`).join(" · "));
+      if(M.answers){lines.push("","Odpowiedzi na kartkę:");M.answers.forEach((a,i)=>lines.push(`${a}: ${(av[i]||"").trim()||"(brak)"}`));}
+      lines.push("","---- DANE DLA CLAUDE (nie zmieniaj) ----",JSON.stringify({task:M.id,answers:av,start:new Date(st.start).toISOString(),end:new Date(st.end).toISOString(),usedSec:used,limitMin:M.minutes,attempt:hist.length+1,history:hist}));
+      $("swwa").href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));$("swdone").hidden=false;}
+  }
+  $("swstart").onclick=()=>{st={start:Date.now()};store.set(K,st);draw();tick=setInterval(draw,500);};
+  let armed=false;
+  $("swstop").onclick=()=>{if(!armed){armed=true;$("swstop").textContent="Na pewno? Kliknij jeszcze raz";setTimeout(()=>{armed=false;$("swstop").textContent="■ Skończyłem";},4000);return;}
+    st.end=Date.now();store.set(K,st);draw();};
+  $("swreset").onclick=()=>{const box=$("pinbox");box.hidden=false;$("pin").value="";$("pinmsg").textContent="";$("pin").focus();
+    $("pincancel").onclick=()=>{box.hidden=true;};
+    $("pinok").onclick=async()=>{const v=$("pin").value.trim();let ok=false;
+      try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(M.id+":"+v));ok=Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")===RESET_HASH[M.id];}catch(e){}
+      if(ok){const h=store.get(HK)||[];h.push(Object.assign({},st,{answers:av}));store.set(HK,h);store.del(K);store.del(AK);location.reload();}else $("pinmsg").textContent="Zły kod. Kod ma tata.";};
+    $("pin").onkeydown=e=>{if(e.key==="Enter")$("pinok").click();};};
+  draw();if(st.start&&!st.end)tick=setInterval(draw,500);
+}
+function route(){
+  const h=location.hash.slice(1);const T=TESTS.find(t=>t.id===h);
+  window.scrollTo(0,0);
+  const M=(typeof MATERIALS!=="undefined"?MATERIALS:[]).find(m=>m.id===h);
+  if(M){clearInterval(window.__tick);showMaterial(M);return;}
+  if(T)runTest(T);else if(h==="plan-a2"&&typeof PLAN_HTML!=="undefined"){clearInterval(window.__tick);document.title="Plan nauki A2";$("app").innerHTML=PLAN_HTML;$("bar").hidden=true;}
+  else{clearInterval(window.__tick);hub();}
+}
+window.addEventListener("hashchange",()=>location.reload());
+route();
+})();
+
+</script>
+</body>
+</html>
