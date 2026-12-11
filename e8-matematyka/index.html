@@ -204,6 +204,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -1454,6 +1455,27 @@ const MATERIALS=[
 const PLAN_HTML="";
 const OPTU=(...a)=>a.map((t,k)=>({v:"ABCDEF"[k],t}));
 
+
+/* 2026-12-11: test z działu Liczby (zadania CKE), wydruk */
+MATERIALS.unshift({id:"e8-mat-test-liczby",subject:"E8M",added:"2026-12-11",kind:"test – sprawdzony",
+ grade:{o:"88%"},
+ title:"Test egzaminacyjny – dział Liczby (zadania CKE)",
+ sub:"Wydruk · 23 / 26 p. · zamknięte 17 / 20 · otwarte 6 / 6",
+ html:`<h2>Wynik: 23 / 26 punktów (88%)</h2>
+<p>Bardzo dobry test! Zadania otwarte <b>bez jednego błędu</b>, a z 20 zamkniętych dobrze 17. Potęgi, pierwiastki, notacja wykładnicza, NWD i NWW, reszta z dzielenia i ułamki idą Ci już pewnie.</p>
+<h2>Do poprawy (3 zadania)</h2>
+<ul>
+<li><b>Zad. 5 (pierwiastki) – B, C.</b> Druga część dobrze (∛(27/8) = 3/2). W pierwszej: 1 + 25/144 = <b>169</b>/144, a √169 = 13, więc wynik to 13/12 = <b>1 1/12</b>. Zawsze najpierw dodaj pod pierwiastkiem, dopiero potem pierwiastkuj.</li>
+<li><b>Zad. 6 (liczby trzycyfrowe) – B.</b> Największa liczba trzycyfrowa o sumie cyfr 6 to 600, a najmniejsza to <b>105</b> (nie 006 – liczba trzycyfrowa nie może zaczynać się od zera). 600 + 105 = <b>705</b>.</li>
+<li><b>Zad. 16 (oś A, B, C) – F, P.</b> Między 56 a 83 są 3 części, więc jedna część = 9. A = 47, C = 47 + 6 · 9 = <b>101</b> – liczba nieparzysta. B leży między 65 a 74, więc jest mniejsza od 74.</li>
+</ul>
+<h2>Zadania otwarte – 6 / 6</h2>
+<ul>
+<li><b>Czekolada:</b> 1 1/12 &gt; 1, więc podział niemożliwy ✓. Następnym razem dopisz obliczenie: 6/12 + 5/12 + 2/12 = 13/12.</li>
+<li><b>7/15:</b> 14/30 − 6/30 − 5/30 = 3/30 = 1/10 ✓.</li>
+<li><b>Liczba a:</b> a = 2√5 = √20, 16 &lt; 20 &lt; 25, więc 4 &lt; a &lt; 5 ✓ – wzorowo.</li>
+</ul>
+<div class="rule"><b>Pamiętaj:</b> na egzaminie wpisz godzinę startu i końca – trzeba wiedzieć, ile zostaje czasu na zadania otwarte.</div>`});
 
 /* pokazuj tylko grupy tego wątku */
 if(typeof ONLY==="undefined"){var ONLY=["E8M", "E8M_ZAPAS", "Matematyka"];}
