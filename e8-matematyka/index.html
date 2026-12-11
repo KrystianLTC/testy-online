@@ -208,6 +208,8 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -299,7 +301,7 @@ code{background:var(--paper);border:1px solid var(--line);border-radius:4px;padd
   <button class="primary" id="check" type="button">Zakończ i sprawdź</button>
 </div></div>
 <script>
-const RESET_HASH={"hist-r1-wlasny": "000f2dc0e69add62d64c865b5d3ea99d4de8477ac9818445c5219046f4e63d4d", "hist-ne-iiws-a": "d8d1851beb211a6b612587686fb705b4c4175c02e27a39d77fd59541b9421327", "a2-diag-1": "b9554d389c85122ff10cc91c664dd00b9150d47e7fc1eb433bbc5623cedc98d6", "a2-diag-2": "b14026b4e11a5ece677c4b5052931284040c0177887d3cbbb2ca82840591681d", "a2-diag-3": "7a0802a104df71cce42b0c1b2d6c8165bc37aace2fe06415d29d06496a923593", "inf-2025-szk-test": "4af449d35f0ec41e6de723cceaea8abf4a9a6c5e0f470c8c62143e91514fab3a", "inf-2024-szk-test": "6448833f6fb15729dde1616a0f021644e3ab26f0cf8b397ff1575900d0ffaed3", "inf-2025-zad1": "1b8d2f527424dcbf9cc4f6ea10acd8e554408885faf522ad35107c8c9a95a5b7", "a2-l1-cw": "b2b2c6257505d3f90fc5adfa3c8e3be2689ec2b7b0cd3ac6aeb9bc2c8b159cb6", "hist-r1-b": "7a749377bb0637e1c396da3200f67a8890cade42c57fd44b5ecb7822d40e9794", "inf-quiz-alg": "8015a03355e2c77c2a173d42d567ce37ab77d346832868cfcfea8854e86ebcf5", "inf-2022-zad4": "1534773768550977b1ed0dc9d9bfcecbe2f180b6d88fdb984d8ba448930c562a", "e8-ang-diag": "552af6762acbfebf7d07c3a6fd1d7d0a18b52fc1b88c256f12633c73c714cf9e", "e8-mat-diag": "f18d96ad2da1edc38e44fe707db898a7853ccde13d933b25e96fadc23c7340fa", "e8-pol-diag-1": "214cfdc3842dbf09e2a588a4542712ae79e83ccd50b99fac126653361417eb0a", "e8-pol-diag-2": "474839edef92ea452034f57cde996c40693f461321e9179816cadb07664b6655", "e8-mat-diag-cz": "c8fba5e80669aba2117483d6df91f2bd82b6b88fc5c686b1dc81ab5276f8b050", "hist-r1-c": "41c7275df1988cc22a7888a5e3b434eb2c308ebd244e1032bfcfb8b71b5acb31", "hist-r1-mapy": "70cb386ac085d2b9d5476cea374d567aa3dbf0fd823e379b8c9c0f3f4d884d97", "inf-cw-systemy": "bf0b8f846d8ac06cb361e2b601457fae1bbad99cbc6618757b6d8cdcccce665d", "hist-ne-iiws-b": "b23782039410bf0b55aeffc3a8be41aa704ade7f8f13ce90084fcbc6f4bd3cde", "inf-cw-systemy-2": "fa4ba249ba106350c8ff1ec592e4c7e2457447cfbd09adea2c7c3f0e92cfc1a5", "a2-l2-cw": "ca0dabccd35ae80a663ef2b928c08fea4135373a4aa82c79ceded496fc88bcb0", "inf-quiz-calc": "d93f6c34927f23edc1bb32930773fd67aca4362624e860d8dc7efe0fa1409d82", "inf-calc2-zad": "a54b73575a1e3c9a564cf38ccf1ad1daae4d26de6cca6b3b379a193913f6219a", "a2-dryl-weil": "3ee76866347b427c5fbd0ade835a74cdf9e64981bfeeac7194e0ac80a3b31073", "a2-l3-cw": "032ea5d6fa42d3ce16dac8bb136835e6e59cb194877137cf6da514b4523ed3a9", "inf-writer-zad": "7db4a91fd7e5e356a351479bdf00459eb9b08b2481fa3587f50979bd85460a90", "inf-impress-zad": "f536cbbd67f4922d7e4e6934d24d4d73940fde3959a40932c668558083472561", "e8-mat-liczby-powt": "9a46312b5d9229d0b93a87be810e8b7b221f37ab47abd50b82cf5d8b8aa17509"};
+const RESET_HASH={"hist-r1-wlasny": "000f2dc0e69add62d64c865b5d3ea99d4de8477ac9818445c5219046f4e63d4d", "hist-ne-iiws-a": "d8d1851beb211a6b612587686fb705b4c4175c02e27a39d77fd59541b9421327", "a2-diag-1": "b9554d389c85122ff10cc91c664dd00b9150d47e7fc1eb433bbc5623cedc98d6", "a2-diag-2": "b14026b4e11a5ece677c4b5052931284040c0177887d3cbbb2ca82840591681d", "a2-diag-3": "7a0802a104df71cce42b0c1b2d6c8165bc37aace2fe06415d29d06496a923593", "inf-2025-szk-test": "4af449d35f0ec41e6de723cceaea8abf4a9a6c5e0f470c8c62143e91514fab3a", "inf-2024-szk-test": "6448833f6fb15729dde1616a0f021644e3ab26f0cf8b397ff1575900d0ffaed3", "inf-2025-zad1": "1b8d2f527424dcbf9cc4f6ea10acd8e554408885faf522ad35107c8c9a95a5b7", "a2-l1-cw": "b2b2c6257505d3f90fc5adfa3c8e3be2689ec2b7b0cd3ac6aeb9bc2c8b159cb6", "hist-r1-b": "7a749377bb0637e1c396da3200f67a8890cade42c57fd44b5ecb7822d40e9794", "inf-quiz-alg": "8015a03355e2c77c2a173d42d567ce37ab77d346832868cfcfea8854e86ebcf5", "inf-2022-zad4": "1534773768550977b1ed0dc9d9bfcecbe2f180b6d88fdb984d8ba448930c562a", "e8-ang-diag": "552af6762acbfebf7d07c3a6fd1d7d0a18b52fc1b88c256f12633c73c714cf9e", "e8-mat-diag": "f18d96ad2da1edc38e44fe707db898a7853ccde13d933b25e96fadc23c7340fa", "e8-pol-diag-1": "214cfdc3842dbf09e2a588a4542712ae79e83ccd50b99fac126653361417eb0a", "e8-pol-diag-2": "474839edef92ea452034f57cde996c40693f461321e9179816cadb07664b6655", "e8-mat-diag-cz": "c8fba5e80669aba2117483d6df91f2bd82b6b88fc5c686b1dc81ab5276f8b050", "hist-r1-c": "41c7275df1988cc22a7888a5e3b434eb2c308ebd244e1032bfcfb8b71b5acb31", "hist-r1-mapy": "70cb386ac085d2b9d5476cea374d567aa3dbf0fd823e379b8c9c0f3f4d884d97", "inf-cw-systemy": "bf0b8f846d8ac06cb361e2b601457fae1bbad99cbc6618757b6d8cdcccce665d", "hist-ne-iiws-b": "b23782039410bf0b55aeffc3a8be41aa704ade7f8f13ce90084fcbc6f4bd3cde", "inf-cw-systemy-2": "fa4ba249ba106350c8ff1ec592e4c7e2457447cfbd09adea2c7c3f0e92cfc1a5", "a2-l2-cw": "ca0dabccd35ae80a663ef2b928c08fea4135373a4aa82c79ceded496fc88bcb0", "inf-quiz-calc": "d93f6c34927f23edc1bb32930773fd67aca4362624e860d8dc7efe0fa1409d82", "inf-calc2-zad": "a54b73575a1e3c9a564cf38ccf1ad1daae4d26de6cca6b3b379a193913f6219a", "a2-dryl-weil": "3ee76866347b427c5fbd0ade835a74cdf9e64981bfeeac7194e0ac80a3b31073", "a2-l3-cw": "032ea5d6fa42d3ce16dac8bb136835e6e59cb194877137cf6da514b4523ed3a9", "inf-writer-zad": "7db4a91fd7e5e356a351479bdf00459eb9b08b2481fa3587f50979bd85460a90", "inf-impress-zad": "f536cbbd67f4922d7e4e6934d24d4d73940fde3959a40932c668558083472561", "e8-mat-liczby-powt": "9a46312b5d9229d0b93a87be810e8b7b221f37ab47abd50b82cf5d8b8aa17509", "e8-mat-alg-test": "3858cdd3c629a2e4df161aa4063577918c7b1fde5921b91ab61e00e4b1466092"};
 
 /* Baza: tylko E8 matematyka (testy i materiały do 2026-12-01). Nowe rzeczy dopisuj w src/nowe_RRRR-MM-DD.js */
 const GROUPS=[
@@ -1887,6 +1889,584 @@ t.feedback=`<section class="fb" id="uwagi" aria-labelledby="uwagi-h">
 <li><b>Zad. 12 – 2 / 2.</b> (8 − (−4)) : 8 = 1,5; C = 8 + 3 · 1,5 = 12,5 ✓ – wzorowo, z dobrze zapisanym odejmowaniem liczby ujemnej.</li>
 </ul>
 </section>`;})(TESTS.find(t=>t.id==="e8-mat-liczby-powt"));
+
+/* 2026-12-11: dział Algebra – lekcja powtórzeniowa i test */
+MATERIALS.unshift({
+ "id": "e8-mat-alg-lekcja",
+ "subject": "E8M",
+ "added": "2026-12-11",
+ "kind": "lekcja",
+ "minutes": 30,
+ "title": "Algebra – lekcja powtórzeniowa (kalendarz, tydzień V–VIII)",
+ "sub": "Wyrażenia, nawiasy, równania, wzory, zadania tekstowe · przeczytaj przed testem",
+ "html": "<h2>Algebra – lekcja powtórzeniowa (kalendarz, tygodnie V–VIII)</h2>\n<p>Ta lekcja zbiera najważniejsze reguły z działu Algebra. Przeczytaj ją przed testem. Przykłady przepisz do zeszytu i sam policz – nie tylko przeczytaj.</p>\n\n<h3>1. Zapisywanie wyrażeń</h3>\n<table class=\"tbl\"><tr><th>Opis</th><th>Wyrażenie</th></tr>\n<tr><td>liczba o 3 większa od x</td><td>x + 3</td></tr><tr><td>liczba 3 razy większa od x</td><td>3x</td></tr>\n<tr><td>liczba 3 razy mniejsza od x</td><td>x : 3 = ⅓x</td></tr><tr><td>liczba o ⅕ (20%) większa od x</td><td>x + 0,2x = 1,2x</td></tr>\n<tr><td>liczba o ⅕ (20%) mniejsza od x</td><td>x − 0,2x = 0,8x</td></tr><tr><td>liczba dwucyfrowa: dziesiątki a, jedności b</td><td>10a + b</td></tr></table>\n<div class=\"rule\"><b>Uważaj:</b> „o 3 więcej” to <b>+ 3</b>, a „3 razy więcej” to <b>· 3</b>. W zadaniu z kilkoma grupami (np. piłki trzech kolorów) zapisz wyrażenie dla <b>każdej</b> grupy, a dopiero potem dodaj.</div>\n\n<h3>2. Wartość wyrażenia</h3>\n<p>Liczbę ujemną wstawiaj <b>zawsze w nawias</b>: dla x = −2 wyrażenie x² − 3x ma wartość (−2)² − 3 · (−2) = 4 + 6 = 10.</p>\n\n<h3>3. Nazywanie wyrażeń</h3>\n<p>Nazwę daje <b>ostatnie</b> działanie: a² − b² – <b>różnica kwadratów</b>; (a − b)² – <b>kwadrat różnicy</b>; (a + b)(a − b) – iloczyn sumy przez różnicę.</p>\n\n<h3>4. Porządkowanie i redukcja</h3>\n<p>Jednomian: najpierw liczby, potem litery w kolejności: 4a · (−3a²b) = 4 · (−3) · a · a² · b = <b>−12a³b</b>.</p>\n<p>Wyrazy podobne mają te same litery w tych samych potęgach. Podkreśl je <b>razem ze znakiem przed nimi</b>: <u>5x</u> − 2y <u>− 7x</u> + 4y + 1 = −2x + 2y + 1.</p>\n<div class=\"rule\"><b>Ostatni krok:</b> 2x − 3x = <b>−x</b>, a nie x; −3 · 4 = <b>−12</b>. Przy znakach zwolnij.</div>\n\n<h3>5. Nawiasy</h3>\n<p><b>Minus przed nawiasem</b> zmienia znak <b>każdego</b> wyrazu w nawiasie: 7x − (2x − 5) = 7x − 2x <b>+ 5</b> = 5x + 5.</p>\n<p><b>Mnożenie przez nawias:</b> −3(b − 4) = −3b <b>+ 12</b> (minus razy minus to plus).</p>\n<p><b>Mnożenie sum – każdy z każdym:</b> (x − 1)(4 − x) = 4x − x² − 4 + x = −x² + 5x − 4.</p>\n<div class=\"rule\"><b>Minus przed iloczynem nawiasów – najważniejsza zasada:</b> najpierw wymnóż nawiasy i wynik zapisz <b>w nawiasie</b>, dopiero potem opuść nawias i zmień wszystkie znaki.<br>\nx² − (x + 2)(x − 5) = x² − (x² − 3x − 10) = x² − x² + 3x + 10 = <b>3x + 10</b>.</div>\n\n<h3>6. Równania</h3>\n<p>Możesz: wykonywać działania i redukować po obu stronach, przenosić wyrazy na drugą stronę <b>ze zmianą znaku</b>, dzielić obie strony przez tę samą liczbę ≠ 0.</p>\n<p>2(x − 1) − (x + 3) = 4 → 2x − 2 − x − 3 = 4 → x − 5 = 4 → <b>x = 9</b>.</p>\n<p><b>Sprawdzenie:</b> L = 2 · (9 − 1) − (9 + 3) = 16 − 12 = 4, P = 4, L = P ✓. Zrób je zawsze, gdy masz czas – wyłapie błąd w znakach.</p>\n<p><b>Proporcja:</b> jeżeli a/b = c/d, to a · d = b · c. Przykład: (x + 2)/3 = (x − 1)/2 → 2(x + 2) = 3(x − 1) → 2x + 4 = 3x − 3 → <b>x = 7</b>.</p>\n<p><b>Liczba rozwiązań:</b> jeśli po uproszczeniu wychodzi np. 6 = 6 – równanie ma <b>nieskończenie wiele</b> rozwiązań; jeśli np. −1 = 6 – <b>nie ma</b> rozwiązań.</p>\n\n<h3>7. Przekształcanie wzorów</h3>\n<p>Traktuj szukaną literę jak x i „odwijaj” działania od końca: pole trójkąta P = a · h : 2 → 2P = a · h → <b>h = 2P/a</b>.</p>\n\n<h3>8. Zadania tekstowe – 4 kroki</h3>\n<ol><li><b>Oznacz</b> niewiadomą: x – cena zeszytu.</li><li><b>Zapisz</b> pozostałe wielkości przez x: x − 2 – cena długopisu (o 2 zł tańszy).</li>\n<li><b>Ułóż i rozwiąż</b> równanie: 4 zeszyty i 3 długopisy kosztują 36 zł → 4x + 3(x − 2) = 36 → 7x = 42 → x = 6.</li><li><b>Odpowiedz zdaniem</b> na pytanie z zadania – i sprawdź, czy odpowiadasz na to, o co pytają.</li></ol>\n<p>Po lekcji zrób test „Algebra – zadania egzaminacyjne” (na stronie). Zadania 16–18 rozwiąż na kartce.</p>"
+});
+TESTS.unshift({
+ "id": "e8-mat-alg-test",
+ "subject": "E8M",
+ "added": "2026-12-11",
+ "minutes": 60,
+ "requireOpen": false,
+ "title": "Algebra – zadania egzaminacyjne (po lekcji powtórzeniowej)",
+ "sub": "15 zadań zamkniętych na stronie + 3 otwarte na kartce · wyrażenia, nawiasy, równania, wzory, zadania tekstowe · 22 punkty",
+ "tasks": [
+  {
+   "num": 1,
+   "q": "Zadanie 1. Liczba o 1/5 mniejsza od x.",
+   "pre": "<figure><img src=\"img/alg01.jpg\" alt=\"Liczba o 1/5 mniejsza od x.\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "B"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "x − 1/5"
+    },
+    {
+     "v": "B",
+     "t": "0,8x"
+    },
+    {
+     "v": "C",
+     "t": "1,2x"
+    },
+    {
+     "v": "D",
+     "t": "x/5"
+    }
+   ],
+   "section": "Wyrażenia algebraiczne",
+   "sectionNote": "Zadania jak na egzaminie. Obliczenia rób na kartce, tutaj zaznaczaj odpowiedzi."
+  },
+  {
+   "num": 2,
+   "q": "Zadanie 2. Liczba dwucyfrowa: dziesiątki a, jedności o 3 większe.",
+   "pre": "<figure><img src=\"img/alg02.jpg\" alt=\"Liczba dwucyfrowa: dziesiątki a, jedności o 3 większe.\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "A"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "11a + 3"
+    },
+    {
+     "v": "B",
+     "t": "a(a + 3)"
+    },
+    {
+     "v": "C",
+     "t": "10a + 3"
+    },
+    {
+     "v": "D",
+     "t": "11a + 30"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "q": "Zadanie 3. Wartość (x² − 3x)/2 dla x = −3.",
+   "pre": "<figure><img src=\"img/alg03.jpg\" alt=\"Wartość (x² − 3x)/2 dla x = −3.\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "B"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "0"
+    },
+    {
+     "v": "B",
+     "t": "9"
+    },
+    {
+     "v": "C",
+     "t": "−9"
+    },
+    {
+     "v": "D",
+     "t": "18"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "q": "Zadanie 4. Nazwy wyrażeń – oceń prawdziwość zdań.",
+   "pre": "<figure><img src=\"img/alg04.jpg\" alt=\"Nazwy wyrażeń – oceń prawdziwość zdań.\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "options": [],
+   "rows": [
+    {
+     "label": "a² − b² to kwadrat różnicy liczb a i b.",
+     "answer": "F",
+     "options": [
+      {
+       "v": "P",
+       "t": "P – prawda"
+      },
+      {
+       "v": "F",
+       "t": "F – fałsz"
+      }
+     ]
+    },
+    {
+     "label": "(a + b)(a − b) to iloczyn sumy liczb a i b przez ich różnicę.",
+     "answer": "P",
+     "options": [
+      {
+       "v": "P",
+       "t": "P – prawda"
+      },
+      {
+       "v": "F",
+       "t": "F – fałsz"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "q": "Zadanie 5. Uporządkowany jednomian 3a² · (−2ab).",
+   "pre": "<figure><img src=\"img/alg05.jpg\" alt=\"Uporządkowany jednomian 3a² · (−2ab).\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "B"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "−6a²b"
+    },
+    {
+     "v": "B",
+     "t": "−6a³b"
+    },
+    {
+     "v": "C",
+     "t": "6a³b"
+    },
+    {
+     "v": "D",
+     "t": "−5a³b"
+    }
+   ],
+   "section": "Przekształcanie wyrażeń",
+   "sectionNote": "Pamiętaj: minus przed nawiasem zmienia znak każdego wyrazu."
+  },
+  {
+   "num": 6,
+   "q": "Zadanie 6. Redukcja 4x − 3y − 6x + y − 2.",
+   "pre": "<figure><img src=\"img/alg06.jpg\" alt=\"Redukcja 4x − 3y − 6x + y − 2.\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "C"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "2x − 2y − 2"
+    },
+    {
+     "v": "B",
+     "t": "−2x − 4y − 2"
+    },
+    {
+     "v": "C",
+     "t": "−2x − 2y − 2"
+    },
+    {
+     "v": "D",
+     "t": "−10x − 2y − 2"
+    }
+   ]
+  },
+  {
+   "num": 7,
+   "q": "Zadanie 7. Minus przed nawiasem – uzupełnij oba zdania.",
+   "pre": "<figure><img src=\"img/alg07.jpg\" alt=\"Minus przed nawiasem – uzupełnij oba zdania.\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "options": [],
+   "rows": [
+    {
+     "label": "5x − (3x − 4) jest równe",
+     "answer": "B",
+     "options": [
+      {
+       "v": "A",
+       "t": "2x − 4"
+      },
+      {
+       "v": "B",
+       "t": "2x + 4"
+      }
+     ]
+    },
+    {
+     "label": "−2(a − 3) + a jest równe",
+     "answer": "D",
+     "options": [
+      {
+       "v": "C",
+       "t": "−a − 6"
+      },
+      {
+       "v": "D",
+       "t": "−a + 6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": 8,
+   "q": "Zadanie 8. Iloczyn (x − 2)(3 − x).",
+   "pre": "<figure><img src=\"img/alg08.jpg\" alt=\"Iloczyn (x − 2)(3 − x).\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "A"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "−x² + 5x − 6"
+    },
+    {
+     "v": "B",
+     "t": "−x² + x − 6"
+    },
+    {
+     "v": "C",
+     "t": "x² − 5x + 6"
+    },
+    {
+     "v": "D",
+     "t": "−x² + 5x + 6"
+    }
+   ]
+  },
+  {
+   "num": 9,
+   "q": "Zadanie 9. Wyrażenie x² − (x − 1)(x + 4).",
+   "pre": "<figure><img src=\"img/alg09.jpg\" alt=\"Wyrażenie x² − (x − 1)(x + 4).\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "C"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "3x − 4"
+    },
+    {
+     "v": "B",
+     "t": "−3x − 4"
+    },
+    {
+     "v": "C",
+     "t": "−3x + 4"
+    },
+    {
+     "v": "D",
+     "t": "2x² + 3x − 4"
+    }
+   ]
+  },
+  {
+   "num": 10,
+   "q": "Zadanie 10. Rozwiązanie równania 3(x − 2) − (x + 4) = 2.",
+   "pre": "<figure><img src=\"img/alg10.jpg\" alt=\"Rozwiązanie równania 3(x − 2) − (x + 4) = 2.\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "C"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "2"
+    },
+    {
+     "v": "B",
+     "t": "4"
+    },
+    {
+     "v": "C",
+     "t": "6"
+    },
+    {
+     "v": "D",
+     "t": "−6"
+    }
+   ],
+   "section": "Równania i wzory",
+   "sectionNote": "Rozwiązuj na kartce, a wynik sprawdź, wstawiając go do równania."
+  },
+  {
+   "num": 11,
+   "q": "Zadanie 11. Rozwiązanie równania (x + 1)/4 = (2x − 1)/3.",
+   "pre": "<figure><img src=\"img/alg11.jpg\" alt=\"Rozwiązanie równania (x + 1)/4 = (2x − 1)/3.\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "A"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "1,4"
+    },
+    {
+     "v": "B",
+     "t": "−1,4"
+    },
+    {
+     "v": "C",
+     "t": "0,2"
+    },
+    {
+     "v": "D",
+     "t": "7"
+    }
+   ]
+  },
+  {
+   "num": 12,
+   "q": "Zadanie 12. Czy liczba jest rozwiązaniem? Oceń prawdziwość zdań.",
+   "pre": "<figure><img src=\"img/alg12.jpg\" alt=\"Czy liczba jest rozwiązaniem? Oceń prawdziwość zdań.\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "options": [],
+   "rows": [
+    {
+     "label": "−6 jest rozwiązaniem równania 4x + 5 = 2x − 7.",
+     "answer": "P",
+     "options": [
+      {
+       "v": "P",
+       "t": "P – prawda"
+      },
+      {
+       "v": "F",
+       "t": "F – fałsz"
+      }
+     ]
+    },
+    {
+     "label": "2 jest rozwiązaniem równania 3(x − 1) = 2x − 2.",
+     "answer": "F",
+     "options": [
+      {
+       "v": "P",
+       "t": "P – prawda"
+      },
+      {
+       "v": "F",
+       "t": "F – fałsz"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": 13,
+   "q": "Zadanie 13. Liczba rozwiązań – uzupełnij oba zdania.",
+   "pre": "<figure><img src=\"img/alg13.jpg\" alt=\"Liczba rozwiązań – uzupełnij oba zdania.\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "options": [],
+   "rows": [
+    {
+     "label": "Równanie 2(x + 3) = 2x + 6 ma",
+     "answer": "A",
+     "options": [
+      {
+       "v": "A",
+       "t": "nieskończenie wiele rozwiązań"
+      },
+      {
+       "v": "B",
+       "t": "dokładnie jedno rozwiązanie"
+      }
+     ]
+    },
+    {
+     "label": "Równanie 3x − 1 = 3(x + 2)",
+     "answer": "C",
+     "options": [
+      {
+       "v": "C",
+       "t": "nie ma rozwiązań"
+      },
+      {
+       "v": "D",
+       "t": "ma jedno rozwiązanie"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": 14,
+   "q": "Zadanie 14. Wyznaczanie a ze wzoru na pole trapezu.",
+   "pre": "<figure><img src=\"img/alg14.jpg\" alt=\"Wyznaczanie a ze wzoru na pole trapezu.\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "A"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "a = 2P/h − b"
+    },
+    {
+     "v": "B",
+     "t": "a = 2P − b/h"
+    },
+    {
+     "v": "C",
+     "t": "a = P/(2h) − b"
+    },
+    {
+     "v": "D",
+     "t": "a = 2P/h + b"
+    }
+   ]
+  },
+  {
+   "num": 15,
+   "q": "Zadanie 15. Liczba uczniów w klasie (x chłopców).",
+   "pre": "<figure><img src=\"img/alg15.jpg\" alt=\"Liczba uczniów w klasie (x chłopców).\" style=\"max-width:100%\"></figure>",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "A"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "1,5x + 3"
+    },
+    {
+     "v": "B",
+     "t": "2x + 3"
+    },
+    {
+     "v": "C",
+     "t": "0,5x + 3"
+    },
+    {
+     "v": "D",
+     "t": "1,5x − 3"
+    }
+   ]
+  },
+  {
+   "num": 16,
+   "q": "Zadanie 16 (otwarte, 0–2). Rozwiąż równanie (x − 3)(x + 2) − x(x − 4) = 9 i zrób sprawdzenie.",
+   "pre": "<figure><img src=\"img/alg16.jpg\" alt=\"Równanie (x − 3)(x + 2) − x(x − 4) = 9\" style=\"max-width:100%\"></figure>",
+   "section": "Zadania otwarte – na kartce",
+   "sectionNote": "<b>Zadania 16–18 rozwiąż na kartce</b> – z oznaczeniem niewiadomej, obliczeniami i odpowiedzią zdaniem. Tata wyśle mi zdjęcie i ocenię je jak egzaminator. Tutaj wpisz tylko swój wynik.",
+   "type": "open",
+   "parts": [
+    {
+     "label": "Twój wynik (pełne rozwiązanie na kartce)",
+     "max": 2,
+     "model": "x² + 2x − 3x − 6 − x² + 4x = 9 → 3x − 6 = 9 → 3x = 15 → x = 5. Sprawdzenie: L = 2 · 7 − 5 · 1 = 9 = P."
+    }
+   ]
+  },
+  {
+   "num": 17,
+   "q": "Zadanie 17 (otwarte, 0–2). Oblicz cenę 1 kg jabłek.",
+   "pre": "<figure><img src=\"img/alg17.jpg\" alt=\"Jabłka i gruszki za 21,60 zł\" style=\"max-width:100%\"></figure>",
+   "type": "open",
+   "parts": [
+    {
+     "label": "Twój wynik (pełne rozwiązanie na kartce)",
+     "max": 2,
+     "model": "x – cena 1 kg jabłek; 3x + 2(x + 1,80) = 21,60 → 5x + 3,60 = 21,60 → 5x = 18 → x = 3,60 zł."
+    }
+   ]
+  },
+  {
+   "num": 18,
+   "q": "Zadanie 18 (otwarte, 0–3). Oblicz długości boków trójkąta.",
+   "pre": "<figure><img src=\"img/alg18.jpg\" alt=\"Trójkąt o obwodzie 46 cm\" style=\"max-width:100%\"></figure>",
+   "type": "open",
+   "parts": [
+    {
+     "label": "Twój wynik (pełne rozwiązanie na kartce)",
+     "max": 3,
+     "model": "x + (x + 4) + 2x = 46 → 4x + 4 = 46 → 4x = 42 → x = 10,5. Boki: 10,5 cm, 14,5 cm, 21 cm."
+    }
+   ]
+  }
+ ]
+});
 
 /* pokazuj tylko grupy tego wątku */
 if(typeof ONLY==="undefined"){var ONLY=["E8M", "E8M_ZAPAS", "Matematyka"];}
