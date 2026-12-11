@@ -210,6 +210,8 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -301,7 +303,7 @@ code{background:var(--paper);border:1px solid var(--line);border-radius:4px;padd
   <button class="primary" id="check" type="button">Zakończ i sprawdź</button>
 </div></div>
 <script>
-const RESET_HASH={"hist-r1-wlasny": "000f2dc0e69add62d64c865b5d3ea99d4de8477ac9818445c5219046f4e63d4d", "hist-ne-iiws-a": "d8d1851beb211a6b612587686fb705b4c4175c02e27a39d77fd59541b9421327", "a2-diag-1": "b9554d389c85122ff10cc91c664dd00b9150d47e7fc1eb433bbc5623cedc98d6", "a2-diag-2": "b14026b4e11a5ece677c4b5052931284040c0177887d3cbbb2ca82840591681d", "a2-diag-3": "7a0802a104df71cce42b0c1b2d6c8165bc37aace2fe06415d29d06496a923593", "inf-2025-szk-test": "4af449d35f0ec41e6de723cceaea8abf4a9a6c5e0f470c8c62143e91514fab3a", "inf-2024-szk-test": "6448833f6fb15729dde1616a0f021644e3ab26f0cf8b397ff1575900d0ffaed3", "inf-2025-zad1": "1b8d2f527424dcbf9cc4f6ea10acd8e554408885faf522ad35107c8c9a95a5b7", "a2-l1-cw": "b2b2c6257505d3f90fc5adfa3c8e3be2689ec2b7b0cd3ac6aeb9bc2c8b159cb6", "hist-r1-b": "7a749377bb0637e1c396da3200f67a8890cade42c57fd44b5ecb7822d40e9794", "inf-quiz-alg": "8015a03355e2c77c2a173d42d567ce37ab77d346832868cfcfea8854e86ebcf5", "inf-2022-zad4": "1534773768550977b1ed0dc9d9bfcecbe2f180b6d88fdb984d8ba448930c562a", "e8-ang-diag": "552af6762acbfebf7d07c3a6fd1d7d0a18b52fc1b88c256f12633c73c714cf9e", "e8-mat-diag": "f18d96ad2da1edc38e44fe707db898a7853ccde13d933b25e96fadc23c7340fa", "e8-pol-diag-1": "214cfdc3842dbf09e2a588a4542712ae79e83ccd50b99fac126653361417eb0a", "e8-pol-diag-2": "474839edef92ea452034f57cde996c40693f461321e9179816cadb07664b6655", "e8-mat-diag-cz": "c8fba5e80669aba2117483d6df91f2bd82b6b88fc5c686b1dc81ab5276f8b050", "hist-r1-c": "41c7275df1988cc22a7888a5e3b434eb2c308ebd244e1032bfcfb8b71b5acb31", "hist-r1-mapy": "70cb386ac085d2b9d5476cea374d567aa3dbf0fd823e379b8c9c0f3f4d884d97", "inf-cw-systemy": "bf0b8f846d8ac06cb361e2b601457fae1bbad99cbc6618757b6d8cdcccce665d", "hist-ne-iiws-b": "b23782039410bf0b55aeffc3a8be41aa704ade7f8f13ce90084fcbc6f4bd3cde", "inf-cw-systemy-2": "fa4ba249ba106350c8ff1ec592e4c7e2457447cfbd09adea2c7c3f0e92cfc1a5", "a2-l2-cw": "ca0dabccd35ae80a663ef2b928c08fea4135373a4aa82c79ceded496fc88bcb0", "inf-quiz-calc": "d93f6c34927f23edc1bb32930773fd67aca4362624e860d8dc7efe0fa1409d82", "inf-calc2-zad": "a54b73575a1e3c9a564cf38ccf1ad1daae4d26de6cca6b3b379a193913f6219a", "a2-dryl-weil": "3ee76866347b427c5fbd0ade835a74cdf9e64981bfeeac7194e0ac80a3b31073", "a2-l3-cw": "032ea5d6fa42d3ce16dac8bb136835e6e59cb194877137cf6da514b4523ed3a9", "inf-writer-zad": "7db4a91fd7e5e356a351479bdf00459eb9b08b2481fa3587f50979bd85460a90", "inf-impress-zad": "f536cbbd67f4922d7e4e6934d24d4d73940fde3959a40932c668558083472561", "e8-mat-liczby-powt": "9a46312b5d9229d0b93a87be810e8b7b221f37ab47abd50b82cf5d8b8aa17509", "e8-mat-alg-test": "3858cdd3c629a2e4df161aa4063577918c7b1fde5921b91ab61e00e4b1466092"};
+const RESET_HASH={"hist-r1-wlasny": "000f2dc0e69add62d64c865b5d3ea99d4de8477ac9818445c5219046f4e63d4d", "hist-ne-iiws-a": "d8d1851beb211a6b612587686fb705b4c4175c02e27a39d77fd59541b9421327", "a2-diag-1": "b9554d389c85122ff10cc91c664dd00b9150d47e7fc1eb433bbc5623cedc98d6", "a2-diag-2": "b14026b4e11a5ece677c4b5052931284040c0177887d3cbbb2ca82840591681d", "a2-diag-3": "7a0802a104df71cce42b0c1b2d6c8165bc37aace2fe06415d29d06496a923593", "inf-2025-szk-test": "4af449d35f0ec41e6de723cceaea8abf4a9a6c5e0f470c8c62143e91514fab3a", "inf-2024-szk-test": "6448833f6fb15729dde1616a0f021644e3ab26f0cf8b397ff1575900d0ffaed3", "inf-2025-zad1": "1b8d2f527424dcbf9cc4f6ea10acd8e554408885faf522ad35107c8c9a95a5b7", "a2-l1-cw": "b2b2c6257505d3f90fc5adfa3c8e3be2689ec2b7b0cd3ac6aeb9bc2c8b159cb6", "hist-r1-b": "7a749377bb0637e1c396da3200f67a8890cade42c57fd44b5ecb7822d40e9794", "inf-quiz-alg": "8015a03355e2c77c2a173d42d567ce37ab77d346832868cfcfea8854e86ebcf5", "inf-2022-zad4": "1534773768550977b1ed0dc9d9bfcecbe2f180b6d88fdb984d8ba448930c562a", "e8-ang-diag": "552af6762acbfebf7d07c3a6fd1d7d0a18b52fc1b88c256f12633c73c714cf9e", "e8-mat-diag": "f18d96ad2da1edc38e44fe707db898a7853ccde13d933b25e96fadc23c7340fa", "e8-pol-diag-1": "214cfdc3842dbf09e2a588a4542712ae79e83ccd50b99fac126653361417eb0a", "e8-pol-diag-2": "474839edef92ea452034f57cde996c40693f461321e9179816cadb07664b6655", "e8-mat-diag-cz": "c8fba5e80669aba2117483d6df91f2bd82b6b88fc5c686b1dc81ab5276f8b050", "hist-r1-c": "41c7275df1988cc22a7888a5e3b434eb2c308ebd244e1032bfcfb8b71b5acb31", "hist-r1-mapy": "70cb386ac085d2b9d5476cea374d567aa3dbf0fd823e379b8c9c0f3f4d884d97", "inf-cw-systemy": "bf0b8f846d8ac06cb361e2b601457fae1bbad99cbc6618757b6d8cdcccce665d", "hist-ne-iiws-b": "b23782039410bf0b55aeffc3a8be41aa704ade7f8f13ce90084fcbc6f4bd3cde", "inf-cw-systemy-2": "fa4ba249ba106350c8ff1ec592e4c7e2457447cfbd09adea2c7c3f0e92cfc1a5", "a2-l2-cw": "ca0dabccd35ae80a663ef2b928c08fea4135373a4aa82c79ceded496fc88bcb0", "inf-quiz-calc": "d93f6c34927f23edc1bb32930773fd67aca4362624e860d8dc7efe0fa1409d82", "inf-calc2-zad": "a54b73575a1e3c9a564cf38ccf1ad1daae4d26de6cca6b3b379a193913f6219a", "a2-dryl-weil": "3ee76866347b427c5fbd0ade835a74cdf9e64981bfeeac7194e0ac80a3b31073", "a2-l3-cw": "032ea5d6fa42d3ce16dac8bb136835e6e59cb194877137cf6da514b4523ed3a9", "inf-writer-zad": "7db4a91fd7e5e356a351479bdf00459eb9b08b2481fa3587f50979bd85460a90", "inf-impress-zad": "f536cbbd67f4922d7e4e6934d24d4d73940fde3959a40932c668558083472561", "e8-mat-liczby-powt": "9a46312b5d9229d0b93a87be810e8b7b221f37ab47abd50b82cf5d8b8aa17509", "e8-mat-alg-test": "3858cdd3c629a2e4df161aa4063577918c7b1fde5921b91ab61e00e4b1466092", "e8-mat-kal-t5": "1ae22780ab85249968be4f6ae54513ceef1dfeebd45bf750cc117af5c5e9c289"};
 
 /* Baza: tylko E8 matematyka (testy i materiały do 2026-12-01). Nowe rzeczy dopisuj w src/nowe_RRRR-MM-DD.js */
 const GROUPS=[
@@ -1899,7 +1901,7 @@ MATERIALS.unshift({
  "minutes": 30,
  "title": "Algebra – lekcja powtórzeniowa (kalendarz, tydzień V–VIII)",
  "sub": "Wyrażenia, nawiasy, równania, wzory, zadania tekstowe · przeczytaj przed testem",
- "html": "<h2>Algebra – lekcja powtórzeniowa (kalendarz, tygodnie V–VIII)</h2>\n<p>Ta lekcja zbiera najważniejsze reguły z działu Algebra. Przeczytaj ją przed testem. Przykłady przepisz do zeszytu i sam policz – nie tylko przeczytaj.</p>\n\n<h3>1. Zapisywanie wyrażeń</h3>\n<table class=\"tbl\"><tr><th>Opis</th><th>Wyrażenie</th></tr>\n<tr><td>liczba o 3 większa od x</td><td>x + 3</td></tr><tr><td>liczba 3 razy większa od x</td><td>3x</td></tr>\n<tr><td>liczba 3 razy mniejsza od x</td><td>x : 3 = ⅓x</td></tr><tr><td>liczba o ⅕ (20%) większa od x</td><td>x + 0,2x = 1,2x</td></tr>\n<tr><td>liczba o ⅕ (20%) mniejsza od x</td><td>x − 0,2x = 0,8x</td></tr><tr><td>liczba dwucyfrowa: dziesiątki a, jedności b</td><td>10a + b</td></tr></table>\n<div class=\"rule\"><b>Uważaj:</b> „o 3 więcej” to <b>+ 3</b>, a „3 razy więcej” to <b>· 3</b>. W zadaniu z kilkoma grupami (np. piłki trzech kolorów) zapisz wyrażenie dla <b>każdej</b> grupy, a dopiero potem dodaj.</div>\n\n<h3>2. Wartość wyrażenia</h3>\n<p>Liczbę ujemną wstawiaj <b>zawsze w nawias</b>: dla x = −2 wyrażenie x² − 3x ma wartość (−2)² − 3 · (−2) = 4 + 6 = 10.</p>\n\n<h3>3. Nazywanie wyrażeń</h3>\n<p>Nazwę daje <b>ostatnie</b> działanie: a² − b² – <b>różnica kwadratów</b>; (a − b)² – <b>kwadrat różnicy</b>; (a + b)(a − b) – iloczyn sumy przez różnicę.</p>\n\n<h3>4. Porządkowanie i redukcja</h3>\n<p>Jednomian: najpierw liczby, potem litery w kolejności: 4a · (−3a²b) = 4 · (−3) · a · a² · b = <b>−12a³b</b>.</p>\n<p>Wyrazy podobne mają te same litery w tych samych potęgach. Podkreśl je <b>razem ze znakiem przed nimi</b>: <u>5x</u> − 2y <u>− 7x</u> + 4y + 1 = −2x + 2y + 1.</p>\n<div class=\"rule\"><b>Ostatni krok:</b> 2x − 3x = <b>−x</b>, a nie x; −3 · 4 = <b>−12</b>. Przy znakach zwolnij.</div>\n\n<h3>5. Nawiasy</h3>\n<p><b>Minus przed nawiasem</b> zmienia znak <b>każdego</b> wyrazu w nawiasie: 7x − (2x − 5) = 7x − 2x <b>+ 5</b> = 5x + 5.</p>\n<p><b>Mnożenie przez nawias:</b> −3(b − 4) = −3b <b>+ 12</b> (minus razy minus to plus).</p>\n<p><b>Mnożenie sum – każdy z każdym:</b> (x − 1)(4 − x) = 4x − x² − 4 + x = −x² + 5x − 4.</p>\n<div class=\"rule\"><b>Minus przed iloczynem nawiasów – najważniejsza zasada:</b> najpierw wymnóż nawiasy i wynik zapisz <b>w nawiasie</b>, dopiero potem opuść nawias i zmień wszystkie znaki.<br>\nx² − (x + 2)(x − 5) = x² − (x² − 3x − 10) = x² − x² + 3x + 10 = <b>3x + 10</b>.</div>\n\n<h3>6. Równania</h3>\n<p>Możesz: wykonywać działania i redukować po obu stronach, przenosić wyrazy na drugą stronę <b>ze zmianą znaku</b>, dzielić obie strony przez tę samą liczbę ≠ 0.</p>\n<p>2(x − 1) − (x + 3) = 4 → 2x − 2 − x − 3 = 4 → x − 5 = 4 → <b>x = 9</b>.</p>\n<p><b>Sprawdzenie:</b> L = 2 · (9 − 1) − (9 + 3) = 16 − 12 = 4, P = 4, L = P ✓. Zrób je zawsze, gdy masz czas – wyłapie błąd w znakach.</p>\n<p><b>Proporcja:</b> jeżeli a/b = c/d, to a · d = b · c. Przykład: (x + 2)/3 = (x − 1)/2 → 2(x + 2) = 3(x − 1) → 2x + 4 = 3x − 3 → <b>x = 7</b>.</p>\n<p><b>Liczba rozwiązań:</b> jeśli po uproszczeniu wychodzi np. 6 = 6 – równanie ma <b>nieskończenie wiele</b> rozwiązań; jeśli np. −1 = 6 – <b>nie ma</b> rozwiązań.</p>\n\n<h3>7. Przekształcanie wzorów</h3>\n<p>Traktuj szukaną literę jak x i „odwijaj” działania od końca: pole trójkąta P = a · h : 2 → 2P = a · h → <b>h = 2P/a</b>.</p>\n\n<h3>8. Zadania tekstowe – 4 kroki</h3>\n<ol><li><b>Oznacz</b> niewiadomą: x – cena zeszytu.</li><li><b>Zapisz</b> pozostałe wielkości przez x: x − 2 – cena długopisu (o 2 zł tańszy).</li>\n<li><b>Ułóż i rozwiąż</b> równanie: 4 zeszyty i 3 długopisy kosztują 36 zł → 4x + 3(x − 2) = 36 → 7x = 42 → x = 6.</li><li><b>Odpowiedz zdaniem</b> na pytanie z zadania – i sprawdź, czy odpowiadasz na to, o co pytają.</li></ol>\n<p>Po lekcji zrób test „Algebra – zadania egzaminacyjne” (na stronie). Zadania 16–18 rozwiąż na kartce.</p>"
+ "html": "<h2>Algebra – lekcja powtórzeniowa (kalendarz, tygodnie V–VIII)</h2>\n<p>Ta lekcja zbiera najważniejsze reguły z działu Algebra. Przeczytaj ją przed testem. Przykłady przepisz do zeszytu i sam policz – nie tylko przeczytaj.</p>\n\n<h3>1. Zapisywanie wyrażeń</h3>\n<table class=\"tbl\"><tr><th>Opis</th><th>Wyrażenie</th></tr>\n<tr><td>liczba o 3 większa od x</td><td>x + 3</td></tr><tr><td>liczba 3 razy większa od x</td><td>3x</td></tr>\n<tr><td>liczba 3 razy mniejsza od x</td><td>x : 3 = ⅓x</td></tr><tr><td>liczba o ⅕ (20%) większa od x</td><td>x + 0,2x = 1,2x</td></tr>\n<tr><td>liczba o ⅕ (20%) mniejsza od x</td><td>x − 0,2x = 0,8x</td></tr><tr><td>liczba dwucyfrowa: dziesiątki a, jedności b</td><td>10a + b</td></tr></table>\n<div class=\"rule\"><b>Uważaj:</b> „o 3 więcej” to <b>+ 3</b>, a „3 razy więcej” to <b>· 3</b>. W zadaniu z kilkoma grupami (np. piłki trzech kolorów) zapisz wyrażenie dla <b>każdej</b> grupy, a dopiero potem dodaj.</div>\n\n<h3>2. Wartość wyrażenia</h3>\n<p>Liczbę ujemną wstawiaj <b>zawsze w nawias</b>: dla x = −2 wyrażenie x² − 3x ma wartość (−2)² − 3 · (−2) = 4 + 6 = 10.</p>\n\n<h3>3. Nazywanie wyrażeń</h3>\n<p>Nazwę daje <b>ostatnie</b> działanie: a² − b² – <b>różnica kwadratów</b>; (a − b)² – <b>kwadrat różnicy</b>; (a + b)(a − b) – iloczyn sumy przez różnicę.</p>\n\n<h3>4. Porządkowanie i redukcja</h3>\n<p>Jednomian: najpierw liczby, potem litery w kolejności: 4a · (−3a²b) = 4 · (−3) · a · a² · b = <b>−12a³b</b>.</p>\n<p>Wyrazy podobne mają te same litery w tych samych potęgach. Podkreśl je <b>razem ze znakiem przed nimi</b>: <u>5x</u> − 2y <u>− 7x</u> + 4y + 1 = −2x + 2y + 1.</p>\n<div class=\"rule\"><b>Ostatni krok:</b> 2x − 3x = <b>−x</b>, a nie x; −3 · 4 = <b>−12</b>. Przy znakach zwolnij.</div>\n\n<h3>5. Nawiasy</h3>\n<p><b>Minus przed nawiasem</b> zmienia znak <b>każdego</b> wyrazu w nawiasie: 7x − (2x − 5) = 7x − 2x <b>+ 5</b> = 5x + 5.</p>\n<p><b>Mnożenie przez nawias:</b> −3(b − 4) = −3b <b>+ 12</b> (minus razy minus to plus).</p>\n<p><b>Mnożenie sum – każdy z każdym:</b> (x − 1)(4 − x) = 4x − x² − 4 + x = −x² + 5x − 4.</p>\n<div class=\"rule\"><b>Minus przed iloczynem nawiasów – najważniejsza zasada:</b> najpierw wymnóż nawiasy i wynik zapisz <b>w nawiasie</b>, dopiero potem opuść nawias i zmień wszystkie znaki.<br>\nx² − (x + 2)(x − 5) = x² − (x² − 3x − 10) = x² − x² + 3x + 10 = <b>3x + 10</b>.</div>\n\n<h3>6. Równania</h3>\n<p>Możesz: wykonywać działania i redukować po obu stronach, przenosić wyrazy na drugą stronę <b>ze zmianą znaku</b>, dzielić obie strony przez tę samą liczbę ≠ 0.</p>\n<p>2(x − 1) − (x + 3) = 4 → 2x − 2 − x − 3 = 4 → x − 5 = 4 → <b>x = 9</b>.</p>\n<p><b>Sprawdzenie:</b> L = 2 · (9 − 1) − (9 + 3) = 16 − 12 = 4, P = 4, L = P ✓. Zrób je zawsze, gdy masz czas – wyłapie błąd w znakach.</p>\n<p><b>Proporcja:</b> jeżeli a/b = c/d, to a · d = b · c. Przykład: (x + 2)/3 = (x − 1)/2 → 2(x + 2) = 3(x − 1) → 2x + 4 = 3x − 3 → <b>x = 7</b>.</p>\n<p><b>Liczba rozwiązań:</b> jeśli po uproszczeniu wychodzi np. 6 = 6 – równanie ma <b>nieskończenie wiele</b> rozwiązań; jeśli np. −1 = 6 – <b>nie ma</b> rozwiązań.</p>\n\n<h3>7. Przekształcanie wzorów</h3>\n<p>Traktuj szukaną literę jak x i „odwijaj” działania od końca: pole trójkąta P = a · h : 2 → 2P = a · h → <b>h = 2P/a</b>.</p>\n\n<h3>8. Zadania tekstowe – 4 kroki</h3>\n<ol><li><b>Oznacz</b> niewiadomą: x – cena zeszytu.</li><li><b>Zapisz</b> pozostałe wielkości przez x: x − 2 – cena długopisu (o 2 zł tańszy).</li>\n<li><b>Ułóż i rozwiąż</b> równanie: 4 zeszyty i 3 długopisy kosztują 36 zł → 4x + 3(x − 2) = 36 → 7x = 42 → x = 6.</li><li><b>Odpowiedz zdaniem</b> na pytanie z zadania – i sprawdź, czy odpowiadasz na to, o co pytają.</li></ol>\n<p>Po lekcji rozwiąż zadania z kalendarza – tydzień po tygodniu (na stronie: „Kalendarz – tydzień V” itd.). Test z zadaniami egzaminacyjnymi pojawi się, gdy skończysz cały dział.</p>"
 });
 TESTS.unshift({
  "id": "e8-mat-alg-test",
@@ -2462,6 +2464,455 @@ TESTS.unshift({
      "label": "Twój wynik (pełne rozwiązanie na kartce)",
      "max": 3,
      "model": "x + (x + 4) + 2x = 46 → 4x + 4 = 46 → 4x = 42 → x = 10,5. Boki: 10,5 cm, 14,5 cm, 21 cm."
+    }
+   ]
+  }
+ ]
+});
+
+
+/* 2026-12-11: ukryty test egzaminacyjny z algebry (do czasu skończenia kalendarza) + kalendarz tydzień V */
+(t=>{if(t)t.subject="E8M_ZAPAS";})(TESTS.find(t=>t.id==="e8-mat-alg-test"));
+TESTS.unshift({
+ "id": "e8-mat-kal-t5",
+ "subject": "E8M",
+ "added": "2026-12-11",
+ "minutes": 90,
+ "requireOpen": false,
+ "title": "Kalendarz – tydzień V: Wyrażenia algebraiczne",
+ "sub": "Zadania z kalendarza (s. 37–39) na stronie · zamknięte zaznaczasz tutaj, otwarte na kartce · zrób w jednym podejściu (zegar: 90 minut)",
+ "tasks": [
+  {
+   "num": 1,
+   "q": "Poniedziałek, zad. 1. Obwód dziesięciokąta.",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "C"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "7(k + m)"
+    },
+    {
+     "v": "B",
+     "t": "7k + m"
+    },
+    {
+     "v": "C",
+     "t": "7k + 3m"
+    },
+    {
+     "v": "D",
+     "t": "7k + 10m"
+    }
+   ],
+   "section": "Poniedziałek",
+   "sectionNote": "<figure><img src=\"img/k5_pon.jpg\" alt=\"Kalendarz, tydzień V, poniedziałek\" style=\"max-width:100%;border:1px solid #ccc;border-radius:6px\"></figure><p>Zadania są na obrazku powyżej. Zamknięte zaznacz tutaj, otwarte rozwiąż na kartce (numer dnia i zadania!) – tata wyśle zdjęcie.</p>"
+  },
+  {
+   "num": 2,
+   "q": "Poniedziałek, zad. 2. Ile zapłacił Wojtek po rabacie?",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "B"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "0,9 · 5a + 3b"
+    },
+    {
+     "v": "B",
+     "t": "0,9(3b + 5a)"
+    },
+    {
+     "v": "C",
+     "t": "0,1(5a + 3b)"
+    },
+    {
+     "v": "D",
+     "t": "5a + 3b − 0,1"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "q": "Poniedziałek, zad. 3. Kasza w pudełkach – TAK czy NIE?",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "options": [],
+   "rows": [
+    {
+     "label": "I. Razem użyto d + m pudełek.",
+     "answer": "T",
+     "options": [
+      {
+       "v": "T",
+       "t": "TAK"
+      },
+      {
+       "v": "N",
+       "t": "NIE"
+      }
+     ]
+    },
+    {
+     "label": "II. Małych pudełek użyto 3 razy więcej niż dużych.",
+     "answer": "N",
+     "options": [
+      {
+       "v": "T",
+       "t": "TAK"
+      },
+      {
+       "v": "N",
+       "t": "NIE"
+      }
+     ]
+    },
+    {
+     "label": "III. Prawdziwa jest równość d = 3m.",
+     "answer": "N",
+     "options": [
+      {
+       "v": "T",
+       "t": "TAK"
+      },
+      {
+       "v": "N",
+       "t": "NIE"
+      }
+     ]
+    },
+    {
+     "label": "IV. Kasza zmieściłaby się w 3d + m małych pudełkach.",
+     "answer": "T",
+     "options": [
+      {
+       "v": "T",
+       "t": "TAK"
+      },
+      {
+       "v": "N",
+       "t": "NIE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "q": "Poniedziałek, zad. 4 (na kartce). Zapisz wyrażenia a)–d).",
+   "type": "open",
+   "parts": [
+    {
+     "label": "Twój wynik (rozwiązanie na kartce)",
+     "max": 2,
+     "model": "a) a(b + 2); b) xy − 3; c) p² + r²; d) 5(u − v)²."
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "q": "Wtorek, zad. 1. Pole prostokąta o bokach a i 3a − 1.",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "B"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "4a − 1"
+    },
+    {
+     "v": "B",
+     "t": "3a² − a"
+    },
+    {
+     "v": "C",
+     "t": "3a² − 1"
+    },
+    {
+     "v": "D",
+     "t": "2a"
+    }
+   ],
+   "section": "Wtorek",
+   "sectionNote": "<figure><img src=\"img/k5_wt.jpg\" alt=\"Kalendarz, tydzień V, wtorek\" style=\"max-width:100%;border:1px solid #ccc;border-radius:6px\"></figure><p>Zadania są na obrazku powyżej. Zamknięte zaznacz tutaj, otwarte rozwiąż na kartce (numer dnia i zadania!) – tata wyśle zdjęcie.</p>"
+  },
+  {
+   "num": 6,
+   "q": "Wtorek, zad. 2. Którym wyrażeniem NIE można przedstawić pola wielokąta?",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "D"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "(x + a)x + a²"
+    },
+    {
+     "v": "B",
+     "t": "(x + a)² − ax"
+    },
+    {
+     "v": "C",
+     "t": "a(x + a) + x²"
+    },
+    {
+     "v": "D",
+     "t": "(x + a)(x − a) + ax"
+    }
+   ]
+  },
+  {
+   "num": 7,
+   "q": "Wtorek, zad. 3. Które wyrażenie ma największą wartość dla m = −3?",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "B"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "2m + 5"
+    },
+    {
+     "v": "B",
+     "t": "−3m − 2"
+    },
+    {
+     "v": "C",
+     "t": "3 − m"
+    },
+    {
+     "v": "D",
+     "t": "4 + 5m"
+    }
+   ]
+  },
+  {
+   "num": 8,
+   "q": "Środa, zad. 1. Najmniejsza wartość dla x = −2.",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "C"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "(x/2)²"
+    },
+    {
+     "v": "B",
+     "t": "x²/2"
+    },
+    {
+     "v": "C",
+     "t": "2/x²"
+    },
+    {
+     "v": "D",
+     "t": "(2/x)²"
+    }
+   ],
+   "section": "Środa",
+   "sectionNote": "<figure><img src=\"img/k5_sr.jpg\" alt=\"Kalendarz, tydzień V, środa\" style=\"max-width:100%;border:1px solid #ccc;border-radius:6px\"></figure><p>Zadania są na obrazku powyżej. Zamknięte zaznacz tutaj, otwarte rozwiąż na kartce (numer dnia i zadania!) – tata wyśle zdjęcie.</p>"
+  },
+  {
+   "num": 9,
+   "q": "Środa, zad. 2. Który klient zapłacił najwięcej?",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "D"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "Anatol"
+    },
+    {
+     "v": "B",
+     "t": "Bronisław"
+    },
+    {
+     "v": "C",
+     "t": "Celina"
+    },
+    {
+     "v": "D",
+     "t": "Danuta"
+    }
+   ]
+  },
+  {
+   "num": 10,
+   "q": "Środa, zad. 3. Pole trójkąta ze wzoru Herona (a = 3, b = 6, c = 7).",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "rows": [
+    {
+     "label": "",
+     "answer": "A"
+    }
+   ],
+   "options": [
+    {
+     "v": "A",
+     "t": "4√5"
+    },
+    {
+     "v": "B",
+     "t": "12√130"
+    },
+    {
+     "v": "C",
+     "t": "√10"
+    },
+    {
+     "v": "D",
+     "t": "80"
+    }
+   ]
+  },
+  {
+   "num": 11,
+   "q": "Czwartek, zad. 1. Bramy z klocków – uzupełnij oba zdania.",
+   "type": "choice",
+   "mode": "all",
+   "max": 1,
+   "options": [],
+   "section": "Czwartek",
+   "sectionNote": "<figure><img src=\"img/k5_czw.jpg\" alt=\"Kalendarz, tydzień V, czwartek\" style=\"max-width:100%;border:1px solid #ccc;border-radius:6px\"></figure><p>Zadania są na obrazku powyżej. Zamknięte zaznacz tutaj, otwarte rozwiąż na kartce (numer dnia i zadania!) – tata wyśle zdjęcie.</p>",
+   "rows": [
+    {
+     "label": "Brama o wysokości 50 cm – liczba klocków",
+     "answer": "B",
+     "options": [
+      {
+       "v": "A",
+       "t": "51"
+      },
+      {
+       "v": "B",
+       "t": "99"
+      }
+     ]
+    },
+    {
+     "label": "Brama o wysokości n cm – liczba klocków",
+     "answer": "C",
+     "options": [
+      {
+       "v": "C",
+       "t": "2n − 1"
+      },
+      {
+       "v": "D",
+       "t": "n + 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": 12,
+   "q": "Czwartek, zad. 2 (na kartce). Zapisz wyrażenia a) i b).",
+   "type": "open",
+   "parts": [
+    {
+     "label": "Twój wynik (rozwiązanie na kartce)",
+     "max": 1,
+     "model": "a) 155 + x; b) 120 : s (czyli 120/s)."
+    }
+   ]
+  },
+  {
+   "num": 13,
+   "q": "Piątek, zad. 1 (na kartce). Wiek sosny o obwodzie 40 cm.",
+   "type": "open",
+   "parts": [
+    {
+     "label": "Twój wynik (rozwiązanie na kartce)",
+     "max": 1,
+     "model": "2 · 40 : 5 = 16 lat."
+    }
+   ],
+   "section": "Piątek",
+   "sectionNote": "<figure><img src=\"img/k5_pt.jpg\" alt=\"Kalendarz, tydzień V, piątek\" style=\"max-width:100%;border:1px solid #ccc;border-radius:6px\"></figure><p>Wszystkie zadania z piątku rozwiąż na kartce. Tutaj wpisz tylko krótkie wyniki.</p>"
+  },
+  {
+   "num": 14,
+   "q": "Piątek, zad. 2 (na kartce). Pola czterech figur przez p i k.",
+   "type": "open",
+   "parts": [
+    {
+     "label": "Twój wynik (rozwiązanie na kartce)",
+     "max": 2,
+     "model": "4k; 3k + p; 4k + ½p; 12k − 3p."
+    }
+   ]
+  },
+  {
+   "num": 15,
+   "q": "Piątek, zad. 3 (na kartce). Zapisz wyrażenia a)–c).",
+   "type": "open",
+   "parts": [
+    {
+     "label": "Twój wynik (rozwiązanie na kartce)",
+     "max": 2,
+     "model": "a) 100x; b) 3p + 1; c) 500 : a + 100 (ml)."
+    }
+   ]
+  },
+  {
+   "num": 16,
+   "q": "Piątek, zad. 4 (na kartce). Uzupełnij tabelę (pączki).",
+   "type": "open",
+   "parts": [
+    {
+     "label": "Twój wynik (rozwiązanie na kartce)",
+     "max": 2,
+     "model": "0,5 kg | 0,25 l | 4 jajka | 15 pączków; 2 kg | 1 l | 16 jajek | 60; m kg | 0,5m l | 8m | 30m; p/30 kg | p/60 l | 4p/15 | p; j/8 kg | j/16 l | j | 15j/4."
     }
    ]
   }
