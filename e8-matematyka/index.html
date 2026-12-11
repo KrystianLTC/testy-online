@@ -207,6 +207,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -1870,6 +1871,22 @@ TESTS.unshift({
   }
  ]
 });
+
+/* 2026-12-11: ocena powtórki z działu Liczby (podejście 2) */
+(t=>{if(!t)return;
+t.grade={o:"93%",pct:93,pts:"13/14"};
+t.feedback=`<section class="fb" id="uwagi" aria-labelledby="uwagi-h">
+<h2 id="uwagi-h">Uwagi do powtórki (11 grudnia)</h2>
+<div class="big"><div><b>93%</b><span>wynik (13 / 14 p.)</span></div><div><b>9 / 10</b><span>zamknięte</span></div><div><b>4 / 4</b><span>otwarte (kartka)</span></div><div><b>5 / 10</b><span>pierwsze podejście</span></div></div>
+<p>Po poprawie <b>pierwiastki z sumy i liczby o danej sumie cyfr masz już bez błędu</b> – to dokładnie te typy zadań, które były źle w teście. Brawo! Pamiętaj tylko, że za pierwszym razem było 5 / 10 – na egzaminie jest jedno podejście, więc licz spokojnie od razu.</p>
+<h3>Jeden błąd – zad. 9 (oś liczbowa): F, P</h3>
+<p>Między 24 a 39 są 3 części: 15 : 3 = <b>5</b>. A = 24 − 5 = 19, C = 19 + 6 · 5 = <b>49</b> – liczba <b>nieparzysta</b>, więc pierwsze zdanie to <b>F</b>. Drugie (B &lt; 34) – P, dobrze.</p>
+<h3>Zadania otwarte – 4 / 4</h3>
+<ul>
+<li><b>Zad. 11 – 2 / 2.</b> 3/2 + 3/2 = 3 – liczba całkowita ✓. Na egzaminie dopisz jeszcze krok, skąd 3/2: √(2 1/4) = √(9/4) = 3/2 oraz ∛(3 3/8) = ∛(27/8) = 3/2.</li>
+<li><b>Zad. 12 – 2 / 2.</b> (8 − (−4)) : 8 = 1,5; C = 8 + 3 · 1,5 = 12,5 ✓ – wzorowo, z dobrze zapisanym odejmowaniem liczby ujemnej.</li>
+</ul>
+</section>`;})(TESTS.find(t=>t.id==="e8-mat-liczby-powt"));
 
 /* pokazuj tylko grupy tego wątku */
 if(typeof ONLY==="undefined"){var ONLY=["E8M", "E8M_ZAPAS", "Matematyka"];}
