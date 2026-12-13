@@ -289,6 +289,11 @@ code{background:var(--paper);border:1px solid var(--line);border-radius:4px;padd
 .grade.pct{font-size:1.5rem}
 .grade.wait{font-size:1rem;color:#b07a10;border-color:#d8a23a}
 @media (max-width:520px){.card.isdone{padding-right:92px}.grade{min-width:66px;font-size:1.8rem}}
+
+.arch{margin-top:6px;border:1px dashed var(--line);border-radius:10px;background:var(--paper)}
+.arch>summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--muted)}
+.arch>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.arch .cards{padding:0 10px 10px}
 </style>
 </head>
 <body>
@@ -2919,8 +2924,10 @@ function hub(){
     const fresh=list.filter(t=>!t.grade&&!store.get(SKEY(t.id))&&!store.get(TKEY(t.id))).length;
     h+=`<details class="grp${g.cert?" cert":""}" data-key="${g.key}"${opened[g.key]?" open":""}><summary><span class="gname">${esc(g.label)}</span>
       <span class="gmeta">${fresh?`<span class="new">${fresh} do zrobienia</span>`:""}<span class="gcount">${list.length} ${list.length===1?"test":(list.length<5?"testy":"testów")}${mats.length?` + ${mats.length} do pobrania`:""}</span><span class="chev" aria-hidden="true">▾</span></span></summary>
-      ${g.desc?`<p class="gdesc">${g.desc}</p>`:""}<div class="cards">${mats.map(m=>`<a class="card mat${m.grade?" isdone":""}" href="#${m.id}">${m.grade?`<span class="grade${"123".includes(m.grade.o[0])?" low":""}"><small>ocena</small>${esc(m.grade.o)}</span>`:""}<div class="ctop"><span class="new mat${m.kind==="lekcja"?" lesson":""}">${m.kind||"zadanie do pobrania"}</span><span class="date">${fmtDate(m.added)}</span></div><b>${esc(m.title)}</b><span class="csub">${esc(m.sub)}</span></a>`).join("")}${g.plan?`<a class="card plan" href="#${g.plan}"><b>📋 Plan nauki do A2</b><span class="csub">Diagnoza, priorytety i fazy nauki do 31 marca 2027</span></a>`:""}`;
-    list.forEach(t=>{
+      ${g.desc?`<p class="gdesc">${g.desc}</p>`:""}<div class="cards">`;
+    const items=[];
+    mats.forEach((m,ix)=>items.push({d:m.added,k:1,ix,h:`<a class="card mat${m.grade?" isdone":""}" href="#${m.id}">${m.grade?`<span class="grade${"123".includes(m.grade.o[0])?" low":""}"><small>ocena</small>${esc(m.grade.o)}</span>`:""}<div class="ctop"><span class="new mat${m.kind==="lekcja"?" lesson":""}">${m.kind||"zadanie do pobrania"}</span><span class="date">${fmtDate(m.added)}</span></div><b>${esc(m.title)}</b><span class="csub">${esc(m.sub)}</span></a>`}));
+    list.forEach((t,ix)=>{
       const st=store.get(SKEY(t.id)),tm=store.get(TKEY(t.id)),s=sums(t);
       let status="Nie rozpoczęty",cls="",gr="";
       const school=!g.cert;
@@ -2931,11 +2938,14 @@ function hub(){
           gr=school?`<span class="grade${"123".includes(gradeOf(pct)[0])?" low":""}"><small>ocena</small>${gradeOf(pct)}</span>`:`<span class="grade pct"><small>wynik</small>${pct}%</span>`;}
         else{status=`Zakończony · zamknięte ${st.closedScore}/${s.c} p. · otwarte sprawdzi Claude`;gr=`<span class="grade wait"><small>ocena</small>czeka</span>`;}}
       else if(tm||st){status="W trakcie";cls="prog";}
-      h+=`<a class="card${cls==="done"?" isdone":""}" href="#${t.id}">${gr}
+      items.push({d:t.added,k:0,ix,h:`<a class="card${cls==="done"?" isdone":""}" href="#${t.id}">${gr}
         <div class="ctop">${!st&&!tm&&!t.grade?'<span class="new">nowy</span>':""}<span class="date">${fmtDate(t.added)}</span></div>
         <b>${esc(t.title)}</b><span class="csub">${esc(t.sub)}</span>
-        <div class="cmeta"><span>${t.tasks.length} zadań · ${s.all} p. · ${t.minutes} min</span><span class="st ${cls}">${status}</span></div></a>`;
-    });
+        <div class="cmeta"><span>${t.tasks.length} zadań · ${s.all} p. · ${t.minutes} min</span><span class="st ${cls}">${status}</span></div></a>`});});
+    items.sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:(x.k-y.k)||(x.ix-y.ix));
+    const SHOW=4,vis=items.slice(0,SHOW),arch=items.slice(SHOW);
+    h+=vis.map(x=>x.h).join("")+`${g.plan?`<a class="card plan" href="#${g.plan}"><b>📋 Plan nauki do A2</b><span class="csub">Diagnoza, priorytety i fazy nauki do 31 marca 2027</span></a>`:""}`;
+    if(arch.length)h+=`<details class="arch"><summary>Archiwum (${arch.length}) – starsze lekcje i testy</summary><div class="cards">${arch.map(x=>x.h).join("")}</div></details>`;
     h+=`</div></details>`;
   });
   $("app").innerHTML=h;
