@@ -194,6 +194,8 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 
 
 
+
+
 /*EXTRA2*/
 .grp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -202,8 +204,14 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--c
 .gname{font:700 1.2rem var(--display)}
 .gmeta{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
 .chev{transition:transform .15s;font-size:1rem}
-.grp[open] .chev{transform:rotate(180deg)}
+.grp[open]>summary .chev{transform:rotate(180deg)}
 .grp .cards{padding:0 12px 12px}
+.arch{margin-top:4px;border-top:1px dashed var(--line)}
+.arch>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 4px;font-weight:600;color:var(--muted)}
+.arch>summary::-webkit-details-marker{display:none}
+.arch>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.arch[open]>summary .chev{transform:rotate(180deg)}
+.arch .cards{padding:0}
 .gdesc{margin:0;padding:0 16px 12px;color:var(--muted);font-size:.9rem}
 .grp.cert{border:2px solid var(--accent);background:var(--accent-soft)}
 .grp.cert .card{background:var(--card)}
@@ -1352,7 +1360,7 @@ function gradeOf(p){if(p<=30)return"1";if(p<=35)return"2−";if(p<=45)return"2";
 function hub(){
   document.title="Testy online";
   const opened=store.get("testy_open")||{};
-  let h=`<header><h1>Testy online</h1><p>Kliknij nazwę, żeby rozwinąć listę testów. Najnowszy test jest na górze. Wynik wysyłasz tacie na WhatsApp po zakończeniu testu.</p></header>`;
+  let h=`<header><h1>Testy online</h1><p>Kliknij nazwę, żeby rozwinąć listę testów. Na górze są 4 najnowsze lekcje i testy, starsze znajdziesz w „Archiwum” na dole listy. Wynik wysyłasz tacie na WhatsApp po zakończeniu testu.</p></header>`;
   GROUPS.forEach(g=>{
     const list=TESTS.filter(t=>t.subject===g.key);
     const mats=(typeof MATERIALS!=="undefined"?MATERIALS:[]).filter(m=>m.subject===g.key);
@@ -1360,8 +1368,9 @@ function hub(){
     const fresh=list.filter(t=>!t.grade&&!store.get(SKEY(t.id))&&!store.get(TKEY(t.id))).length;
     h+=`<details class="grp${g.cert?" cert":""}" data-key="${g.key}"${opened[g.key]?" open":""}><summary><span class="gname">${esc(g.label)}</span>
       <span class="gmeta">${fresh?`<span class="new">${fresh} do zrobienia</span>`:""}<span class="gcount">${list.length?`${list.length} ${list.length===1?"test":(list.length<5?"testy":"testów")}${mats.length?` + ${mats.length} do pobrania`:""}`:`${mats.length} ${mats.length===1?"karta":"karty"}`}</span><span class="chev" aria-hidden="true">▾</span></span></summary>
-      ${g.desc?`<p class="gdesc">${g.desc}</p>`:""}<div class="cards">${mats.map(m=>`<a class="card mat${m.grade?" isdone":""}" href="#${m.id}">${m.grade?`<span class="grade${"123".includes(m.grade.o[0])?" low":""}"><small>ocena</small>${esc(m.grade.o)}</span>`:""}<div class="ctop"><span class="new mat${m.kind==="lekcja"?" lesson":""}">${m.kind||"zadanie do pobrania"}</span><span class="date">${fmtDate(m.added)}</span></div><b>${esc(m.title)}</b><span class="csub">${esc(m.sub)}</span></a>`).join("")}${g.plan?`<a class="card plan" href="#${g.plan}"><b>📋 Plan nauki do A2</b><span class="csub">Diagnoza, priorytety i fazy nauki do 31 marca 2027</span></a>`:""}`;
-    list.forEach(t=>{
+      ${g.desc?`<p class="gdesc">${g.desc}</p>`:""}<div class="cards">${g.plan?`<a class="card plan" href="#${g.plan}"><b>📋 Plan nauki do A2</b><span class="csub">Diagnoza, priorytety i fazy nauki do 31 marca 2027</span></a>`:""}`;
+    const items=[];
+    list.forEach((t,ti)=>{
       const st=store.get(SKEY(t.id)),tm=store.get(TKEY(t.id)),s=sums(t);
       let status="Nie rozpoczęty",cls="",gr="";
       const school=!g.cert;
@@ -1372,11 +1381,16 @@ function hub(){
           gr=school?`<span class="grade${"123".includes(gradeOf(pct)[0])?" low":""}"><small>ocena</small>${gradeOf(pct)}</span>`:`<span class="grade pct"><small>wynik</small>${pct}%</span>`;}
         else{status=`Zakończony · zamknięte ${st.closedScore}/${s.c} p. · otwarte sprawdzi Claude`;gr=`<span class="grade wait"><small>ocena</small>czeka</span>`;}}
       else if(tm||st){status="W trakcie";cls="prog";}
-      h+=`<a class="card${cls==="done"?" isdone":""}" href="#${t.id}">${gr}
+      items.push({added:t.added,o:ti,todo:!t.grade&&!st&&!tm,html:`<a class="card${cls==="done"?" isdone":""}" href="#${t.id}">${gr}
         <div class="ctop">${!st&&!tm&&!t.grade?'<span class="new">nowy</span>':""}<span class="date">${fmtDate(t.added)}</span></div>
         <b>${esc(t.title)}</b><span class="csub">${esc(t.sub)}</span>
-        <div class="cmeta"><span>${t.tasks.length} zadań · ${s.all} p. · ${t.minutes} min</span><span class="st ${cls}">${status}</span></div></a>`;
+        <div class="cmeta"><span>${t.tasks.length} zadań · ${s.all} p. · ${t.minutes} min</span><span class="st ${cls}">${status}</span></div></a>`});
     });
+    mats.forEach((m,mi)=>items.push({added:m.added,o:1000+mi,todo:false,html:`<a class="card mat${m.grade?" isdone":""}" href="#${m.id}">${m.grade?`<span class="grade${"123".includes(m.grade.o[0])?" low":""}"><small>ocena</small>${esc(m.grade.o)}</span>`:""}<div class="ctop"><span class="new mat${m.kind==="lekcja"?" lesson":""}">${m.kind||"zadanie do pobrania"}</span><span class="date">${fmtDate(m.added)}</span></div><b>${esc(m.title)}</b><span class="csub">${esc(m.sub)}</span></a>`}));
+    items.sort((x,y)=>x.added<y.added?1:x.added>y.added?-1:x.o-y.o);
+    const VIS=4,old=items.slice(VIS),oldTodo=old.filter(x=>x.todo).length;
+    h+=items.slice(0,VIS).map(x=>x.html).join("");
+    if(old.length)h+=`<details class="arch"><summary>Archiwum – starsze (${old.length})${oldTodo?` · <span class="new">${oldTodo} do zrobienia</span>`:""}<span class="chev" aria-hidden="true">▾</span></summary><div class="cards">${old.map(x=>x.html).join("")}</div></details>`;
     h+=`</div></details>`;
   });
   $("app").innerHTML=h;
