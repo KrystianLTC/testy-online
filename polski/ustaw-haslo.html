@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ustaw hasło – Testy online</title>
+<style>
+:root{--ink:#1d2330;--muted:#5b6475;--line:#d9dee8;--accent:#2d5bd7;--ok:#1f7a3f;--bad:#b3261e;--bg:#f6f7fb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:560px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 8px}
+p,li{color:var(--muted)}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;min-height:150px}
+button{font:inherit;font-weight:600;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;margin-top:14px;cursor:pointer}
+button.sec{background:#e7ecf7;color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+.msg{margin-top:12px;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.tabs{display:flex;gap:8px;margin-top:16px}.tabs button{margin:0}.tabs button.on{background:var(--ink);color:#fff}
+.hint{font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Ustaw hasło do strony</h1>
+<p>Hasło wpisujesz tylko tutaj. Strona działa w całości w Twojej przeglądarce: hasło nie jest nigdzie wysyłane ani zapisywane. Na końcu dostaniesz <b>klucz</b> (długi tekst) – wklej go Claude w rozmowie. Z klucza nie da się odczytać hasła.</p>
+
+<div class="tabs"><button id="tNew" class="on">Nowe hasło</button><button id="tChg" class="sec">Zmień hasło</button></div>
+
+<section id="pNew" class="card">
+  <label for="p1">Hasło</label>
+  <input id="p1" type="password" autocomplete="new-password">
+  <p class="hint">Najlepiej 4–5 przypadkowych słów, np. <i>rower-chmura-ołówek-dziesięć</i>. Co najmniej 16 znaków. Wielkość liter ma znaczenie.</p>
+  <label for="p2">Powtórz hasło</label>
+  <input id="p2" type="password" autocomplete="new-password">
+  <label style="font-weight:400"><input id="show" type="checkbox" style="width:auto"> pokaż hasło</label>
+  <button id="gen">Utwórz klucz</button>
+  <div id="m1" class="msg"></div>
+</section>
+
+<section id="pChg" class="card" hidden>
+  <label for="oldKey">Obecny klucz (wklej z rozmowy z Claude albo z pliku)</label>
+  <textarea id="oldKey" spellcheck="false"></textarea>
+  <label for="op">Obecne hasło</label>
+  <input id="op" type="password" autocomplete="current-password">
+  <label for="np1">Nowe hasło (co najmniej 16 znaków)</label>
+  <input id="np1" type="password" autocomplete="new-password">
+  <label for="np2">Powtórz nowe hasło</label>
+  <input id="np2" type="password" autocomplete="new-password">
+  <button id="chg">Zmień hasło</button>
+  <div id="m2" class="msg"></div>
+</section>
+
+<section id="out" class="card" hidden>
+  <h2 style="margin-top:0">Twój klucz</h2>
+  <p>Skopiuj cały tekst i wklej go w rozmowie z Claude. Ten klucz <b>nie zawiera hasła</b>. Bez hasła nikt go nie otworzy.</p>
+  <textarea id="key" readonly spellcheck="false"></textarea>
+  <button id="copy">Kopiuj klucz</button>
+  <div id="m3" class="msg"></div>
+  <h2>Sprawdź hasło</h2>
+  <p>Wpisz hasło jeszcze raz – upewnisz się, że je pamiętasz.</p>
+  <input id="chk" type="password" autocomplete="off">
+  <button id="test" class="sec">Sprawdź</button>
+  <div id="m4" class="msg"></div>
+</section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), S=crypto.subtle, ITER=600000, MIN=16;
+const b64=u=>{u=new Uint8Array(u);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const enc=t=>new TextEncoder().encode(t.normalize("NFC"));
+const say=(el,t,ok)=>{el.textContent=t;el.className="msg "+(ok?"ok":"bad");};
+async function kek(pass,salt,usage){const base=await S.importKey("raw",enc(pass),"PBKDF2",false,["deriveKey"]);
+  return S.deriveKey({name:"PBKDF2",salt,iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,usage);}
+async function wrap(pass,pk8,pub){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const k=await kek(pass,salt,["encrypt"]);const priv=await S.encrypt({name:"AES-GCM",iv},k,pk8);
+  return {v:1,alg:"RSA-OAEP-3072-SHA256 / AES-256-GCM / PBKDF2-SHA256",iter:ITER,salt:b64(salt),iv:b64(iv),priv:b64(priv),pub};}
+async function unwrap(K,pass){const k=await kek(pass,ub(K.salt),["decrypt"]);return S.decrypt({name:"AES-GCM",iv:ub(K.iv)},k,ub(K.priv));}
+let current=null;
+function show(K){current=K;$("key").value=JSON.stringify(K);$("out").hidden=false;$("out").scrollIntoView({behavior:"smooth"});}
+$("show").onchange=e=>{const t=e.target.checked?"text":"password";$("p1").type=t;$("p2").type=t;};
+$("tNew").onclick=()=>{$("pNew").hidden=false;$("pChg").hidden=true;$("tNew").className="on";$("tChg").className="sec";};
+$("tChg").onclick=()=>{$("pNew").hidden=true;$("pChg").hidden=false;$("tChg").className="on";$("tNew").className="sec";};
+$("gen").onclick=async()=>{const a=$("p1").value,b=$("p2").value,m=$("m1");
+  if(a.length<MIN)return say(m,"Hasło jest za krótkie – co najmniej "+MIN+" znaków.");
+  if(a!==b)return say(m,"Hasła się różnią.");
+  if(!window.crypto||!S)return say(m,"Ta przeglądarka nie obsługuje szyfrowania. Użyj aktualnego Chrome, Safari lub Firefox.");
+  $("gen").disabled=true;say(m,"Tworzę klucz… (kilka sekund)",true);
+  try{const kp=await S.generateKey({name:"RSA-OAEP",modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["encrypt","decrypt"]);
+    const pub=b64(await S.exportKey("spki",kp.publicKey)),pk8=await S.exportKey("pkcs8",kp.privateKey);
+    show(await wrap(a,pk8,pub));say(m,"Gotowe – klucz poniżej.",true);}
+  catch(e){say(m,"Błąd: "+e.message);}finally{$("gen").disabled=false;}};
+$("chg").onclick=async()=>{const m=$("m2");let K;try{K=JSON.parse($("oldKey").value.trim());}catch(e){return say(m,"Klucz jest niepełny – wklej cały tekst.");}
+  const n1=$("np1").value,n2=$("np2").value;if(n1.length<MIN)return say(m,"Nowe hasło jest za krótkie – co najmniej "+MIN+" znaków.");if(n1!==n2)return say(m,"Nowe hasła się różnią.");
+  $("chg").disabled=true;say(m,"Sprawdzam obecne hasło…",true);
+  try{const pk8=await unwrap(K,$("op").value);show(await wrap(n1,pk8,K.pub));say(m,"Hasło zmienione – wklej Claude nowy klucz.",true);}
+  catch(e){say(m,"Obecne hasło jest nieprawidłowe albo klucz jest uszkodzony.");}finally{$("chg").disabled=false;}};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("key").value);say($("m3"),"Skopiowano.",true);}catch(e){$("key").select();say($("m3"),"Zaznaczyłem tekst – skopiuj go ręcznie (Kopiuj).",true);}};
+$("test").onclick=async()=>{const m=$("m4");try{await unwrap(current,$("chk").value);say(m,"Hasło prawidłowe ✔",true);}catch(e){say(m,"To nie jest to hasło.");}};
+</script>
+</body>
+</html>
